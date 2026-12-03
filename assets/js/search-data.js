@@ -195,6 +195,17 @@ ninja.data = [{
             window.location.href = "/Takuyy/blog/2026/embodied-ai-01-robotics-foundations/";
           
         },
+      },{id: "post-world-models-in-2026-a-year-of-top-venue-research-and-ten-ideas-worth-pushing",
+        
+          title: "World models in 2026: a year of top-venue research, and ten ideas worth...",
+        
+        description: "A survey of about 200 world-model papers from NeurIPS 2025 to SIGGRAPH Asia 2026, sorted into ten directions with exact publication status, followed by eight trends, the open problems, and ten research ideas with their evidence, first experiments and risks.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/Takuyy/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/";
+          
+        },
       },{id: "post-predict-don-39-t-generate-jepa-evaluating-world-models-and-open-problems",
         
           title: "Predict, don&#39;t generate? JEPA, evaluating world models, and open problems",

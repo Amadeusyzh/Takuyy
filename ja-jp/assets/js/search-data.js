@@ -195,6 +195,17 @@ ninja.data = [{
             window.location.href = "/Takuyy/ja-jp/blog/2026/embodied-ai-01-robotics-foundations/";
           
         },
+      },{id: "post-2026-年の世界モデル-トップ会議の研究の-1-年と-推し進める価値のある-10-のアイデア",
+        
+          title: "2026 年の世界モデル：トップ会議の研究の 1 年と、推し進める価値のある 10 のアイデア",
+        
+        description: "NeurIPS 2025 から SIGGRAPH Asia 2026 までの約 200 本の世界モデル論文を、正確な出版状況とともに 10 の方向に分類したサーベイです。続いて 8 つのトレンドと未解決の課題を整理し、根拠、最初の実験、リスクを添えた 10 の研究アイデアを提案します。",
+        section: "記事",
+        handler: () => {
+          
+            window.location.href = "/Takuyy/ja-jp/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/";
+          
+        },
       },{id: "post-生成ではなく予測を-jepa-世界モデルの評価-そして未解決の課題",
         
           title: "生成ではなく予測を？JEPA、世界モデルの評価、そして未解決の課題",

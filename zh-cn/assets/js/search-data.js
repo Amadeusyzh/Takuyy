@@ -195,6 +195,17 @@ ninja.data = [{
             window.location.href = "/Takuyy/zh-cn/blog/2026/embodied-ai-01-robotics-foundations/";
           
         },
+      },{id: "post-2026-年的世界模型-一年的顶会研究-以及十个值得推进的想法",
+        
+          title: "2026 年的世界模型：一年的顶会研究，以及十个值得推进的想法",
+        
+        description: "综述从 NeurIPS 2025 到 SIGGRAPH Asia 2026 的约 200 篇世界模型论文：按十个方向分类并标注确切的发表状态，随后总结八个趋势和开放问题，并提出十个研究想法，各附证据、第一个实验和风险。",
+        section: "文章",
+        handler: () => {
+          
+            window.location.href = "/Takuyy/zh-cn/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/";
+          
+        },
       },{id: "post-预测-而非生成-jepa-世界模型的评估与开放问题",
         
           title: "预测，而非生成？JEPA、世界模型的评估与开放问题",
