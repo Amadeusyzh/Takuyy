@@ -41,7 +41,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/Takuyy/cv/";
           },
-        },{id: "post-the-research-plan-formulation-prototype-benchmark-and-roadmap",
+        },{id: "post-paper-digest-november-december-2026-world-models-under-audit-editable-light-and-simulators-for-robots",
+        
+          title: "Paper Digest | November-December 2026: world models under audit, editable light and simulators...",
+        
+        description: "Issue 02 of the dated paper digest: 42 verified papers first posted on arXiv between 3 November and 2 December 2026, in six categories, each with what it does, how it works, what is new and how it connects to computer graphics, plus five deep dives with figures computed in NumPy.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/Takuyy/blog/2026/paper-digest-02-2026-nov-dec/";
+          
+        },
+      },{id: "post-the-research-plan-formulation-prototype-benchmark-and-roadmap",
         
           title: "The research plan: formulation, prototype, benchmark and roadmap",
         
