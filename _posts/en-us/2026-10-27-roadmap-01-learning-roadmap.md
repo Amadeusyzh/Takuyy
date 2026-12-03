@@ -135,6 +135,7 @@ From reconstructing the world to *predicting* it: latent dynamics models for pla
 3. [Video world simulators]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})
 4. [3D and 4D world generation]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})
 5. [JEPA, evaluation and open problems]({{ '/blog/2026/world-models-05-jepa-evaluation-and-open-problems/' | relative_url }})
+6. [2026 in review and ten ideas worth pushing]({{ '/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/' | relative_url }})
 
 ## Stage 4: embodied AI
 
@@ -164,7 +165,7 @@ The home page has an [interactive lab]({{ '/' | relative_url }}#lab) with demos 
 
 ## Keeping up with new papers
 
-The series explain the foundations; the dated **paper digest** column keeps them current. Each issue covers a fixed date window and collects recent papers in six categories (graphics, graphics engines and real-time, neural rendering, world models, embodied AI, and HCI/XR), each with what it does, how it works, what is new and how it connects to the series. The first issue, [October-November 2026]({{ '/blog/2026/paper-digest-01-2026-oct-nov/' | relative_url }}), covers 42 papers first posted between 1 October and 2 November 2026.
+The series explain the foundations; the dated **paper digest** column keeps them current. Each issue covers a fixed date window and collects recent papers in six categories (graphics, graphics engines and real-time, neural rendering, world models, embodied AI, and HCI/XR), each with what it does, how it works, what is new and how it connects to the series. The first issue, [October-November 2026]({{ '/blog/2026/paper-digest-01-2026-oct-nov/' | relative_url }}), covers 42 papers first posted between 1 October and 2 November 2026. The second issue, [November-December 2026]({{ '/blog/2026/paper-digest-02-2026-nov-dec/' | relative_url }}), covers 42 papers first posted between 3 November and 2 December 2026.
 
 ## Browse by category
 
