@@ -100,7 +100,7 @@ related_posts: false
 | 系统 | 机构 | arXiv（月份） | 报告描述的内容 |
 | --- | --- | --- | --- |
 | Cosmos 3 | NVIDIA | [2606.02800](https://arxiv.org/abs/2606.02800)（2026 年 6 月） | 双塔式的 Transformer 混合（mixture of transformers）：一个推理器（输入文本和视觉，输出文本），一个生成视觉、音频和动作的生成器。第 2、3 篇只有公告；这份报告给出了架构。 |
-| Interactive World Simulation with Cosmos | NVIDIA | [2611.06627](https://arxiv.org/abs/2611.06627)（2026 年 11 月） | 一套后训练配方（因果训练、少步蒸馏、有状态的流式生成），有两种模式：预测动作的结果，或者渲染由外部模拟器保存的状态。 |
+| Interactive World Simulation with Cosmos | NVIDIA | [2611.06627](https://arxiv.org/abs/2611.06627)（2026 年 11 月） | 一套后训练配方（因果训练、少步蒸馏（few-step distillation）、有状态的流式生成），有两种模式：预测动作的结果，或者渲染由外部模拟器保存的状态。 |
 | Evaluating Gemini Robotics Policies in a Veo World Simulator | Google DeepMind | [2512.10675](https://arxiv.org/abs/2512.10675)（2025 年 12 月） | 在机器人动作上后训练的 Veo，用于在常规、分布外和安全场景中评估策略。 |
 | SIMA 2 | Google DeepMind | [2512.04797](https://arxiv.org/abs/2512.04797)（2025 年 12 月） | 一个玩游戏的智能体，还会在 Genie 3 生成的世界中训练。 |
 | Matrix-Game 4.0 | Skywork AI | [2610.27999](https://arxiv.org/abs/2610.27999)（2026 年 10 月） | 游戏引擎保存状态；视频模型渲染引擎给出的低多边形代理（proxy）。 |
@@ -139,12 +139,12 @@ $$
 
 **学习得到的读出**（learned read-out）用注意力取代打分：查询 token $q$ 以权重 $\mathrm{softmax}\_i(q^\top k\_i / \sqrt{d})$ 关注记忆的键 $k\_i$，生成器只看到这些查询。**显式 3D 记忆**（explicit 3D memory）则完全去掉了检索：它从 $P\_t$ 渲染存储的几何，因此 $\mathcal{C}\_t$ 是一张带空洞的图像。三者可能出错的地方各不相同：糟糕的打分、糟糕的注意力模式，或者糟糕的几何。
 
-即使是手工设计的打分，其影响也比看上去大。下图在一个玩具重访场景中运行了四种检索规则：相机绕了一段路之后回到一个房间。按最近相机位姿选出的帧，平均只看到过记忆必须提供的表面点中的 19%；只根据位姿计算、忽略墙体的视锥（frustum）重叠是 57%；上面那种考虑遮挡的可见性打分是 80%；而一条联合挑选帧、使其覆盖所需表面的贪心规则，覆盖了全部。按单帧分数取前 $K$ 个，可能返回同一个好帧的若干近似重复（在图示的查询中是三个相邻帧），这正是 AnchorWeave（见下文）按覆盖度检索的原因。两条 3D 规则都假设存储的几何是正确的，而由生成帧构建的记忆恰恰会打破这个假设（想法 7）。
+即使是手工设计的打分，其影响也比看上去大。下图在一个玩具重访（revisit）场景中运行了四种检索规则：相机绕了一段路之后回到一个房间。按最近相机位姿选出的帧，平均只看到过记忆必须提供的表面点中的 19%；只根据位姿计算、忽略墙体的视锥（frustum）重叠是 57%；上面那种考虑遮挡的可见性打分是 80%；而一条联合挑选帧、使其覆盖所需表面的贪心规则，覆盖了全部。按单帧分数取前 $K$ 个，可能返回同一个好帧的若干近似重复（在图示的查询中是三个相邻帧），这正是 AnchorWeave（见下文）按覆盖度检索的原因。两条 3D 规则都假设存储的几何是正确的，而由生成帧构建的记忆恰恰会打破这个假设（想法 7）。
 
 {% include blog_figure.liquid path="assets/img/blog/world-models/06-memory-retrieval.svg" localized="true" width="100%" caption="记忆应该检索哪些过去的帧？一个 NumPy 玩具实验：相机在两个房间中走过 349 帧（点线轨迹），然后回到门口，看向左边的房间。带深色描边的黄色点是记忆必须提供的内容：现在可见、被更早的某一帧看到过，但没有被上下文中的 6 帧看到。每条规则检索 3 个更早的帧（图钉表示位置和视线方向）。最近相机位姿返回的是离相机近的帧，只根据位姿计算的视锥重叠返回的是视锥穿过了墙体的帧；使用考虑遮挡的可见性的两条规则，找到的才是真正看到过左边房间的帧。下：在全部 66 次重访中，检索到的帧看到过的所需点的比例，平均为 0.19、0.57、0.80 和 1.00。两条 3D 规则使用的是玩具场景的真实几何，因此它们是几何正确的 3D 记忆的上界。" %}
 
-- **PERSIST**（Garcin et al.，已发表，ICML 2026，[PMLR](https://proceedings.mlr.press/v306/garcin26a.html)、[arXiv:2603.03482](https://arxiv.org/abs/2603.03482)）模拟一个隐空间中的 3D 场景，并从中渲染引导帧。它能跟踪智能体视野之外的动态，但需要真值 3D 监督，而且只保存一个有限的区域。
-- **Spatia**（Zhao et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Spatia_Video_Generation_with_Updatable_Spatial_Memory_CVPR_2026_paper.html)、[arXiv:2512.15716](https://arxiv.org/abs/2512.15716)）保存一个静态点云，并通过在自己生成的帧上运行 SLAM 来更新它（[3D 视觉第 6 篇]({{ '/blog/2026/3d-vision-06-visual-slam/' | relative_url }})）。**OctWorld**（Lv et al.，已发表，ECCV 2026，[arXiv:2609.03919](https://arxiv.org/abs/2609.03919)）把生成的 RGB-D 融合进稀疏的八叉树 TSDF；作者报告其重投影 PSNR 为 23.47 dB，而点云缓存为 19.89 dB。**Persistent Planar Memory**（He et al.，已接收，NeurIPS 2026，[arXiv:2610.23795](https://arxiv.org/abs/2610.23795)）存储有向平面，每个平面 7 个参数，据作者所述每个场景约 5 MB。
+- **PERSIST**（Garcin et al.，已发表，ICML 2026，[PMLR](https://proceedings.mlr.press/v306/garcin26a.html)、[arXiv:2603.03482](https://arxiv.org/abs/2603.03482)）模拟一个隐空间中的 3D 场景，并从中渲染引导帧。它能跟踪智能体视野之外的动态，但需要真值（ground truth）3D 监督，而且只保存一个有限的区域。
+- **Spatia**（Zhao et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Spatia_Video_Generation_with_Updatable_Spatial_Memory_CVPR_2026_paper.html)、[arXiv:2512.15716](https://arxiv.org/abs/2512.15716)）保存一个静态点云，并通过在自己生成的帧上运行 SLAM 来更新它（[3D 视觉第 6 篇]({{ '/blog/2026/3d-vision-06-visual-slam/' | relative_url }})）。**OctWorld**（Lv et al.，已发表，ECCV 2026，[DOI](https://doi.org/10.1007/978-3-032-37595-7_16)、[arXiv:2609.03919](https://arxiv.org/abs/2609.03919)）把生成的 RGB-D 融合进稀疏的八叉树 TSDF；作者报告其重投影 PSNR 为 23.47 dB，而点云缓存为 19.89 dB。**Persistent Planar Memory**（He et al.，已接收，NeurIPS 2026，[arXiv:2610.23795](https://arxiv.org/abs/2610.23795)）存储有向平面，每个平面 7 个参数，据作者所述每个场景约 5 MB。
 - **AnchorWeave**（Wang et al.，已发表，ECCV 2026，[arXiv:2602.14941](https://arxiv.org/abs/2602.14941)）持相反观点：把一切融合进一个全局重建会把错位固化进去，因此它保留许多局部记忆，并按覆盖度检索。作者补充说，残余误差仍会被写入记忆，并可能累积。
 - **MemLearner**（Yu et al.，已发表，ECCV 2026，[arXiv:2606.31734](https://arxiv.org/abs/2606.31734)）在视频 Transformer 内部学习读出方式。**GIM-World**（Wei et al.，已接收，SIGGRAPH Asia 2026，[arXiv:2606.02436](https://arxiv.org/abs/2606.02436)）把历史压缩成固定数量的 token，并在训练中把几何蒸馏进去。
 - **ReMind**（Xu et al.，已接收，NeurIPS 2026，[arXiv:2605.25333](https://arxiv.org/abs/2605.25333)）针对的是第 3 篇所说的持久的动态状态：在未被观察时仍在变化的事物。作者报告在短时遮挡和黑暗情形下有所提升，并说明他们对长间隔的扫描实验是一个负面结果。
@@ -158,7 +158,7 @@ $$
 - **Lyra 2.0**（Shen et al.，已接收，SIGGRAPH Asia 2026，[arXiv:2604.13036](https://arxiv.org/abs/2604.13036)）沿用户绘制的路径生成漫游视频，将其提升为 3D 高斯，并且*只用逐帧几何来决定检索哪些过去的帧*。作者报告，基线在第 800 帧左右开始退化，而它能保持结构；他们把场景导出到 Isaac Sim，并指出两个局限：场景是静态的；从训练采集数据中继承的曝光变化会在高斯中造成伪影。
 - **WorldGen**（Wang et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_WorldGen_From_Text_to_Traversable_and_Interactive_3D_Worlds_CVPR_2026_paper.html)、[arXiv:2511.16825](https://arxiv.org/abs/2511.16825)）从文本生成可通行的网格世界。程序化的白模布局（blockout）给出导航网格（navigation mesh）；图像到 3D 的生成以它为条件，使可行走区域保持可行走。作者指出的局限：场景有边界，且只有单层。
 - **REST3D**（Ma et al.，已接收，SIGGRAPH Asia 2026，[arXiv:2605.30338](https://arxiv.org/abs/2605.30338)）通过构建一棵支撑关系树并在物理约束下优化，把一张图像变成物理上稳定的场景；仅限刚体。
-- **BulletTime**（Wang et al.，已发表，CVPR 2026，[arXiv:2512.05076](https://arxiv.org/abs/2512.05076)）把世界时间与相机位姿分离，因此可以在相机移动时冻结或重放动态。**AEON**（Zhang et al.，已接收，NeurIPS 2026，[arXiv:2610.28631](https://arxiv.org/abs/2610.28631)）把视频潜变量直接解码为 4D 高斯。
+- **BulletTime**（Wang et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_BulletTime_Decoupled_Control_of_Time_and_Camera_Pose_for_Video_CVPR_2026_paper.html)、[arXiv:2512.05076](https://arxiv.org/abs/2512.05076)）把世界时间与相机位姿分离，因此可以在相机移动时冻结或重放动态。**AEON**（Zhang et al.，已接收，NeurIPS 2026，[arXiv:2610.28631](https://arxiv.org/abs/2610.28631)）把视频潜变量直接解码为 4D 高斯。
 - **Scaling Sim-to-Real VLA Reinforcement Learning with Generative 3D Worlds**（Choi et al.，已接收，CoRL 2026，[arXiv:2603.18532](https://arxiv.org/abs/2603.18532)）就是那项有用性检验。一个策略在 100 个生成场景中用强化学习微调；作者报告真实世界成功率从 21.7% 提升到 75%，但只针对抓取与放置（pick-and-place）。
 
 **联系。** 图形学知识在这里迁移得最直接：导航网格、碰撞代理、穿插消解（interpenetration resolution）、PBR 材质。但这些场景是用渲染指标和稳定性指标来验证的，而不是看智能体在其中学到了什么（想法 10）。
@@ -193,7 +193,7 @@ $$
 **发生了什么变化。** 第 1 篇的进展部分只有两篇关于世界动作模型（world action model，WAM）的预印本。如今 ICLR、RSS、NeurIPS 和 CoRL 上已经有了一整个家族，还出现了一场争论：测试时究竟要生成多少视频。
 
 - **Cosmos Policy**（Kim et al.，已发表，ICLR 2026，[arXiv:2601.16163](https://arxiv.org/abs/2601.16163)）把动作、未来状态和价值编码为预训练视频模型的额外隐帧，并用 best-of-N 进行规划。作者报告，规划时每个动作块（action chunk）约需 5 秒。
-- **mimic-video**（Pai et al.，已发表，RSS 2026，[arXiv:2512.15692](https://arxiv.org/abs/2512.15692)）只对视频做部分去噪，并从隐藏状态中解码出动作。
+- **mimic-video**（Pai et al.，已发表，RSS 2026，[RSS](https://www.roboticsproceedings.org/rss22/p077.html)、[arXiv:2512.15692](https://arxiv.org/abs/2512.15692)）只对视频做部分去噪，并从隐藏状态中解码出动作。
 - **Fast-WAM**（Yuan et al.，预印本，2026 年 3 月，[arXiv:2603.16666](https://arxiv.org/abs/2603.16666)；NeurIPS 2026 未证实）把视频保留为训练信号，测试时跳过生成；作者报告延迟为 190 ms，并且去掉视频联合训练造成的损害远大于去掉测试时想象。**TAPESTRY**（Collins et al.，已接收，CoRL 2026，[arXiv:2610.36823](https://arxiv.org/abs/2610.36823)）报告，只用单步去噪时每个动作块 84 ms。
 - **RISE**（Yang et al.，已发表，RSS 2026，[RSS](https://www.roboticsproceedings.org/rss22/p012.html)、[arXiv:2602.11075](https://arxiv.org/abs/2602.11075)）完全在想象中为视觉-语言-动作模型做同策略（on-policy）强化学习，使用一个动力学模型和一个单独的进度价值模型。
 - **Interactive World Simulator**（Wang et al.，已发表，RSS 2026，[RSS](https://www.roboticsproceedings.org/rss22/p018.html)、[arXiv:2603.08546](https://arxiv.org/abs/2603.08546)）让人*在学到的模型内部*进行遥操作。作者报告，用这些数据训练的模仿学习策略与用同等数量真实数据训练的策略相当；每个任务一个模型，分辨率为 128x128。
@@ -207,9 +207,9 @@ $$
 **发生了什么变化。** 驾驶模型先预测结构再预测像素，它们的基准也最成熟。
 
 - **WorldLens**（Liang et al.，已发表，CVPR 2026 口头报告，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Liang_WorldLens_Full-Spectrum_Evaluations_of_Driving_World_Models_in_Real_World_CVPR_2026_paper.html)、[arXiv:2512.10958](https://arxiv.org/abs/2512.10958)）从五个方面为驾驶世界模型打分：生成、重建、动作遵循、下游任务和人类偏好。作者发现没有一个模型在所有方面都好。
-- **GenieDrive**（Yang et al.，已发表，CVPR 2026，[arXiv:2512.12751](https://arxiv.org/abs/2512.12751)）先在控制输入下预测 4D 占据（occupancy），再由它渲染视频。
+- **GenieDrive**（Yang et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_GenieDrive_Towards_Physics-Aware_Driving_World_Model_with_4D_Occupancy_Guided_CVPR_2026_paper.html)、[arXiv:2512.12751](https://arxiv.org/abs/2512.12751)）先在控制输入下预测 4D 占据（occupancy），再由它渲染视频。
 - **DreamStream**（Leng et al.，已接收，CoRL 2026，[arXiv:2609.26792](https://arxiv.org/abs/2609.26792)）把交通模拟器与蒸馏后的视频模型配对，并提出 FD-$\pi$：一种在公开驾驶策略的场景特征上计算的 Fréchet 距离，理由是 FID 会给模拟器排错顺序。
-- **UNIVERSE**（Liu et al.，已接收，NeurIPS 2026，[arXiv:2607.05133](https://arxiv.org/abs/2607.05133)）是 Fast-WAM 那个问题的驾驶版本：作者报告，只推断轨迹比视频-动作耦合推演快 4.3 倍，而准确率相当。
+- **UNIVERSE**（Liu et al.，已接收，NeurIPS 2026，[arXiv:2607.05133](https://arxiv.org/abs/2607.05133)）是 Fast-WAM 那个问题的驾驶版本：作者报告，只推断轨迹比视频-动作耦合推演（rollout）快 4.3 倍，而准确率相当。
 
 **联系。** FD-$\pi$ 值得驾驶领域之外的人关注：它在策略据以做决策的特征上衡量模拟器，而这正是 3.8 节中任何评估器都该问的问题。操作（manipulation）领域还没有这样的指标。
 
@@ -217,16 +217,16 @@ $$
 
 **发生了什么变化。** 如今两种策略并存：把求解器放进回路，或者用第二个模型充当评判者（critic）。
 
-- **Physical Simulator In-the-Loop Video Generation**（Foo et al.，已发表，CVPR 2026，[arXiv:2603.06408](https://arxiv.org/abs/2603.06408)）从一段草稿视频中重建场景，用物质点法（material point method）模拟它，再沿模拟出的轨迹重新生成视频。
+- **Physical Simulator In-the-Loop Video Generation**（Foo et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Foo_Physical_Simulator_In-the-Loop_Video_Generation_CVPR_2026_paper.html)、[arXiv:2603.06408](https://arxiv.org/abs/2603.06408)）从一段草稿视频中重建场景，用物质点法（material point method）模拟它，再沿模拟出的轨迹重新生成视频。
 - **WMReward**（Yuan et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Yuan_Inference-time_Physics_Alignment_of_Video_Generative_Models_with_Latent_World_CVPR_2026_paper.html)、[arXiv:2601.10553](https://arxiv.org/abs/2601.10553)）把 V-JEPA 2 的预测“惊讶”作为奖励，用于对一个不做修改的生成器进行 best-of-N 选择和引导。作者指出，这个评判者对重量和摩擦的理解有限。
 - **PhysCoRe**（Yin et al.，已接收，CoRL 2026，[arXiv:2607.20653](https://arxiv.org/abs/2607.20653)）以可微模拟器为主干，只学习残差，适用于弹性和弹塑性物体。
-- **Interpreting Physics in Video World Models**（Joseph et al.，已发表，ICML 2026，[arXiv:2602.07050](https://arxiv.org/abs/2602.07050)）深入视频编码器内部，报告运动方向是一种高维的群体编码（population code），而不是一个紧凑的变量。
+- **Interpreting Physics in Video World Models**（Joseph et al.，已发表，ICML 2026，[PMLR](https://proceedings.mlr.press/v306/joseph26a.html)、[arXiv:2602.07050](https://arxiv.org/abs/2602.07050)）深入视频编码器内部，报告运动方向是一种高维的群体编码（population code），而不是一个紧凑的变量。
 
 **联系。** 这些就是[图形学第 7 篇]({{ '/blog/2026/graphics-07-physically-based-simulation/' | relative_url }})中的模拟器，在这里被用作约束或裁判。测量是薄弱环节：**PhyProbe**（Ku et al.，已接收，NeurIPS 2026，[arXiv:2609.38377](https://arxiv.org/abs/2609.38377)）指出，还没有一个基准能在固定视觉质量的同时改变物理一致性（想法 3）。
 
 ### 3.8 评测
 
-**发生了什么变化。** 第 5 篇把评测拆成五个问题，并指出有用性只有两个基准。2026 年，这个领域开始检验功能、世界状态和校准，而且**大多数发现都是负面的**。
+**发生了什么变化。** 第 5 篇把评测拆成五个问题，并指出有用性只有两个基准。2026 年，这个领域开始检验功能、世界状态和校准（calibration），而且**大多数发现都是负面的**。
 
 - **World-in-World**（Zhang et al.，已发表，ICLR 2026 口头报告，[arXiv:2510.18135](https://arxiv.org/abs/2510.18135)）把世界模型放在统一的动作 API 之后，置于闭环之中。据作者所述，它有三个发现：视觉质量不能保证任务成功；更多的动作后训练数据比更好的视频主干更有帮助；更多的规划计算有帮助。
 - **The Flip Test**（Luo et al.，预印本，2026 年 11 月，[arXiv:2611.19822](https://arxiv.org/abs/2611.19822)）给模型看两张几乎相同、但未来不同的帧，例如一个箱子恰好停在桌沿之前和恰好越过桌沿。据作者报告，11 个模型中最好的一个成对准确率只有 18.3%，低于随机猜测的 25%。
@@ -273,16 +273,16 @@ lift over the null: 0.55
 r within tasks (task means removed): world model 0.75
 ```
 
-在这个玩具例子中，一个忽略策略的评估器就能达到 $r = 0.78$，因为 60 个单元之间的大部分方差来自任务难度。这个玩具例子并不针对任何一篇具体论文；它说明的是，总体相关系数旁边需要放一个零假设模型作为对照（想法 4）。
+在这个玩具例子中，一个忽略策略的评估器就能达到 $r = 0.78$，因为 60 个单元之间的大部分方差来自任务难度。这个玩具例子并不针对任何一篇具体论文；它说明的是，总体相关系数旁边需要放一个零假设模型（null model）作为对照（想法 4）。
 
 ### 3.9 效率、蒸馏与 tokenizer
 
 **发生了什么变化。** 本综述中至少有十个系统报告了实时生成，而这一方向的论文研究的是实时生成的副作用。
 
 - **Self Forcing**（Huang et al.，已发表，NeurIPS 2025 spotlight，[NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f4823f831af67a3ef15e41a85434422a-Abstract-Conference.html)、[arXiv:2506.08009](https://arxiv.org/abs/2506.08009)）在第 2 篇中是作为预印本介绍的，它是基础配方：用分布匹配损失，在因果少步模型自己的推演上训练它。
-- **BAgger**（Po et al.，已发表，CVPR 2026，[arXiv:2512.12080](https://arxiv.org/abs/2512.12080)）避开了蒸馏：它让模型推演，把发生漂移的推演*反转*过来，得到通往真实帧的轨迹，再在这些轨迹上训练。**Stable Video Infinity**（Li et al.，已发表，ICLR 2026，[arXiv:2510.09212](https://arxiv.org/abs/2510.09212)）把模型自身的误差回收进它的输入。
+- **BAgger**（Po et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Po_BAgger_Backwards_Aggregation_for_Mitigating_Drift_in_Autoregressive_Video_Diffusion_CVPR_2026_paper.html)、[arXiv:2512.12080](https://arxiv.org/abs/2512.12080)）避开了蒸馏：它让模型推演，把发生漂移（drift）的推演*反转*过来，得到通往真实帧的轨迹，再在这些轨迹上训练。**Stable Video Infinity**（Li et al.，已发表，ICLR 2026，[arXiv:2510.09212](https://arxiv.org/abs/2510.09212)）把模型自身的误差回收进它的输入。
 - **Uncertainty DMD**（Duan et al.，已接收，SIGGRAPH Asia 2026，[arXiv:2609.11265](https://arxiv.org/abs/2609.11265)）诊断出一个代价：少步蒸馏把不同的噪声映射成几乎相同的第一个片段，而缓存会把这种坍缩传播下去。
-- **DeltaTok**（Kerssies et al.，已发表，CVPR 2026，[arXiv:2604.04913](https://arxiv.org/abs/2604.04913)）把相邻帧特征之间的*差*编码为一个 token；作者报告在 512x512 分辨率下 token 数量缩减到原来的 1/1,024。
+- **DeltaTok**（Kerssies et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Kerssies_A_Frame_is_Worth_One_Token_Efficient_Generative_World_Modeling_CVPR_2026_paper.html)、[arXiv:2604.04913](https://arxiv.org/abs/2604.04913)）把相邻帧特征之间的*差*编码为一个 token；作者报告在 512x512 分辨率下 token 数量缩减到原来的 1/1,024。
 
 **联系。** 在有风险的情形下用于规划的世界模型，必须给出*离散程度*正确的未来，而每个实时系统都在用的加速手段恰恰会缩小这种离散程度（想法 8）。
 
@@ -292,7 +292,7 @@ r within tasks (task means removed): world model 0.75
 
 - **From Kepler to Newton**（Liu et al.，已发表，ICML 2026，[PMLR](https://proceedings.mlr.press/v306/liu26aj.html)、[arXiv:2602.06923](https://arxiv.org/abs/2602.06923)）在行星运动数据上训练 Transformer。只有当上下文被限制为两步时，才会涌现出基于力的模型；否则网络会以很高的精度去拟合椭圆。
 - **Verification of the Implicit World Model in a Generative Model via Adversarial Sequences**（Balogh and Jelasity，已发表，ICLR 2026，[arXiv:2602.05903](https://arxiv.org/abs/2602.05903)）发现，它所测试的在国际象棋上训练的序列模型没有一个是可靠的（sound）：每一个都能被诱导走出非法着法。
-- **Human-Level Accuracy, Non-Human Strategies**（Li et al.，已发表，ECCV 2026，[arXiv:2609.22788](https://arxiv.org/abs/2609.22788)）报告，一个在物理预测上达到人类准确率（73.2% 对 74.2%）的视频编码器，在 26.4% 的题目上与人类的判断不一致，而人类彼此之间的不一致只有 4.8%。
+- **Human-Level Accuracy, Non-Human Strategies**（Li et al.，已发表，ECCV 2026，[DOI](https://doi.org/10.1007/978-3-032-37132-4_5)、[arXiv:2609.22788](https://arxiv.org/abs/2609.22788)）报告，一个在物理预测上达到人类准确率（73.2% 对 74.2%）的视频编码器，在 26.4% 的题目上与人类的判断不一致，而人类彼此之间的不一致只有 4.8%。
 - **Code World Models for General Game Playing**（Lehrach et al.，预印本，2025 年 10 月，[arXiv:2510.04542](https://arxiv.org/abs/2510.04542)；ICLR 2026 未证实）走的是另一条路：由 LLM 把世界模型写成一个 Python 程序，再交给经典规划器使用。
 
 **联系。** 代码世界模型就是一个由语言模型编写的微型游戏引擎：它的状态按构造就是精确的，而这正是 3.2 节中的像素模型所缺乏的性质。
@@ -310,7 +310,7 @@ r within tasks (task means removed): world model 0.75
 | T5. 世界模型作为评估器、强化学习环境和数据引擎 | RISE、Interactive World Simulator、DreamDojo、Veo 模拟器 | 在多样化场景上排序出错（PolaRiS、AnyRank） |
 | T6. JEPA 路线走向成熟 | LeWorldModel、它的可辨识性理论、分层规划 | 可预测但不可规划（RC-aux、DRILL、关于搜索的那篇论文） |
 | T7. 评测从外观转向功能、状态与校准 | World-in-World、Flip Test、CaliBench、ICAT | 排行榜成绩由各方自行报告，而且榜首靠的是 best-of-N 选择 |
-| T8. 控制接口拓宽，可控性被追溯到数据 | ActionParty、Solaris、WorldCanvas、Action Influence Maximization | 只有专家数据时，无论接口如何，可控性都有上限 |
+| T8. 控制接口拓宽，可控性（controllability）被追溯到数据 | ActionParty、Solaris、WorldCanvas、Action Influence Maximization | 只有专家数据时，无论接口如何，可控性都有上限 |
 
 表中有两项工作前文没有介绍：Infinite-World（Wu et al.，已发表，ICML 2026，[PMLR](https://proceedings.mlr.press/v306/wu26v.html)、[arXiv:2602.02393](https://arxiv.org/abs/2602.02393)），一种无位姿的压缩记忆；以及 DreamZero（2.4 节）。
 
@@ -388,7 +388,7 @@ T3 是图形学读者最应密切关注的趋势。第 4 篇在像素模型与�
 
 **证据。** Persistence Floors（[arXiv:2611.39709](https://arxiv.org/abs/2611.39709)，预印本）表明，对隐空间世界模型而言，复制最后一帧就能越过常用阈值，并把提升定义为 (分数 - 下限) / (上限 - 下限)。WorldMark（[arXiv:2604.21686](https://arxiv.org/abs/2604.21686)，预印本；第 5 篇）衡量交互式模型的动作遵循，但它的表格中没有免训练方法这一行。World-in-World（ICLR 2026）发现视觉质量不能预测任务成功。CodecMem（Zhu et al.，预印本，2026 年 12 月，[arXiv:2612.04174](https://arxiv.org/abs/2612.04174)）基于这样一个观察来构建记忆：经过运动补偿的变形就能解释一帧中的大部分内容。
 
-**空白与最接近的工作。** 没有一个交互式世界模型基准把深度变形预测器列为一行。WorldScore（ICCV 2025；第 5 篇）用同一套协议对 3D 生成器和视频模型排名，但没有零假设模型。R2M-Bench（[arXiv:2608.27328](https://arxiv.org/abs/2608.27328)，预印本）用来自同一次推演的对照来校正重访分数，而不是用外部的几何预测器。
+**空白与最接近的工作。** 没有一个交互式世界模型基准把深度变形（depth warp）预测器列为一行。WorldScore（ICCV 2025；第 5 篇）用同一套协议对 3D 生成器和视频模型排名，但没有零假设模型。R2M-Bench（[arXiv:2608.27328](https://arxiv.org/abs/2608.27328)，预印本）用来自同一次推演的对照来校正重访分数，而不是用外部的几何预测器。
 
 **方法。** 下限：F0 复制；F1 仅含旋转的单应变换（homography）；F2 深度变形，空洞用拉伸的背景填充；F3 = F2 加一个冻结的修复（inpainting）模型，单独报告，因为它本身就是一个生成器。归一化分数为
 
@@ -451,23 +451,23 @@ dynamic=True: copy 10.9 dB, warp 11.9 dB; a model at 22 dB has lift 0.46 over co
 
 **第一个实验（6 周，只需推理）。** 在一个阶跃响应基准上实现这些下限，在相同用例上运行三到四个开放的交互式模型，然后在一个重访基准上重复。
 
-**指标与假设。** 按指标、时间范围（1–10 秒）和动态程度（分为两半）分别计算提升，并给出 bootstrap 区间。预注册的主张：在 5 秒以内的相机跟随和重访指标上，深度变形在低动态的一半用例中至少达到学习模型中位数归一化分数的 70%，在高动态的一半中则低于 30%。如果它在低动态的一半中始终低于 40%，则该主张被证伪。
+**指标与假设。** 按指标、时间范围（1–10 秒）和动态程度（分为两半）分别计算提升，并给出 bootstrap 区间。预注册（pre-registered）的主张：在 5 秒以内的相机跟随和重访指标上，深度变形在低动态的一半用例中至少达到学习模型中位数归一化分数的 70%，在高动态的一半中则低于 30%。如果它在低动态的一半中始终低于 40%，则该主张被证伪。
 
 **风险。** 如果各个下限的分数处处都很低，结果就只是一篇简短的验证说明。基准作者也可能自己加上这样的行。**投稿目标：** NeurIPS 2027 Datasets and Benchmarks；可以先投 CVPR 或 ICCV 2027 的 workshop。
 
 ### 想法 2. 植入漂移：在不一致“剂量”已知的视频上检验漂移指标
 
-**构想。** 在把漂移指标用作强化学习奖励之前，先像检验一种化验方法那样检验它。渲染精确重访的相机回环，在第一次访问与返回之间植入分级的不一致，然后对每个已发表的指标提问：分数是否随剂量上升？对合法的变化是否保持沉默？一段静止不动的视频能得多少分？
+**构想。** 在把漂移指标用作强化学习奖励之前，先像检验一种化验方法那样检验它。渲染精确重访的相机回环，在第一次访问与返回之间植入分级的不一致，然后对每个已发表的指标提问：分数是否随剂量（dose）上升？对合法的变化是否保持沉默？一段静止不动的视频能得多少分？
 
 **证据。** WorldCompass（ICML 2026）指出不存在可靠的漂移指标，而且优化单一奖励会导致奖励投机（reward hacking）。WorldAlign（He et al.，预印本，2026 年 10 月，[arXiv:2610.12382](https://arxiv.org/abs/2610.12382)）加入了一个相机运动奖励，用作者的原话说，它“抑制”其几何奖励的“近乎静止的解”（discourages nearly static solutions）：这表明一致性奖励可以靠不动来满足。VGGRPO（An et al.，已发表，ECCV 2026，[arXiv:2603.26599](https://arxiv.org/abs/2603.26599)）已经用几何奖励对视频模型做后训练。BIFE（Zhang et al.，已发表，SIGGRAPH Asia 2026 Technical Communications，[arXiv:2511.22973](https://arxiv.org/abs/2511.22973)）和 OmniRoam（Liu et al.，已发表，SIGGRAPH 2026，[arXiv:2603.30045](https://arxiv.org/abs/2603.30045)）各自引入了自己的一致性度量。
 
 **空白与最接近的工作。** 还没有人在漂移已知的输入上对这些指标本身做基准测试。WorldMemBench（[arXiv:2610.19063](https://arxiv.org/abs/2610.19063)）、WanderBench（[arXiv:2611.12557](https://arxiv.org/abs/2611.12557)）、SceneMemBench（[arXiv:2611.31803](https://arxiv.org/abs/2611.31803)）和 Orbia（[arXiv:2610.20693](https://arxiv.org/abs/2610.20693)）都是 2026 年的预印本，它们给模型排名。R2M-Bench 已经相对一个时间基线做了归一化，必须作为竞争对手纳入比较。
 
-**方法。** 五种漂移类型（缓慢的曝光或色彩偏移、重访时的几何变形、物体消失、身份互换、纹理被重新臆造），每种五个剂量；另加指标不应惩罚的*合法*变化，例如一个在未被观察时移动了的物体。然后做一个选择测试：在来自真实多视角采集、留出了重访视图的回环上，为每个片段生成八个候选，分别用每个指标挑选，再测量所选结果与真实视图之间的误差。
+**方法。** 五种漂移类型（缓慢的曝光或色彩偏移、重访时的几何变形、物体消失、身份互换、纹理被重新臆造），每种五个剂量；另加指标不应惩罚的*合法*变化，例如一个在未被观察时移动了的物体。然后做一个选择测试：在来自真实多视角采集、重访视图被留出（held out）的回环上，为每个片段生成八个候选，分别用每个指标挑选，再测量所选结果与真实视图之间的误差。
 
 **第一个实验（6 周）。** 60 个渲染回环、三种漂移类型、四个已发表的指标；然后用一个开放模型在 100 个真实回环上做 best-of-8 选择。
 
-**指标与假设。** 对每个指标：与剂量的秩相关、最小可检出剂量、误报率，以及静止视频和缓慢变焦视频的得分。主张：对大多数指标而言，五种漂移类型中至少有两种给出平坦或非单调的剂量-反应关系，而按一个失效的指标做选择，得到的真实重访误差比随机选择更大。如果所有指标都是单调的，或者失效的指标仍然有帮助，则该主张被证伪。
+**指标与假设。** 对每个指标：与剂量的秩相关（rank correlation）、最小可检出剂量、误报率，以及静止视频和缓慢变焦视频的得分。主张：对大多数指标而言，五种漂移类型中至少有两种给出平坦或非单调的剂量-反应关系，而按一个失效的指标做选择，得到的真实重访误差比随机选择更大。如果所有指标都是单调的，或者失效的指标仍然有帮助，则该主张被证伪。
 
 **风险。** 植入的漂移可能与模型产生的漂移并不相像；用一个由人工评分的真实推演子集作为防护。**投稿目标：** ICCV 2027 或 SIGGRAPH Asia 2027。
 
@@ -475,7 +475,7 @@ dynamic=True: copy 10.9 dB, warp 11.9 dB; a model at 22 dB has lift 0.46 over co
 
 **构想。** 机织布可以自由弯曲，但布上两个标记点之间的距离永远不会超过它们的静止距离。这个不等式只凭点轨迹就能检查。用合规的和故意做成可拉伸的模拟对照（两者*以完全相同的方式渲染*）构建测试，测量视频模型违反它的频率，再用同样的片段去审核学习得到的物理评判模型。
 
-**证据。** PhyProbe（NeurIPS 2026）指出，还没有基准能在固定视觉质量的同时改变物理一致性。WMReward（CVPR 2026）提到它的评判者对材料属性的把握有限。PhysCoRe（CoRL 2026）和 RealSimLoop（Cen et al.，已发表，SIGGRAPH Asia 2026，[arXiv:2609.09828](https://arxiv.org/abs/2609.09828)）都需要一个显式的可微模拟器，才能把可变形物体处理对。PhysInOne（Zhou et al.，已发表，CVPR 2026，[arXiv:2604.09415](https://arxiv.org/abs/2604.09415)）借助模拟的真值揭示了 3D 动力学方面的差距。
+**证据。** PhyProbe（NeurIPS 2026）指出，还没有基准能在固定视觉质量的同时改变物理一致性。WMReward（CVPR 2026）提到它的评判者对材料属性的把握有限。PhysCoRe（CoRL 2026）和 RealSimLoop（Cen et al.，已发表，SIGGRAPH Asia 2026，[DOI](https://doi.org/10.1145/3829340.3842376)、[arXiv:2609.09828](https://arxiv.org/abs/2609.09828)）都需要一个显式的可微模拟器，才能把可变形物体处理对。PhysInOne（Zhou et al.，已发表，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_PhysInOne_Visual_Physics_Learning_and_Reasoning_in_One_Suite_CVPR_2026_paper.html)、[arXiv:2604.09415](https://arxiv.org/abs/2604.09415)）借助模拟的真值揭示了 3D 动力学方面的差距。
 
 **空白与最接近的工作。** PDI-Bench（[arXiv:2605.15185](https://arxiv.org/abs/2605.15185)，预印本）已经在计算基于跟踪的刚性残差，但针对的是刚性结构，也没有不合规的对照。PhysResponse（[arXiv:2611.24419](https://arxiv.org/abs/2611.24419)，预印本）通过模拟器反演，恢复生成的刚体运动中的重力和摩擦。两者都没有用质量匹配的不合规对照来检验单侧的材料约束。
 
@@ -495,7 +495,7 @@ $$
 
 ### 想法 4. r = 0.9 意味着什么？策略评估中的零假设评估器与真实试验当量
 
-**构想。** 定义一些看不到策略动作的评估器，测量它们能复现多少已发表的相关性；加上在匹配的初始状态上的回合级一致性；再把评估器的质量换算成*一次想象推演相当于多少次真实试验*。
+**构想。** 定义一些看不到策略动作的评估器，测量它们能复现多少已发表的相关性；加上在匹配的初始状态上的回合级（episode-level）一致性；再把评估器的质量换算成*一次想象推演相当于多少次真实试验*。
 
 **证据。** 3.8 节的数字：实验室中 $r$ 从 0.78 到 0.995（WorldGym、dWorldEval、DreamDojo），对比多样化场景上的排序错误和微乎其微的试验节省（PolaRiS、AnyRank）。Action Influence Maximization（CoRL 2026）表明，在演示数据上训练的模型无论给什么动作，都能渲染出一个类似专家的未来，而这正是零假设评估器所利用的。
 
@@ -521,9 +521,9 @@ $$
 
 **构想。** Action Influence Maximization 通过在线采集新数据来解决可控性弱的问题，但大多数团队只能选择用什么数据来训练。构建一个廉价的离线估计器，估计每次转移（transition）的动作影响；在真值已知的情形下验证它；用它为公开的机器人数据集绘制图谱；再检验按影响挑选的子集能否训练出可控性更强的世界模型。
 
-**证据。** 数据集上界，以及作者的报告：在模拟中，500 个主动采集的回合加 3,000 条演示，在可控性上与 300,000 个专家回合相当（CoRL 2026）。World-in-World（ICLR 2026）：在网络数据上预训练的生成器在未见过的环境中会忽略动作控制。CureWM（Xu et al.，预印本，2026 年 10 月，[arXiv:2610.09134](https://arxiv.org/abs/2610.09134)）：在 484 个留出的失败反事实样例上，作者报告在官方数据上微调后有 80% 的情况过于乐观。OPIE（Zhou et al.，预印本，2026 年 11 月，[arXiv:2611.39268](https://arxiv.org/abs/2611.39268)）：世界动作模型会按指令移动机械臂，却可能呈现另一个动作所导致的物体结果。
+**证据。** 数据集上界，以及作者的报告：在模拟中，500 个主动采集的回合加 3,000 条演示，在可控性上与 300,000 个专家回合相当（CoRL 2026）。World-in-World（ICLR 2026）：在网络数据上预训练的生成器在未见过的环境中会忽略动作控制。CureWM（Xu et al.，预印本，2026 年 10 月，[arXiv:2610.09134](https://arxiv.org/abs/2610.09134)）：在 484 个留出的失败反事实（counterfactual）样例上，作者报告在官方数据上微调后有 80% 的情况过于乐观。OPIE（Zhou et al.，预印本，2026 年 11 月，[arXiv:2611.39268](https://arxiv.org/abs/2611.39268)）：世界动作模型会按指令移动机械臂，却可能呈现另一个动作所导致的物体结果。
 
-**空白与最接近的工作。** 还没有人测量过现有公开语料的动作影响，也没有人用训练后模型的可控性来验证离线估计。*Robot Data Curation with Mutual Information Estimators*（Hejna et al.，已发表，RSS 2025，[arXiv:2502.08623](https://arxiv.org/abs/2502.08623)）用同一类估计器为策略而不是为世界模型筛选数据。DisCo（[arXiv:2606.07967](https://arxiv.org/abs/2606.07967)，预印本）把相机跟随差归因于相机表示的纠缠，这是一个需要加以控制的竞争性解释。
+**空白与最接近的工作。** 还没有人测量过现有公开语料的动作影响，也没有人用训练后模型的可控性来验证离线估计。*Robot Data Curation with Mutual Information Estimators*（Hejna et al.，已发表，RSS 2025，[RSS](https://www.roboticsproceedings.org/rss21/p023.html)、[arXiv:2502.08623](https://arxiv.org/abs/2502.08623)）用同一类估计器为策略而不是为世界模型筛选数据。DisCo（[arXiv:2606.07967](https://arxiv.org/abs/2606.07967)，预印本）把相机跟随差归因于相机表示的纠缠，这是一个需要加以控制的竞争性解释。
 
 **方法。** 在冻结的视频编码器特征上，拟合两个小型的下一特征预测器，一个带动作，一个不带。一次转移的影响就是交叉拟合（cross-fitted）得到的误差之差：
 
@@ -545,7 +545,7 @@ $$
 
 ### 想法 6. 它能记住多少个房间？世界模型记忆的容量曲线
 
-**构想。** 每篇记忆论文都只在一种规模的重访集上做评测。用程序化方法生成信息量已知的多房间世界，把一次游览作为真值上下文输入模型，随着世界变大测量回忆准确率，并与一个从未见过这些房间的模型比较。这样，容量就可以用房间数来表述，也可以用每个记忆 token 的比特数来表述。
+**构想。** 每篇记忆论文都只在一种规模的重访集上做评测。用程序化方法生成信息量已知的多房间世界，把一次游览作为真值上下文输入模型，随着世界变大测量回忆准确率（recall），并与一个从未见过这些房间的模型比较。这样，容量就可以用房间数来表述，也可以用每个记忆 token 的比特数来表述。
 
 **证据。** GIM-World 把任意长度的历史压缩成固定数量的 token，并且只在一个合成基准上做了评测。据作者所述，MemLearner 的记忆随生成时长线性增长。OctWorld 和 Persistent Planar Memory 是在它们碰巧达到的规模上做比较的。在感知方面，Cambrian-S（Yang et al.，预印本，2025 年 11 月，[arXiv:2511.04670](https://arxiv.org/abs/2511.04670)；ICLR 2026 未证实）报告，空间回忆准确率从 10 分钟视频上的 38.3% 降到 60 分钟视频上的 6.0%。
 
@@ -599,9 +599,9 @@ $$
 
 一个模型可能平均全变差（total variation）很小，而斜率比接近零：整体的结果比例是对的，但场景改变时它保持不变。无法判读的样本单独算作一类结果，因此管线中的某个环节不能靠渲染失败来显得校准良好。
 
-**第一个实验（4 周，2–4 块 GPU）。** 四个场景；一对开放的教师-学生模型；三个引导强度；约 5,000 段短视频。
+**第一个实验（4 周，2–4 块 GPU）。** 四个场景；一对开放的教师-学生模型；三个引导强度（guidance scale）；约 5,000 段短视频。
 
-**指标与假设。** 即使在边缘分布看起来校准良好的地方，条件斜率也不到参考斜率的一半；全变差随引导强度增大，在由物理评判者做选择时还会再次增大。
+**指标与假设。** 即使在边缘分布（marginals）看起来校准良好的地方，条件斜率也不到参考斜率的一半；全变差随引导强度增大，在由物理评判者做选择时还会再次增大。
 
 **风险。** 模型可能根本无法渲染这些场景，这会把校准和能力混为一谈；一小组实拍的对照视频会有帮助。**投稿目标：** NeurIPS 2027 Datasets and Benchmarks 或 TMLR。
 
@@ -609,9 +609,9 @@ $$
 
 **构想。** 把生成的漫游视频提升到 3D 时，帧与帧之间的光度不一致会变成漂浮物（floaters）和接缝。在扫描几何上测量：每个表面点的颜色方差中，有多少可以由类相机效应（逐帧的增益和白平衡）、空间变化的色调和视角相关性来解释；并检验在提升之前去掉前两者，能否改善留出视图的质量。
 
-**证据。** Lyra 2.0 的作者指出，视频模型会复现其训练采集数据中的曝光变化，而这会在高斯中造成伪影。WorldExplorer（Schneider et al.，已发表，SIGGRAPH Asia 2025，[arXiv:2506.01799](https://arxiv.org/abs/2506.01799)）报告闪烁会导致漂浮物。OmniX（Huang et al.，已发表，ECCV 2026，[arXiv:2510.26800](https://arxiv.org/abs/2510.26800)）为全景场景预测 PBR 材质，但金属度的预测较弱。DAGS（已发表，SIGGRAPH Asia 2026 Technical Communications，[arXiv:2610.02567](https://arxiv.org/abs/2610.02567)）报告了生成式渲染中残留的高光闪烁。
+**证据。** Lyra 2.0 的作者指出，视频模型会复现其训练采集数据中的曝光变化，而这会在高斯中造成伪影。WorldExplorer（Schneider et al.，已发表，SIGGRAPH Asia 2025，[DOI](https://doi.org/10.1145/3757377.3763946)、[arXiv:2506.01799](https://arxiv.org/abs/2506.01799)）报告闪烁会导致漂浮物。OmniX（Huang et al.，已发表，ECCV 2026，[arXiv:2510.26800](https://arxiv.org/abs/2510.26800)）为全景场景预测 PBR 材质，但金属度的预测较弱。DAGS（已发表，SIGGRAPH Asia 2026 Technical Communications，[DOI](https://doi.org/10.1145/3829339.3847818)、[arXiv:2610.02567](https://arxiv.org/abs/2610.02567)）报告了生成式渲染中残留的高光闪烁。
 
-**空白与最接近的工作。** WildAnySplat（Shaw et al.，已发表，SIGGRAPH Asia 2026，[arXiv:2611.31023](https://arxiv.org/abs/2611.31023)）在重建器内部让前馈泼溅对*真实*照片中的光照和 ISP 变化具有鲁棒性。还没有人测量过*生成*视频的不一致性相对于真实采集有多大，或者其中哪一部分可以校正。
+**空白与最接近的工作。** WildAnySplat（Shaw et al.，已发表，SIGGRAPH Asia 2026，[DOI](https://doi.org/10.1145/3829340.3842323)、[arXiv:2611.31023](https://arxiv.org/abs/2611.31023)）在重建器内部让前馈泼溅对*真实*照片中的光照和 ISP 变化具有鲁棒性。还没有人测量过*生成*视频的不一致性相对于真实采集有多大，或者其中哪一部分可以校正。
 
 **方法。** 以扫描场景中一张真实的第一帧为条件，让开放的相机可控模型沿一条录制好的路径生成视频，把各帧配准到扫描数据上，并按表面点 $p$ 和帧 $f$ 收集颜色样本 $c\_{p,f}$。拟合一个层级模型：
 
@@ -631,11 +631,11 @@ $$
 
 **构想。** 生成的场景是按渲染质量和稳定性检查来评判的，但在具身智能中，它们的用途是训练策略。先测量开放生成器实际会产生哪些缺陷，再把这些缺陷按校准过的剂量注入干净的交互式场景，测量策略迁移的效果。
 
-**证据。** 3.3 节中的 CoRL 2026 研究（真实成功率从 21.7% 到 75%，仅限抓取与放置）。REST3D 和 S4R（Dou et al.，已发表，ACM TOG 45(6)，[arXiv:2609.20524](https://arxiv.org/abs/2609.20524)）修复稳定性和相互穿透，并用物理有效性指标而不是策略结果来验证。PolaRiS 只用简单的系统辨识就达到 $r = 0.83$，说明有些缺陷是可以容忍的。WorldGen 的世界是静态的。
+**证据。** 3.3 节中的 CoRL 2026 研究（真实成功率从 21.7% 到 75%，仅限抓取与放置）。REST3D 和 S4R（Dou et al.，已发表，ACM TOG 45(6)，[DOI](https://doi.org/10.1145/3842510)、[arXiv:2609.20524](https://arxiv.org/abs/2609.20524)）修复稳定性和相互穿透，并用物理有效性指标而不是策略结果来验证。PolaRiS 只用简单的系统辨识就达到 $r = 0.83$，说明有些缺陷是可以容忍的。WorldGen 的世界是静态的。
 
 **空白与最接近的工作。** YUBI-Real2Sim（[arXiv:2610.17521](https://arxiv.org/abs/2610.17521)，预印本）测量泼溅伪影如何影响策略*评估*；其作者指出，这些结果还不能给出通用的场景验收准则。它涵盖的是重建的视觉伪影，而不是生成场景的物理缺陷，也不涉及训练价值。
 
-**方法。** 第 1 步，统计：在一组固定的提示词上运行两到三个开放场景生成器，测量碰撞网格误差、尺度误差、摩擦与质量误差、铰接部件被融合成刚体的比例，以及纹理与光照误差。第 2 步，注入：把每种缺陷以覆盖实测范围的四个幅度，单独或成对地施加到干净的手工制作场景中。第 3 步：在有缺陷的副本中用标准的视觉随机化训练策略，并在干净场景以及使用不同物理引擎的第二个模拟器中评估（[具身智能第 3 篇]({{ '/blog/2026/embodied-ai-03-simulation-platforms/' | relative_url }})）。
+**方法。** 第 1 步，统计：在一组固定的提示词上运行两到三个开放场景生成器，测量碰撞网格（collision mesh）误差、尺度误差、摩擦与质量误差、铰接（articulated）部件被融合成刚体的比例，以及纹理与光照误差。第 2 步，注入：把每种缺陷以覆盖实测范围的四个幅度，单独或成对地施加到干净的手工制作场景中。第 3 步：在有缺陷的副本中用标准的视觉随机化训练策略，并在干净场景以及使用不同物理引擎的第二个模拟器中评估（[具身智能第 3 篇]({{ '/blog/2026/embodied-ai-03-simulation-platforms/' | relative_url }})）。
 
 **第一个实验（6 周）。** 在 50 个场景上统计缺陷；三种技能、五种缺陷、四个剂量，外加三组缺陷对：在 GPU 并行模拟器上进行约 70 次短训练。
 
@@ -675,7 +675,7 @@ $$
 | Beyond Pixel Histories: World Models with Persistent 3D State (Garcin et al.) | ICML | 2026 | [arXiv:2603.03482](https://arxiv.org/abs/2603.03482)、[PMLR](https://proceedings.mlr.press/v306/garcin26a.html) | 以隐空间 3D 场景作为世界模型的状态 |
 | WorldCompass: Reinforcement Learning for Long-Horizon World Models (Wang et al.) | ICML | 2026 | [arXiv:2602.09022](https://arxiv.org/abs/2602.09022)、[PMLR](https://proceedings.mlr.press/v306/wang26iu.html) | 强化学习后训练；指出不存在漂移指标 |
 | Spatia: Video Generation with Updatable Spatial Memory (Zhao et al.) | CVPR | 2026 | [arXiv:2512.15716](https://arxiv.org/abs/2512.15716)、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Spatia_Video_Generation_with_Updatable_Spatial_Memory_CVPR_2026_paper.html) | 在生成帧上用 SLAM 更新的点云记忆 |
-| OctWorld: Long-Range World-Consistent Video Generation with Octree-Based 3D Mapping (Lv et al.) | ECCV | 2026 | [arXiv:2609.03919](https://arxiv.org/abs/2609.03919) | 自适应八叉树 TSDF 记忆 |
+| OctWorld: Long-Range World-Consistent Video Generation with Octree-Based 3D Mapping (Lv et al.) | ECCV | 2026 | [arXiv:2609.03919](https://arxiv.org/abs/2609.03919)、[DOI](https://doi.org/10.1007/978-3-032-37595-7_16) | 自适应八叉树 TSDF 记忆 |
 | AnchorWeave: World-Consistent Video Generation with Retrieved Local Spatial Memories (Wang et al.) | ECCV | 2026 | [arXiv:2602.14941](https://arxiv.org/abs/2602.14941) | 用局部记忆取代单一的融合重建 |
 | MemLearner: Learning to Query Context memory for Video World Models (Yu et al.) | ECCV | 2026 | [arXiv:2606.31734](https://arxiv.org/abs/2606.31734) | 学习得到的记忆读出 |
 | Teaching Video Generators to Remember: Eliciting Dynamic Memory for Out-of-Sight State Evolution (ReMind, Xu et al.) | NeurIPS（已接收） | 2026 | [arXiv:2605.25333](https://arxiv.org/abs/2605.25333) | 在视野之外演化的动态状态 |

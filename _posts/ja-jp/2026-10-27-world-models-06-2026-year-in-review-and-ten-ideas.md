@@ -144,7 +144,7 @@ $$
 {% include blog_figure.liquid path="assets/img/blog/world-models/06-memory-retrieval.svg" localized="true" width="100%" caption="記憶はどの過去フレームを検索すべきでしょうか。NumPy のトイ例です。カメラは 2 つの部屋を通って 349 フレーム歩き（点線）、出入口に戻って左の部屋をのぞき込みます。縁の濃い黄色の点が、記憶が補うべき点です。いま見えていて、以前のフレームには見えていたが、コンテキスト内の 6 フレームには見えていない点です。各ルールは以前のフレームを 3 つ検索します（ピンが位置と視線方向を示します）。最も近いカメラ姿勢はカメラの近くにあったフレームを返し、姿勢だけから計算した視錐台の重なりは、視野の円錐が壁を横切ったフレームを返します。遮蔽を考慮した可視性を使う 2 つのルールは、実際に左の部屋を見ていたフレームを見つけます。下：66 回の再訪すべてにわたって、検索したフレームが見ていた必要な点の割合で、平均は 0.19、0.57、0.80、1.00 です。2 つの 3D ルールはトイ例の真の幾何を使うので、幾何が正しい 3D 記憶にとっての上限です。" %}
 
 - **PERSIST**（Garcin et al.、出版済み、ICML 2026、[PMLR](https://proceedings.mlr.press/v306/garcin26a.html)、[arXiv:2603.03482](https://arxiv.org/abs/2603.03482)）は、潜在的な 3D シーンをシミュレートし、そこからガイドとなるフレームをレンダリングします。エージェントの視野の外のダイナミクスも追跡しますが、3D の正解データによる教師が必要で、保持できる領域は有限です。
-- **Spatia**（Zhao et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Spatia_Video_Generation_with_Updatable_Spatial_Memory_CVPR_2026_paper.html)、[arXiv:2512.15716](https://arxiv.org/abs/2512.15716)）は静的な点群を保持し、自分が生成したフレームに SLAM を実行してそれを更新します（[3D ビジョン第 6 回]({{ '/blog/2026/3d-vision-06-visual-slam/' | relative_url }})）。**OctWorld**（Lv et al.、出版済み、ECCV 2026、[arXiv:2609.03919](https://arxiv.org/abs/2609.03919)）は、生成した RGB-D を疎な八分木（octree）の TSDF に統合します。著者らは、点群キャッシュの 19.89 dB に対して 23.47 dB の再投影（reprojection）PSNR を報告しています。**Persistent Planar Memory**（He et al.、採択、NeurIPS 2026、[arXiv:2610.23795](https://arxiv.org/abs/2610.23795)）は、それぞれ 7 つのパラメータを持つ向き付きの平面を保存し、著者らによればシーンあたり約 5 MB です。
+- **Spatia**（Zhao et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Spatia_Video_Generation_with_Updatable_Spatial_Memory_CVPR_2026_paper.html)、[arXiv:2512.15716](https://arxiv.org/abs/2512.15716)）は静的な点群を保持し、自分が生成したフレームに SLAM を実行してそれを更新します（[3D ビジョン第 6 回]({{ '/blog/2026/3d-vision-06-visual-slam/' | relative_url }})）。**OctWorld**（Lv et al.、出版済み、ECCV 2026、[DOI](https://doi.org/10.1007/978-3-032-37595-7_16)、[arXiv:2609.03919](https://arxiv.org/abs/2609.03919)）は、生成した RGB-D を疎な八分木（octree）の TSDF に統合します。著者らは、点群キャッシュの 19.89 dB に対して 23.47 dB の再投影（reprojection）PSNR を報告しています。**Persistent Planar Memory**（He et al.、採択、NeurIPS 2026、[arXiv:2610.23795](https://arxiv.org/abs/2610.23795)）は、それぞれ 7 つのパラメータを持つ向き付きの平面を保存し、著者らによればシーンあたり約 5 MB です。
 - **AnchorWeave**（Wang et al.、出版済み、ECCV 2026、[arXiv:2602.14941](https://arxiv.org/abs/2602.14941)）は逆の立場をとります。すべてを 1 つの大域的な再構成に統合するとずれが焼き込まれてしまうので、多数の局所的な記憶を保持し、被覆によって検索します。著者らは、残った誤差はやはり記憶に書き込まれ、蓄積しうると付け加えています。
 - **MemLearner**（Yu et al.、出版済み、ECCV 2026、[arXiv:2606.31734](https://arxiv.org/abs/2606.31734)）は、動画トランスフォーマーの内部で読み出しを学習します。**GIM-World**（Wei et al.、採択、SIGGRAPH Asia 2026、[arXiv:2606.02436](https://arxiv.org/abs/2606.02436)）は、履歴を固定数のトークンに圧縮し、学習中に幾何をそのトークンへ蒸留します。
 - **ReMind**（Xu et al.、採択、NeurIPS 2026、[arXiv:2605.25333](https://arxiv.org/abs/2605.25333)）は、第 3 回で永続的な動的状態と呼んだもの、つまり観測されていない間も変化し続けるものを対象とします。著者らは、短い遮蔽や暗闇では改善を報告する一方、長い空白についての系統的な実験は否定的な結果だったと述べています。
@@ -158,7 +158,7 @@ $$
 - **Lyra 2.0**（Shen et al.、採択、SIGGRAPH Asia 2026、[arXiv:2604.13036](https://arxiv.org/abs/2604.13036)）は、ユーザーが描いた経路に沿ってウォークスルー（walkthrough）動画を生成し、それを 3D ガウシアンに持ち上げ（lift）、フレームごとの幾何を*どの過去フレームを検索するかを決めるためだけに*使います。著者らは、ベースラインが 800 フレーム前後で劣化する一方で Lyra 2.0 は構造を保つと報告し、シーンを Isaac Sim に書き出しています。限界としては、静的なシーンに限られることと、学習データの撮影から受け継いだ露出のばらつきがガウシアンにアーティファクトを生むことの 2 つを挙げています。
 - **WorldGen**（Wang et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_WorldGen_From_Text_to_Traversable_and_Interactive_3D_Worlds_CVPR_2026_paper.html)、[arXiv:2511.16825](https://arxiv.org/abs/2511.16825)）は、テキストから歩き回れるメッシュの世界を作ります。プロシージャルなブロックアウト（blockout）がナビゲーションメッシュ（navigation mesh）を与え、画像から 3D への生成をそれに条件付けることで、歩ける領域が歩けるままに保たれます。著者らによる限界は、範囲が有限で、単一階のシーンに限られることです。
 - **REST3D**（Ma et al.、採択、SIGGRAPH Asia 2026、[arXiv:2605.30338](https://arxiv.org/abs/2605.30338)）は、支持関係の木を構築し、物理的な制約のもとで最適化することで、1 枚の画像を物理的に安定したシーンに変えます。対象は剛体のみです。
-- **BulletTime**（Wang et al.、出版済み、CVPR 2026、[arXiv:2512.05076](https://arxiv.org/abs/2512.05076)）は、世界の時間をカメラ姿勢から切り離すので、カメラを動かしながらダイナミクスを止めたり再生したりできます。**AEON**（Zhang et al.、採択、NeurIPS 2026、[arXiv:2610.28631](https://arxiv.org/abs/2610.28631)）は、動画の潜在表現を直接 4D ガウシアンにデコードします。
+- **BulletTime**（Wang et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_BulletTime_Decoupled_Control_of_Time_and_Camera_Pose_for_Video_CVPR_2026_paper.html)、[arXiv:2512.05076](https://arxiv.org/abs/2512.05076)）は、世界の時間をカメラ姿勢から切り離すので、カメラを動かしながらダイナミクスを止めたり再生したりできます。**AEON**（Zhang et al.、採択、NeurIPS 2026、[arXiv:2610.28631](https://arxiv.org/abs/2610.28631)）は、動画の潜在表現を直接 4D ガウシアンにデコードします。
 - **Scaling Sim-to-Real VLA Reinforcement Learning with Generative 3D Worlds**（Choi et al.、採択、CoRL 2026、[arXiv:2603.18532](https://arxiv.org/abs/2603.18532)）が、その有用性のテストです。生成した 100 のシーンで方策を強化学習によって微調整し、著者らは実世界の成功率が 21.7% から 75% に上がったと報告しています。ただし、ピックアンドプレースのみです。
 
 **つながり。** グラフィックスの知識が最も直接に生きるのがここです。ナビゲーションメッシュ、衝突用のプロキシ、めり込み（interpenetration）の解消、PBR マテリアルなどです。しかしシーンの検証はレンダリングと安定性の指標で行われており、エージェントがその中で何を学ぶかでは検証されていません（アイデア 10）。
@@ -193,7 +193,7 @@ $$
 **何が変わったか。** 第 1 回の更新では、世界行動モデル（world action model, WAM）のプレプリントは 2 本でした。今では ICLR、RSS、NeurIPS、CoRL にまたがる一群があり、テスト時にどれだけ動画を生成すべきかについて論争があります。
 
 - **Cosmos Policy**（Kim et al.、出版済み、ICLR 2026、[arXiv:2601.16163](https://arxiv.org/abs/2601.16163)）は、行動、将来の状態、価値を、事前学習済み動画モデルの追加の潜在フレームとして符号化し、best-of-N でプランニングします。著者らは、プランニング時に行動チャンク（action chunk）あたり約 5 秒かかると報告しています。
-- **mimic-video**（Pai et al.、出版済み、RSS 2026、[arXiv:2512.15692](https://arxiv.org/abs/2512.15692)）は、動画のノイズ除去を途中までしか行わず、隠れ状態から行動をデコードします。
+- **mimic-video**（Pai et al.、出版済み、RSS 2026、[RSS](https://www.roboticsproceedings.org/rss22/p077.html)、[arXiv:2512.15692](https://arxiv.org/abs/2512.15692)）は、動画のノイズ除去を途中までしか行わず、隠れ状態から行動をデコードします。
 - **Fast-WAM**（Yuan et al.、プレプリント、2026 年 3 月、[arXiv:2603.16666](https://arxiv.org/abs/2603.16666)。NeurIPS 2026 への採択は未確認）は、動画を学習信号として残し、テスト時の生成を省きます。著者らは 190 ms のレイテンシを報告し、動画との共同学習を取り除くほうが、テスト時の想像を取り除くよりはるかに大きな害があると述べています。**TAPESTRY**（Collins et al.、採択、CoRL 2026、[arXiv:2610.36823](https://arxiv.org/abs/2610.36823)）は、1 回のノイズ除去ステップでチャンクあたり 84 ms を報告しています。
 - **RISE**（Yang et al.、出版済み、RSS 2026、[RSS](https://www.roboticsproceedings.org/rss22/p012.html)、[arXiv:2602.11075](https://arxiv.org/abs/2602.11075)）は、ダイナミクスモデルと、それとは別の進捗価値モデル（progress-value model）を使い、視覚・言語・行動モデル（vision-language-action model）のオンポリシー強化学習を完全に想像の中で行います。
 - **Interactive World Simulator**（Wang et al.、出版済み、RSS 2026、[RSS](https://www.roboticsproceedings.org/rss22/p018.html)、[arXiv:2603.08546](https://arxiv.org/abs/2603.08546)）は、人が学習済みモデルの*中で*遠隔操作（teleoperation）できるようにします。著者らは、このデータで学習した模倣方策が、同じ量の実データで学習した方策と同等になると報告しています。ただし、タスクごとに 1 つのモデルで、解像度は 128x128 です。
@@ -207,7 +207,7 @@ $$
 **何が変わったか。** 自動運転のモデルはピクセルの前に構造を予測するようになり、そのベンチマークは最も成熟しています。
 
 - **WorldLens**（Liang et al.、出版済み、CVPR 2026 口頭発表、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Liang_WorldLens_Full-Spectrum_Evaluations_of_Driving_World_Models_in_Real_World_CVPR_2026_paper.html)、[arXiv:2512.10958](https://arxiv.org/abs/2512.10958)）は、運転の世界モデルを、生成、再構成、行動追従、下流タスク、人間の選好の 5 つの側面で採点します。著者らは、すべての側面で良いモデルは 1 つもないことを見いだしています。
-- **GenieDrive**（Yang et al.、出版済み、CVPR 2026、[arXiv:2512.12751](https://arxiv.org/abs/2512.12751)）は、まず操作入力のもとで 4D の占有（occupancy）を予測し、そこから動画をレンダリングします。
+- **GenieDrive**（Yang et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_GenieDrive_Towards_Physics-Aware_Driving_World_Model_with_4D_Occupancy_Guided_CVPR_2026_paper.html)、[arXiv:2512.12751](https://arxiv.org/abs/2512.12751)）は、まず操作入力のもとで 4D の占有（occupancy）を予測し、そこから動画をレンダリングします。
 - **DreamStream**（Leng et al.、採択、CoRL 2026、[arXiv:2609.26792](https://arxiv.org/abs/2609.26792)）は、交通シミュレータと蒸留した動画モデルを組み合わせ、FD-$\pi$ を提案します。公開されている運転方策のシーン特徴の上でのフレシェ距離（Fréchet distance）です。FID はシミュレータの順位を誤るからです。
 - **UNIVERSE**（Liu et al.、採択、NeurIPS 2026、[arXiv:2607.05133](https://arxiv.org/abs/2607.05133)）は、Fast-WAM の問いの自動運転版です。著者らは、軌道だけの推論が、動画と行動を結合したロールアウト（rollout）より 4.3 倍速く、精度は同程度だと報告しています。
 
@@ -217,10 +217,10 @@ $$
 
 **何が変わったか。** 現在は 2 つの戦略が共存しています。ソルバーをループに組み込むか、2 つ目のモデルを批評家（critic）として使うかです。
 
-- **Physical Simulator In-the-Loop Video Generation**（Foo et al.、出版済み、CVPR 2026、[arXiv:2603.06408](https://arxiv.org/abs/2603.06408)）は、下書きの動画からシーンを再構成し、物質点法（material point method）でシミュレートし、シミュレートした軌道に沿って動画を生成し直します。
+- **Physical Simulator In-the-Loop Video Generation**（Foo et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Foo_Physical_Simulator_In-the-Loop_Video_Generation_CVPR_2026_paper.html)、[arXiv:2603.06408](https://arxiv.org/abs/2603.06408)）は、下書きの動画からシーンを再構成し、物質点法（material point method）でシミュレートし、シミュレートした軌道に沿って動画を生成し直します。
 - **WMReward**（Yuan et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Yuan_Inference-time_Physics_Alignment_of_Video_Generative_Models_with_Latent_World_CVPR_2026_paper.html)、[arXiv:2601.10553](https://arxiv.org/abs/2601.10553)）は、V-JEPA 2 の予測の「驚き」を報酬として使い、変更していない生成器の best-of-N 選択とガイダンスを行います。著者らは、この批評家の重さや摩擦の理解は限られていると述べています。
 - **PhysCoRe**（Yin et al.、採択、CoRL 2026、[arXiv:2607.20653](https://arxiv.org/abs/2607.20653)）は、微分可能なシミュレータをバックボーンとして使い、弾性体と弾塑性体について残差だけを学習します。
-- **Interpreting Physics in Video World Models**（Joseph et al.、出版済み、ICML 2026、[arXiv:2602.07050](https://arxiv.org/abs/2602.07050)）は、動画エンコーダの内部を調べ、運動の方向はコンパクトな変数ではなく、高次元の集団符号（population code）として表されていると報告しています。
+- **Interpreting Physics in Video World Models**（Joseph et al.、出版済み、ICML 2026、[PMLR](https://proceedings.mlr.press/v306/joseph26a.html)、[arXiv:2602.07050](https://arxiv.org/abs/2602.07050)）は、動画エンコーダの内部を調べ、運動の方向はコンパクトな変数ではなく、高次元の集団符号（population code）として表されていると報告しています。
 
 **つながり。** これらは[グラフィックス第 7 回]({{ '/blog/2026/graphics-07-physically-based-simulation/' | relative_url }})のシミュレータを、制約や審判として使うものです。弱いのは測定の側です。**PhyProbe**（Ku et al.、採択、NeurIPS 2026、[arXiv:2609.38377](https://arxiv.org/abs/2609.38377)）は、視覚的な品質を固定したまま物理的な一貫性を変化させるベンチマークは存在しないと述べています（アイデア 3）。
 
@@ -280,9 +280,9 @@ r within tasks (task means removed): world model 0.75
 **何が変わったか。** 本サーベイでは、少なくとも 10 のシステムがリアルタイム生成を報告しており、この方向の論文はその副作用を研究しています。
 
 - **Self Forcing**（Huang et al.、出版済み、NeurIPS 2025 スポットライト、[NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f4823f831af67a3ef15e41a85434422a-Abstract-Conference.html)、[arXiv:2506.08009](https://arxiv.org/abs/2506.08009)）は、第 2 回ではプレプリントとして扱いましたが、基本のレシピです。因果的な少ステップ（few-step）モデルを、分布マッチング（distribution matching）の損失で、自分自身のロールアウトの上で学習します。
-- **BAgger**（Po et al.、出版済み、CVPR 2026、[arXiv:2512.12080](https://arxiv.org/abs/2512.12080)）は蒸留を使いません。モデルをロールアウトし、ドリフトしたロールアウトを*逆向きにして*実フレームへ戻る軌道を作り、それで学習します。**Stable Video Infinity**（Li et al.、出版済み、ICLR 2026、[arXiv:2510.09212](https://arxiv.org/abs/2510.09212)）は、モデル自身の誤差を入力に再利用します。
+- **BAgger**（Po et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Po_BAgger_Backwards_Aggregation_for_Mitigating_Drift_in_Autoregressive_Video_Diffusion_CVPR_2026_paper.html)、[arXiv:2512.12080](https://arxiv.org/abs/2512.12080)）は蒸留を使いません。モデルをロールアウトし、ドリフトしたロールアウトを*逆向きにして*実フレームへ戻る軌道を作り、それで学習します。**Stable Video Infinity**（Li et al.、出版済み、ICLR 2026、[arXiv:2510.09212](https://arxiv.org/abs/2510.09212)）は、モデル自身の誤差を入力に再利用します。
 - **Uncertainty DMD**（Duan et al.、採択、SIGGRAPH Asia 2026、[arXiv:2609.11265](https://arxiv.org/abs/2609.11265)）は、1 つの代償を診断します。少ステップの蒸留は異なるノイズをほぼ同じ最初のチャンクに写し、キャッシュがその崩壊を伝播させるのです。
-- **DeltaTok**（Kerssies et al.、出版済み、CVPR 2026、[arXiv:2604.04913](https://arxiv.org/abs/2604.04913)）は、連続するフレームの特徴の*差分*を 1 つのトークンとして符号化します。著者らは、512x512 でトークン数を 1,024 分の 1 に減らしたと報告しています。
+- **DeltaTok**（Kerssies et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Kerssies_A_Frame_is_Worth_One_Token_Efficient_Generative_World_Modeling_CVPR_2026_paper.html)、[arXiv:2604.04913](https://arxiv.org/abs/2604.04913)）は、連続するフレームの特徴の*差分*を 1 つのトークンとして符号化します。著者らは、512x512 でトークン数を 1,024 分の 1 に減らしたと報告しています。
 
 **つながり。** リスクのもとでのプランニングに使う世界モデルは、未来の正しい*広がり*を出さなければなりませんが、すべてのリアルタイムシステムが使う高速化は、その広がりを小さくします（アイデア 8）。
 
@@ -292,7 +292,7 @@ r within tasks (task means removed): world model 0.75
 
 - **From Kepler to Newton**（Liu et al.、出版済み、ICML 2026、[PMLR](https://proceedings.mlr.press/v306/liu26aj.html)、[arXiv:2602.06923](https://arxiv.org/abs/2602.06923)）は、惑星の運動でトランスフォーマーを学習します。力に基づくモデルが現れるのは、コンテキストを 2 ステップに制限したときだけです。それ以外では、ネットワークは高い精度で楕円をフィットします。
 - **Verification of the Implicit World Model in a Generative Model via Adversarial Sequences**（Balogh and Jelasity、出版済み、ICLR 2026、[arXiv:2602.05903](https://arxiv.org/abs/2602.05903)）は、テストしたチェスの系列モデルのどれも健全（sound）ではないことを見いだしています。どのモデルも、不正な手へと誘導できるのです。
-- **Human-Level Accuracy, Non-Human Strategies**（Li et al.、出版済み、ECCV 2026、[arXiv:2609.22788](https://arxiv.org/abs/2609.22788)）は、物理的な予測で人間並みの正解率（73.2% 対 74.2%）の動画エンコーダが、26.4% の項目で人間と判断が食い違うと報告しています。人間同士の食い違いは 4.8% です。
+- **Human-Level Accuracy, Non-Human Strategies**（Li et al.、出版済み、ECCV 2026、[DOI](https://doi.org/10.1007/978-3-032-37132-4_5)、[arXiv:2609.22788](https://arxiv.org/abs/2609.22788)）は、物理的な予測で人間並みの正解率（73.2% 対 74.2%）の動画エンコーダが、26.4% の項目で人間と判断が食い違うと報告しています。人間同士の食い違いは 4.8% です。
 - **Code World Models for General Game Playing**（Lehrach et al.、プレプリント、2025 年 10 月、[arXiv:2510.04542](https://arxiv.org/abs/2510.04542)。ICLR 2026 への採択は未確認）は、別の道をとります。LLM が世界モデルを Python のプログラムとして書き、それを古典的なプランナーが使います。
 
 **つながり。** コードの世界モデルは、言語モデルが書いた小さなゲームエンジンです。その状態は構造上正確で、これは 3.2 節のピクセルモデルに欠けている性質です。
@@ -475,7 +475,7 @@ dynamic=True: copy 10.9 dB, warp 11.9 dB; a model at 22 dB has lift 0.46 over co
 
 **概要。** 織物の布は自由に曲がりますが、布の上に印をつけた 2 点が、静止時の距離より離れることは決してありません。この不等式は点の追跡（point track）だけから確認できます。有効なものと、わざと伸びるようにしたものの 2 種類のシミュレーションによる対照を*同じようにレンダリングして*テストを作り、動画モデルがこの不等式に違反する頻度を測り、さらに同じクリップで、学習した物理の判定者（judge）を監査します。
 
-**根拠。** PhyProbe（NeurIPS 2026）は、視覚的な品質を固定したまま物理的な一貫性を変化させるベンチマークはないと述べています。WMReward（CVPR 2026）は、その批評家が材料の性質を十分に捉えていないことを指摘しています。PhysCoRe（CoRL 2026）と RealSimLoop（Cen et al.、出版済み、SIGGRAPH Asia 2026、[arXiv:2609.09828](https://arxiv.org/abs/2609.09828)）は、どちらも変形体を正しく扱うために明示的な微分可能シミュレータを必要とします。PhysInOne（Zhou et al.、出版済み、CVPR 2026、[arXiv:2604.09415](https://arxiv.org/abs/2604.09415)）は、シミュレーションによる正解データを使って、3D ダイナミクスの欠落を明らかにしています。
+**根拠。** PhyProbe（NeurIPS 2026）は、視覚的な品質を固定したまま物理的な一貫性を変化させるベンチマークはないと述べています。WMReward（CVPR 2026）は、その批評家が材料の性質を十分に捉えていないことを指摘しています。PhysCoRe（CoRL 2026）と RealSimLoop（Cen et al.、出版済み、SIGGRAPH Asia 2026、[DOI](https://doi.org/10.1145/3829340.3842376)、[arXiv:2609.09828](https://arxiv.org/abs/2609.09828)）は、どちらも変形体を正しく扱うために明示的な微分可能シミュレータを必要とします。PhysInOne（Zhou et al.、出版済み、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_PhysInOne_Visual_Physics_Learning_and_Reasoning_in_One_Suite_CVPR_2026_paper.html)、[arXiv:2604.09415](https://arxiv.org/abs/2604.09415)）は、シミュレーションによる正解データを使って、3D ダイナミクスの欠落を明らかにしています。
 
 **空白と最も近い研究。** PDI-Bench（[arXiv:2605.15185](https://arxiv.org/abs/2605.15185)、プレプリント）は、追跡に基づく剛性の残差をすでに計算していますが、対象は剛体の構造で、無効な対照はありません。PhysResponse（[arXiv:2611.24419](https://arxiv.org/abs/2611.24419)、プレプリント）は、シミュレータの逆問題を解くことで、生成された剛体運動の重力と摩擦を復元します。どちらも、品質をそろえた無効な対照を用いて、材料の片側制約（one-sided constraint）を検証してはいません。
 
@@ -523,7 +523,7 @@ $$
 
 **根拠。** データセットによる上限と、シミュレーションで、能動的に集めた 500 エピソードと 3k のデモンストレーションが、制御可能性において 300k のエキスパートエピソードに並ぶという著者らの報告（CoRL 2026）。World-in-World（ICLR 2026）：Web で事前学習した生成器は、未知の環境で行動による制御を無視する。CureWM（Xu et al.、プレプリント、2026 年 10 月、[arXiv:2610.09134](https://arxiv.org/abs/2610.09134)）：著者らは、取り置いた 484 の失敗の反実仮想（counterfactual）について、公式データで微調整した後に 80% の楽観（optimism）を報告している。OPIE（Zhou et al.、プレプリント、2026 年 11 月、[arXiv:2611.39268](https://arxiv.org/abs/2611.39268)）：世界行動モデルは指令どおりにアームを動かしながら、別の行動の結果として生じる物体の状態を示すことがある。
 
-**空白と最も近い研究。** 既存の公開コーパスの行動影響を測った人も、オフラインの推定値を学習したモデルの制御可能性に照らして検証した人もいません。*Robot Data Curation with Mutual Information Estimators*（Hejna et al.、出版済み、RSS 2025、[arXiv:2502.08623](https://arxiv.org/abs/2502.08623)）は同じ系統の推定量を使ってデータを選別していますが、対象は世界モデルではなく方策です。DisCo（[arXiv:2606.07967](https://arxiv.org/abs/2606.07967)、プレプリント）は、カメラ追従の悪さをカメラの表現のもつれ（entanglement）に帰しています。これは、統制すべき競合する説明です。
+**空白と最も近い研究。** 既存の公開コーパスの行動影響を測った人も、オフラインの推定値を学習したモデルの制御可能性に照らして検証した人もいません。*Robot Data Curation with Mutual Information Estimators*（Hejna et al.、出版済み、RSS 2025、[RSS](https://www.roboticsproceedings.org/rss21/p023.html)、[arXiv:2502.08623](https://arxiv.org/abs/2502.08623)）は同じ系統の推定量を使ってデータを選別していますが、対象は世界モデルではなく方策です。DisCo（[arXiv:2606.07967](https://arxiv.org/abs/2606.07967)、プレプリント）は、カメラ追従の悪さをカメラの表現のもつれ（entanglement）に帰しています。これは、統制すべき競合する説明です。
 
 **方法。** 凍結した動画エンコーダの特徴の上で、次の特徴を予測する小さな予測器を、行動ありとなしの 2 つフィットします。遷移の影響は、交差フィット（cross-fitting）した誤差の差です。
 
@@ -609,9 +609,9 @@ $$
 
 **概要。** 生成したウォークスルーを 3D に持ち上げると、フレーム間の測光的な（photometric）不整合が、フローター（floater）や継ぎ目になります。スキャンした幾何の上で、表面点ごとの色の分散のうち、カメラ的な効果（フレームごとのゲインとホワイトバランス）、空間的に変化するトーン、視点依存性がそれぞれどれだけを説明するかを測り、最初の 2 つを持ち上げる前に取り除くと、取り置いたビューが改善するかどうかを検証します。
 
-**根拠。** Lyra 2.0 の著者らは、動画モデルが学習データの撮影の露出のばらつきを再現し、それがガウシアンにアーティファクトを生むと述べています。WorldExplorer（Schneider et al.、出版済み、SIGGRAPH Asia 2025、[arXiv:2506.01799](https://arxiv.org/abs/2506.01799)）は、ちらつきがフローターにつながると報告しています。OmniX（Huang et al.、出版済み、ECCV 2026、[arXiv:2510.26800](https://arxiv.org/abs/2510.26800)）はパノラマのシーンの PBR マテリアルを予測しますが、金属度（metallic）の予測は弱いです。DAGS（出版済み、SIGGRAPH Asia 2026 Technical Communications、[arXiv:2610.02567](https://arxiv.org/abs/2610.02567)）は、生成的なレンダリングに残る鏡面反射のちらつきを報告しています。
+**根拠。** Lyra 2.0 の著者らは、動画モデルが学習データの撮影の露出のばらつきを再現し、それがガウシアンにアーティファクトを生むと述べています。WorldExplorer（Schneider et al.、出版済み、SIGGRAPH Asia 2025、[DOI](https://doi.org/10.1145/3757377.3763946)、[arXiv:2506.01799](https://arxiv.org/abs/2506.01799)）は、ちらつきがフローターにつながると報告しています。OmniX（Huang et al.、出版済み、ECCV 2026、[arXiv:2510.26800](https://arxiv.org/abs/2510.26800)）はパノラマのシーンの PBR マテリアルを予測しますが、金属度（metallic）の予測は弱いです。DAGS（出版済み、SIGGRAPH Asia 2026 Technical Communications、[DOI](https://doi.org/10.1145/3829339.3847818)、[arXiv:2610.02567](https://arxiv.org/abs/2610.02567)）は、生成的なレンダリングに残る鏡面反射のちらつきを報告しています。
 
-**空白と最も近い研究。** WildAnySplat（Shaw et al.、出版済み、SIGGRAPH Asia 2026、[arXiv:2611.31023](https://arxiv.org/abs/2611.31023)）は、*実際の*写真での照明と ISP のばらつきに対して、再構成器の内部でフィードフォワードのスプラッティングを頑健にします。*生成された*動画の不整合が実際の撮影と比べてどれほど大きいのか、そのどの部分が補正できるのかを測った人はいません。
+**空白と最も近い研究。** WildAnySplat（Shaw et al.、出版済み、SIGGRAPH Asia 2026、[DOI](https://doi.org/10.1145/3829340.3842323)、[arXiv:2611.31023](https://arxiv.org/abs/2611.31023)）は、*実際の*写真での照明と ISP のばらつきに対して、再構成器の内部でフィードフォワードのスプラッティングを頑健にします。*生成された*動画の不整合が実際の撮影と比べてどれほど大きいのか、そのどの部分が補正できるのかを測った人はいません。
 
 **方法。** オープンなカメラ制御モデルを、スキャンしたシーンの実際の最初のフレームで条件付け、記録した経路に沿って生成し、フレームをスキャンに位置合わせして、表面点 $p$ とフレーム $f$ ごとの色のサンプル $c\_{p,f}$ を集めます。次の階層をフィットします。
 
@@ -631,7 +631,7 @@ $$
 
 **概要。** 生成されたシーンはレンダリングの品質と安定性のチェックで判断されていますが、身体性 AI での目的は方策を学習させることです。オープンな生成器が実際にどんな欠陥を生むかを測り、その欠陥を較正した用量できれいなインタラクティブシーンに注入し、方策の転移を測ります。
 
-**根拠。** 3.3 節の CoRL 2026 の研究（実機の成功率が 21.7% から 75% へ。ピックアンドプレースのみ）。REST3D と S4R（Dou et al.、出版済み、ACM TOG 45(6)、[arXiv:2609.20524](https://arxiv.org/abs/2609.20524)）は安定性とめり込みを修復し、方策の結果ではなく、物理的な妥当性の指標で検証しています。PolaRiS は単純なシステム同定（system identification）で $r = 0.83$ に達するので、許容できる欠陥もあります。WorldGen の世界は静的です。
+**根拠。** 3.3 節の CoRL 2026 の研究（実機の成功率が 21.7% から 75% へ。ピックアンドプレースのみ）。REST3D と S4R（Dou et al.、出版済み、ACM TOG 45(6)、[DOI](https://doi.org/10.1145/3842510)、[arXiv:2609.20524](https://arxiv.org/abs/2609.20524)）は安定性とめり込みを修復し、方策の結果ではなく、物理的な妥当性の指標で検証しています。PolaRiS は単純なシステム同定（system identification）で $r = 0.83$ に達するので、許容できる欠陥もあります。WorldGen の世界は静的です。
 
 **空白と最も近い研究。** YUBI-Real2Sim（[arXiv:2610.17521](https://arxiv.org/abs/2610.17521)、プレプリント）は、スプラットのアーティファクトが方策の*評価*にどう影響するかを測っています。著者らは、その結果からはまだシーンを受け入れるための一般的なルールは得られないと述べています。扱っているのは再構成の視覚的なアーティファクトであり、生成されたシーンの物理的な欠陥も、学習にとっての価値も扱っていません。
 
@@ -675,7 +675,7 @@ $$
 | Beyond Pixel Histories: World Models with Persistent 3D State (Garcin et al.) | ICML | 2026 | [arXiv:2603.03482](https://arxiv.org/abs/2603.03482)、[PMLR](https://proceedings.mlr.press/v306/garcin26a.html) | 潜在的な 3D シーンを世界モデルの状態とする |
 | WorldCompass: Reinforcement Learning for Long-Horizon World Models (Wang et al.) | ICML | 2026 | [arXiv:2602.09022](https://arxiv.org/abs/2602.09022)、[PMLR](https://proceedings.mlr.press/v306/wang26iu.html) | 強化学習による事後学習。ドリフトの指標が存在しないと明言 |
 | Spatia: Video Generation with Updatable Spatial Memory (Zhao et al.) | CVPR | 2026 | [arXiv:2512.15716](https://arxiv.org/abs/2512.15716)、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_Spatia_Video_Generation_with_Updatable_Spatial_Memory_CVPR_2026_paper.html) | 生成したフレームへの SLAM で更新する点群の記憶 |
-| OctWorld: Long-Range World-Consistent Video Generation with Octree-Based 3D Mapping (Lv et al.) | ECCV | 2026 | [arXiv:2609.03919](https://arxiv.org/abs/2609.03919) | 適応的な八分木 TSDF の記憶 |
+| OctWorld: Long-Range World-Consistent Video Generation with Octree-Based 3D Mapping (Lv et al.) | ECCV | 2026 | [arXiv:2609.03919](https://arxiv.org/abs/2609.03919)、[DOI](https://doi.org/10.1007/978-3-032-37595-7_16) | 適応的な八分木 TSDF の記憶 |
 | AnchorWeave: World-Consistent Video Generation with Retrieved Local Spatial Memories (Wang et al.) | ECCV | 2026 | [arXiv:2602.14941](https://arxiv.org/abs/2602.14941) | 1 つに統合した再構成ではなく、局所的な記憶 |
 | MemLearner: Learning to Query Context memory for Video World Models (Yu et al.) | ECCV | 2026 | [arXiv:2606.31734](https://arxiv.org/abs/2606.31734) | 学習された記憶の読み出し |
 | Teaching Video Generators to Remember: Eliciting Dynamic Memory for Out-of-Sight State Evolution (ReMind, Xu et al.) | NeurIPS（採択） | 2026 | [arXiv:2605.25333](https://arxiv.org/abs/2605.25333) | 見えないところで変化する動的な状態 |
