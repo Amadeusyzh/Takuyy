@@ -14,7 +14,7 @@ related_posts: false
 
 ## Why this matters
 
-Posts [3]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }}) and [4]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }}) were about world models that *generate*: pixels, tokens or explicit 3D scenes. This last post of the series looks at the strongest counter-position: that an intelligent agent's world model should **predict in an abstract representation space** and never reconstruct every pixel. That is the idea behind Yann LeCun's joint-embedding predictive architectures (JEPA). We then ask the question every researcher in this area must answer: **how do we know a world model is any good?** We finish with open problems and with the bridge to the next series, embodied AI.
+Posts [3]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }}) and [4]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }}) were about world models that *generate*: pixels, tokens or explicit 3D scenes. This post, the last of the series' tutorials, looks at the strongest counter-position: that an intelligent agent's world model should **predict in an abstract representation space** and never reconstruct every pixel. That is the idea behind Yann LeCun's joint-embedding predictive architectures (JEPA). We then ask the question every researcher in this area must answer: **how do we know a world model is any good?** We finish with open problems and with the bridge to the next series, embodied AI.
 
 ## Prerequisites
 
@@ -472,4 +472,4 @@ Under full collapse every projection is the constant $u^\top c$, a point mass wi
 
 </details>
 
-**Next:** this is the last post of the World Models series. Continue with the [Embodied AI]({{ '/blog/category/embodied-ai/' | relative_url }}) series, or go back to [post 1]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }}) for the foundations.
+**Next:** [post 6]({{ '/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/' | relative_url }}) reviews a year of top-venue world-model research (2026) and proposes ten ideas worth pushing. After that, continue with the [Embodied AI]({{ '/blog/category/embodied-ai/' | relative_url }}) series, or go back to [post 1]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }}) for the foundations.

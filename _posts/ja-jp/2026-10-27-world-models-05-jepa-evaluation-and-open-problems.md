@@ -14,7 +14,7 @@ related_posts: false
 
 ## なぜ重要か
 
-[第 3 回]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})と[第 4 回]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})では、ピクセル、トークン、あるいは明示的な 3D シーンを*生成する*世界モデルを扱いました。シリーズ最終回となる本記事では、それに対する最も有力な反対の立場を取り上げます。すなわち、知的なエージェントの世界モデルは**抽象的な表現空間で予測**すべきであり、すべてのピクセルを再構成する必要はない、という考え方です。これが Yann LeCun の結合埋め込み予測アーキテクチャ（joint-embedding predictive architecture, JEPA）の背後にあるアイデアです。続いて、この分野のすべての研究者が答えなければならない問い、**世界モデルが良いものかどうかをどうやって知るのか**を考えます。最後に未解決の課題を挙げ、次のシリーズである身体性AI（embodied AI）への橋渡しをします。
+[第 3 回]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})と[第 4 回]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})では、ピクセル、トークン、あるいは明示的な 3D シーンを*生成する*世界モデルを扱いました。シリーズ本編（解説編）の最終回となる本記事では、それに対する最も有力な反対の立場を取り上げます。すなわち、知的なエージェントの世界モデルは**抽象的な表現空間で予測**すべきであり、すべてのピクセルを再構成する必要はない、という考え方です。これが Yann LeCun の結合埋め込み予測アーキテクチャ（joint-embedding predictive architecture, JEPA）の背後にあるアイデアです。続いて、この分野のすべての研究者が答えなければならない問い、**世界モデルが良いものかどうかをどうやって知るのか**を考えます。最後に未解決の課題を挙げ、次のシリーズである身体性AI（embodied AI）への橋渡しをします。
 
 ## 前提知識
 
@@ -472,4 +472,4 @@ JEPA 型と生成型の世界モデルがロボットの中でどう使われる
 
 </details>
 
-**次回：** 本記事は世界モデルシリーズの最終回です。続きは[身体性AI（Embodied AI）]({{ '/blog/category/embodied-ai/' | relative_url }})シリーズへどうぞ。基礎に立ち返りたい場合は[第 1 回]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})に戻ってください。
+**次回：** [第 6 回]({{ '/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/' | relative_url }})では、2026 年の 1 年間にトップ会議で発表された世界モデル研究を振り返り、推し進める価値のある 10 のアイデアを提案します。その後は[身体性AI（Embodied AI）]({{ '/blog/category/embodied-ai/' | relative_url }})シリーズへどうぞ。基礎に立ち返りたい場合は[第 1 回]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})に戻ってください。

@@ -14,7 +14,7 @@ related_posts: false
 
 ## 为什么重要
 
-[第 3 篇]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})和[第 4 篇]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})讨论的是*生成*式世界模型：生成像素、token 或显式的 3D 场景。作为本系列的最后一篇，本文考察最有力的反方立场：智能体的世界模型应当**在抽象表示空间中进行预测**，而永远不必重建每一个像素。这正是 Yann LeCun 提出的联合嵌入预测架构（joint-embedding predictive architecture, JEPA）背后的思想。接着我们会追问这个领域的每位研究者都必须回答的问题：**我们如何知道一个世界模型是好的？** 最后，我们讨论开放问题，并为下一个系列——具身智能（embodied AI）——搭好桥梁。
+[第 3 篇]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})和[第 4 篇]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})讨论的是*生成*式世界模型：生成像素、token 或显式的 3D 场景。作为本系列教程部分的最后一篇，本文考察最有力的反方立场：智能体的世界模型应当**在抽象表示空间中进行预测**，而永远不必重建每一个像素。这正是 Yann LeCun 提出的联合嵌入预测架构（joint-embedding predictive architecture, JEPA）背后的思想。接着我们会追问这个领域的每位研究者都必须回答的问题：**我们如何知道一个世界模型是好的？** 最后，我们讨论开放问题，并为下一个系列——具身智能（embodied AI）——搭好桥梁。
 
 ## 前置知识
 
@@ -472,4 +472,4 @@ step 200  SIGReg 3.7e-05  covariance eigenvalues 1.03 1.02 1.01 1.00 0.98 0.98 0
 
 </details>
 
-**下一篇：** 这是世界模型系列的最后一篇。请继续阅读[具身智能]({{ '/blog/category/embodied-ai/' | relative_url }})系列，或回到[第 1 篇]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})复习基础。
+**下一篇：** [第 6 篇]({{ '/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/' | relative_url }})回顾 2026 年一年的世界模型顶会研究，并提出十个值得推进的想法。之后请继续阅读[具身智能]({{ '/blog/category/embodied-ai/' | relative_url }})系列，或回到[第 1 篇]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})复习基础。
