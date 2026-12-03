@@ -508,48 +508,48 @@ print(form_factor(np.zeros(3), ni, np.array([0.0, 2.0, 2.0]), nj, 0.1))  # ~0.00
 
 | # | 类别 | 论文 | 状态 | 首次提交 | 链接 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 图形学 | Tabula Rasa | SIGGRAPH Asia 2026 | 2026-10-08 | [arXiv](https://arxiv.org/abs/2610.11653) |
-| 2 | 图形学 | DiffGIPC | 预印本 | 2026-10-13 | [arXiv](https://arxiv.org/abs/2610.19091) |
-| 3 | 图形学 | Neuroll | 预印本 | 2026-10-03 | [arXiv](https://arxiv.org/abs/2610.04689) |
-| 4 | 图形学 | PhysSkin++ | 预印本 | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26067) |
-| 5 | 图形学 | Total Deformation-based MPM | 预印本 | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36945) |
-| 6 | 图形学 | Walk on Multiscale Media | 预印本 | 2026-10-24 | [arXiv](https://arxiv.org/abs/2610.35952) |
-| 7 | 图形学 | Dynamic Skinning | IEEE TVCG 2026 | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40976) |
-| 8 | 引擎 | Windfoil | 预印本 | 2026-10-01 | [arXiv](https://arxiv.org/abs/2610.02468) |
-| 9 | 引擎 | SteadySplats | 预印本 | 2026-10-04 | [arXiv](https://arxiv.org/abs/2610.05576) |
-| 10 | 引擎 | Pre-integrated Neural Emitters (NEF) | 预印本 | 2026-10-05 | [arXiv](https://arxiv.org/abs/2610.06762) |
-| 11 | 引擎 | Masking Judder in Foveated Rendering | 预印本 | 2026-10-07 | [arXiv](https://arxiv.org/abs/2610.10811) |
-| 12 | 引擎 | Neural Caching of Prefiltered Radiance | 预印本 | 2026-10-08 | [arXiv](https://arxiv.org/abs/2610.11702) |
-| 13 | 引擎 | H2-Ray | 预印本 | 2026-10-09 | [arXiv](https://arxiv.org/abs/2610.13498) |
-| 14 | 引擎 | Tessellation-Free Displaced Surfaces | 预印本 | 2026-10-15 | [arXiv](https://arxiv.org/abs/2610.21584) |
-| 15 | 神经渲染 | X-Splat | SIGGRAPH Asia 2026 | 2026-10-16 | [arXiv](https://arxiv.org/abs/2610.23237) |
-| 16 | 神经渲染 | SwitchSplat | SIGGRAPH Asia 2026 | 2026-10-17 | [arXiv](https://arxiv.org/abs/2610.24812) |
-| 17 | 神经渲染 | Holo4D | NeurIPS 2026 | 2026-10-18 | [arXiv](https://arxiv.org/abs/2610.25276) |
-| 18 | 神经渲染 | RealMe | SIGGRAPH Asia 2026 | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.30023) |
-| 19 | 神经渲染 | RADIANT | 预印本 | 2026-10-23 | [arXiv](https://arxiv.org/abs/2610.32075) |
-| 20 | 神经渲染 | FL4N | 预印本 | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.35854) |
-| 21 | 神经渲染 | LucidLyra | 预印本 | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40495) |
-| 22 | 世界模型 | Orbia | 技术报告 | 2026-10-14 | [arXiv](https://arxiv.org/abs/2610.20693) |
-| 23 | 世界模型 | Matrix-Game 4.0 | 预印本 | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.27999) |
-| 24 | 世界模型 | CADRE（视频自编码器） | 预印本 | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.30129) |
-| 25 | 世界模型 | World-in-Context | 预印本 | 2026-10-23 | [arXiv](https://arxiv.org/abs/2610.33169) |
-| 26 | 世界模型 | BoxWorld | 预印本 | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.36371) |
-| 27 | 世界模型 | SWIM | 预印本 | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36662) |
-| 28 | 世界模型 | L3G-World | 预印本 | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40614) |
-| 29 | 具身智能 | Splat2Act | 预印本 | 2026-10-09 | [arXiv](https://arxiv.org/abs/2610.13945) |
-| 30 | 具身智能 | AdaDex | 预印本 | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28628) |
-| 31 | 具身智能 | SuperMimic | CoRL 2026（口头报告） | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28480) |
-| 32 | 具身智能 | HyperDrone | CoRL 2026 | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28950) |
-| 33 | 具身智能 | Real2Sem2Real | 预印本 | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28880) |
-| 34 | 具身智能 | Zero-HLM | 预印本 | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.35075) |
-| 35 | 具身智能 | TAPESTRY | CoRL 2026 | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36823) |
-| 36 | HCI / XR | HoOPOE | SIGGRAPH Asia 2026 | 2026-10-12 | [arXiv](https://arxiv.org/abs/2610.17474) |
-| 37 | HCI / XR | FlowAvatar | IEEE ISMAR 2026 | 2026-10-12 | [arXiv](https://arxiv.org/abs/2610.16277) |
-| 38 | HCI / XR | SplatXR | UIST 2026 | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26338) |
-| 39 | HCI / XR | V-JEPA Hand | 预印本 | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26780) |
-| 40 | HCI / XR | 基于物理的控制器进入 VR | 预印本 | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26278) |
-| 41 | HCI / XR | GenXR-Bench | 预印本 | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.29014) |
-| 42 | HCI / XR | DomeGS | 预印本 | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.37172) |
+| 1 | <span class="text-nowrap">图形学</span> | Tabula Rasa | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-08</span> | [arXiv](https://arxiv.org/abs/2610.11653) |
+| 2 | <span class="text-nowrap">图形学</span> | DiffGIPC | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-13</span> | [arXiv](https://arxiv.org/abs/2610.19091) |
+| 3 | <span class="text-nowrap">图形学</span> | Neuroll | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-03</span> | [arXiv](https://arxiv.org/abs/2610.04689) |
+| 4 | <span class="text-nowrap">图形学</span> | PhysSkin++ | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26067) |
+| 5 | <span class="text-nowrap">图形学</span> | Total Deformation-based MPM | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36945) |
+| 6 | <span class="text-nowrap">图形学</span> | Walk on Multiscale Media | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-24</span> | [arXiv](https://arxiv.org/abs/2610.35952) |
+| 7 | <span class="text-nowrap">图形学</span> | Dynamic Skinning | IEEE TVCG 2026 | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40976) |
+| 8 | <span class="text-nowrap">引擎</span> | Windfoil | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-01</span> | [arXiv](https://arxiv.org/abs/2610.02468) |
+| 9 | <span class="text-nowrap">引擎</span> | SteadySplats | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-04</span> | [arXiv](https://arxiv.org/abs/2610.05576) |
+| 10 | <span class="text-nowrap">引擎</span> | Pre-integrated Neural Emitters (NEF) | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-05</span> | [arXiv](https://arxiv.org/abs/2610.06762) |
+| 11 | <span class="text-nowrap">引擎</span> | Masking Judder in Foveated Rendering | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-07</span> | [arXiv](https://arxiv.org/abs/2610.10811) |
+| 12 | <span class="text-nowrap">引擎</span> | Neural Caching of Prefiltered Radiance | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-08</span> | [arXiv](https://arxiv.org/abs/2610.11702) |
+| 13 | <span class="text-nowrap">引擎</span> | H2-Ray | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-09</span> | [arXiv](https://arxiv.org/abs/2610.13498) |
+| 14 | <span class="text-nowrap">引擎</span> | Tessellation-Free Displaced Surfaces | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-15</span> | [arXiv](https://arxiv.org/abs/2610.21584) |
+| 15 | <span class="text-nowrap">神经渲染</span> | X-Splat | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-16</span> | [arXiv](https://arxiv.org/abs/2610.23237) |
+| 16 | <span class="text-nowrap">神经渲染</span> | SwitchSplat | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-17</span> | [arXiv](https://arxiv.org/abs/2610.24812) |
+| 17 | <span class="text-nowrap">神经渲染</span> | Holo4D | NeurIPS 2026 | <span class="text-nowrap">2026-10-18</span> | [arXiv](https://arxiv.org/abs/2610.25276) |
+| 18 | <span class="text-nowrap">神经渲染</span> | RealMe | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.30023) |
+| 19 | <span class="text-nowrap">神经渲染</span> | RADIANT | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-23</span> | [arXiv](https://arxiv.org/abs/2610.32075) |
+| 20 | <span class="text-nowrap">神经渲染</span> | FL4N | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.35854) |
+| 21 | <span class="text-nowrap">神经渲染</span> | LucidLyra | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40495) |
+| 22 | <span class="text-nowrap">世界模型</span> | Orbia | 技术报告 | <span class="text-nowrap">2026-10-14</span> | [arXiv](https://arxiv.org/abs/2610.20693) |
+| 23 | <span class="text-nowrap">世界模型</span> | Matrix-Game 4.0 | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.27999) |
+| 24 | <span class="text-nowrap">世界模型</span> | CADRE（视频自编码器） | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.30129) |
+| 25 | <span class="text-nowrap">世界模型</span> | World-in-Context | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-23</span> | [arXiv](https://arxiv.org/abs/2610.33169) |
+| 26 | <span class="text-nowrap">世界模型</span> | BoxWorld | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.36371) |
+| 27 | <span class="text-nowrap">世界模型</span> | SWIM | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36662) |
+| 28 | <span class="text-nowrap">世界模型</span> | L3G-World | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40614) |
+| 29 | <span class="text-nowrap">具身智能</span> | Splat2Act | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-09</span> | [arXiv](https://arxiv.org/abs/2610.13945) |
+| 30 | <span class="text-nowrap">具身智能</span> | AdaDex | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28628) |
+| 31 | <span class="text-nowrap">具身智能</span> | SuperMimic | CoRL 2026（口头报告） | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28480) |
+| 32 | <span class="text-nowrap">具身智能</span> | HyperDrone | CoRL 2026 | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28950) |
+| 33 | <span class="text-nowrap">具身智能</span> | Real2Sem2Real | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28880) |
+| 34 | <span class="text-nowrap">具身智能</span> | Zero-HLM | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.35075) |
+| 35 | <span class="text-nowrap">具身智能</span> | TAPESTRY | CoRL 2026 | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36823) |
+| 36 | <span class="text-nowrap">HCI / XR</span> | HoOPOE | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-12</span> | [arXiv](https://arxiv.org/abs/2610.17474) |
+| 37 | <span class="text-nowrap">HCI / XR</span> | FlowAvatar | IEEE ISMAR 2026 | <span class="text-nowrap">2026-10-12</span> | [arXiv](https://arxiv.org/abs/2610.16277) |
+| 38 | <span class="text-nowrap">HCI / XR</span> | SplatXR | UIST 2026 | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26338) |
+| 39 | <span class="text-nowrap">HCI / XR</span> | V-JEPA Hand | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26780) |
+| 40 | <span class="text-nowrap">HCI / XR</span> | 基于物理的控制器进入 VR | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26278) |
+| 41 | <span class="text-nowrap">HCI / XR</span> | GenXR-Bench | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.29014) |
+| 42 | <span class="text-nowrap">HCI / XR</span> | DomeGS | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.37172) |
 
 ## 代表性论文
 
