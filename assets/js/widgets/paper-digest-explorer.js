@@ -128,6 +128,8 @@
       all: "\u5168\u90e8", cg: "CG \u5173\u8054\uff1a", none: "\u6ca1\u6709\u7b26\u5408\u7b5b\u9009\u7684\u8bba\u6587\u3002",
       shown: "\u7bc7\u8bba\u6587", jump: "\u8df3\u5230\u6b63\u6587\u6761\u76ee", code: "\u4ee3\u7801",
       proj: "\u9879\u76ee\u9875", paper: "\u8bba\u6587",
+      etal: " \u7b49", named: "\uff08# \u4f4d\u7f72\u540d\u8d21\u732e\u8005\uff09",
+      v: { "preprint": "\u9884\u5370\u672c", "technical report": "\u6280\u672f\u62a5\u544a", "oral": "\u53e3\u5934\u62a5\u544a", "journal track": "\u671f\u520a\u8f68\u9053" },
       cats: ["\u56fe\u5f62\u5b66", "\u5f15\u64ce\u4e0e\u5b9e\u65f6", "\u795e\u7ecf\u6e32\u67d3", "\u4e16\u754c\u6a21\u578b",
         "\u5177\u8eab\u667a\u80fd", "HCI / XR"],
       tags: ["\u8868\u793a", "\u6e32\u67d3", "\u51e0\u4f55", "\u4eff\u771f", "\u52a8\u753b", "\u4ea4\u4e92"]
@@ -140,6 +142,8 @@
       none: "\u6761\u4ef6\u306b\u5408\u3046\u8ad6\u6587\u306f\u3042\u308a\u307e\u305b\u3093\u3002", shown: "\u672c\u3092\u8868\u793a",
       jump: "\u672c\u6587\u306e\u9805\u76ee\u3078", code: "\u30b3\u30fc\u30c9", proj: "\u30d7\u30ed\u30b8\u30a7\u30af\u30c8",
       paper: "\u8ad6\u6587",
+      etal: " \u307b\u304b", named: "\uff08\u540d\u524d\u306e\u6319\u304c\u3063\u305f\u8ca2\u732e\u8005 # \u540d\uff09",
+      v: { "preprint": "\u30d7\u30ec\u30d7\u30ea\u30f3\u30c8", "technical report": "\u30c6\u30af\u30cb\u30ab\u30eb\u30ec\u30dd\u30fc\u30c8", "oral": "\u53e3\u982d\u767a\u8868", "spotlight": "\u30b9\u30dd\u30c3\u30c8\u30e9\u30a4\u30c8", "journal track": "\u30b8\u30e3\u30fc\u30ca\u30eb\u30c8\u30e9\u30c3\u30af" },
       cats: ["\u30b0\u30e9\u30d5\u30a3\u30c3\u30af\u30b9", "\u30a8\u30f3\u30b8\u30f3\u30fb\u30ea\u30a2\u30eb\u30bf\u30a4\u30e0",
         "\u30cb\u30e5\u30fc\u30e9\u30eb\u30ec\u30f3\u30c0\u30ea\u30f3\u30b0", "\u4e16\u754c\u30e2\u30c7\u30eb",
         "\u8eab\u4f53\u6027 AI", "HCI / XR"],
@@ -210,6 +214,19 @@
       guard++;
     }
     return null;
+  }
+
+  // The card's meta line in the page language. The data write the authors ("et al.") and the status ("preprint",
+  // "NeurIPS 2026 (spotlight)") in English; T.etal, T.named and T.v hold the zh / ja wording.
+  function authors(a, T) {
+    if (!T.etal) return a;
+    return a.replace(/ et al\.$/, T.etal).replace(/ \((\d+) named contributors\)$/, function (m, n) { return T.named.replace("#", n); });
+  }
+  function venue(v, T) {
+    if (!T.v) return v;
+    if (T.v[v]) return T.v[v];
+    var m = /^(.*) \((.*)\)$/.exec(v);
+    return m ? m[1] + "\uff08" + (T.v[m[2]] || m[2]) + "\uff09" : v;
   }
 
   function build(root, D) {
@@ -375,7 +392,7 @@
       card.appendChild(el("div", "font-size:12px;color:" + CATS[p.c].col + ";font-weight:bold", T.cats[p.c] + DOT +
         p.g.split("").map(function (g) { return T.tags[TAGS.indexOf(g)]; }).join(", ")));
       card.appendChild(el("div", "font-weight:bold;margin:2px 0", p.t));
-      card.appendChild(el("div", "font-size:12px;color:#555;margin-bottom:4px", p.a + DOT + p.v + DOT + p.d));
+      card.appendChild(el("div", "font-size:12px;color:#555;margin-bottom:4px", authors(p.a, T) + DOT + venue(p.v, T) + DOT + p.d));
       card.appendChild(el("div", "font-size:13px;line-height:1.45;margin-bottom:6px", pageSummary(p.n) || p.s));
       var links = el("div", "");
       links.appendChild(link(T.paper, p.u));

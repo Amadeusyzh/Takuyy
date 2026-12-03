@@ -739,7 +739,7 @@ for name, est in [("plain mean", lambda b: b.mean(0)),
 
 ### 42. [Large, Protruding 3D Image Presentation Using Multiple Non-Aligned Monitors With Perceptual Transparency Yielding Mixed Reality Presence](https://arxiv.org/abs/2612.02976) {#pd-42}
 
-*Yuri Mikawa 和 Taiki Fukiage · IEEE TVCG 2026（已在线发表）· 首次提交 2026-12-02 · [DOI](https://doi.org/10.1109/TVCG.2026.3757257)*
+*Yuri Mikawa、Taiki Fukiage · IEEE TVCG 2026（已在线发表）· 首次提交 2026-12-02 · [DOI](https://doi.org/10.1109/TVCG.2026.3757257)*
 
 - **它做什么。** BrickDisplay 在多台类型各异、彼此没有对齐且之间留有缝隙的显示器上显示一幅大尺寸的立体三维图像。观看者看到图像悬浮在显示器前方，而不是被边框切断。
 - **它怎么做。** 每台显示器的位姿通过向一台相机显示 ChArUco 图案来标定，颜色则用色度计匹配到同一个目标（6500 K 白点、gamma 2.2、120 cd/m²）。对每台显示器和每只眼睛，渲染器都构建一个从眼睛指向该显示器矩形的离轴透视视锥（off-axis perspective frustum），使立体图像在各个屏幕之间保持几何一致，并合成红/青互补色立体（anaglyph）图像，供轻便的眼镜观看。感知上的诀窍是知觉透明（perceptual transparency）：当目标的明度介于缝隙和背景的明度之间时，视觉系统会把目标解读为缝隙前方的一个半透明层，并跨过缝隙补全它的轮廓。几种强度缩放方法用来保证这一亮度条件，从选择白色或黑色背景，到只调整显示器边缘附近的强度。
@@ -776,48 +776,48 @@ for name, est in [("plain mean", lambda b: b.mean(0)),
 
 | # | 类别 | 论文 | 状态 | 首次提交 | 链接 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 图形学 | 偏振环境贴图 | SIGGRAPH Asia 2026 | 2026-11-16 | [arXiv](https://arxiv.org/abs/2611.21334) |
-| 2 | 图形学 | ParaBMG | 预印本 | 2026-11-20 | [arXiv](https://arxiv.org/abs/2611.27396) |
-| 3 | 图形学 | VolMusCo | 预印本 | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.36883) |
-| 4 | 图形学 | 共旋弹性的奇异性 | 预印本 | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.37613) |
-| 5 | 图形学 | JADE | 预印本 | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.39801) |
-| 6 | 图形学 | B-IPC（批量 IPC） | 预印本 | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.39802) |
-| 7 | 图形学 | SimSure | 预印本 | 2026-12-02 | [arXiv](https://arxiv.org/abs/2612.04156) |
-| 8 | 引擎 | GSPIM | HPCA 2027 | 2026-11-03 | [arXiv](https://arxiv.org/abs/2611.04804) |
-| 9 | 引擎 | 动态 NanoVDB | ACM TOG 45 | 2026-11-05 | [arXiv](https://arxiv.org/abs/2611.08665) |
-| 10 | 引擎 | HaloRT（体积光传输推断） | 预印本 | 2026-11-09 | [arXiv](https://arxiv.org/abs/2611.12103) |
-| 11 | 引擎 | AF-NTC | 预印本 | 2026-11-09 | [arXiv](https://arxiv.org/abs/2611.12650) |
-| 12 | 引擎 | MatrixSplat | NeurIPS 2026 | 2026-11-11 | [arXiv](https://arxiv.org/abs/2611.15153) |
-| 13 | 引擎 | Neural Render Proxies | CGF（EGSR 2026） | 2026-11-12 | [arXiv](https://arxiv.org/abs/2611.17185) |
-| 14 | 引擎 | LiveRelight | 预印本 | 2026-11-25 | [arXiv](https://arxiv.org/abs/2611.34226) |
-| 15 | 神经渲染 | DynOLAT | SIGGRAPH Asia 2026（期刊轨道） | 2026-11-08 | [arXiv](https://arxiv.org/abs/2611.11210) |
-| 16 | 神经渲染 | TTB（测试时烘焙） | NeurIPS 2026（spotlight） | 2026-11-12 | [arXiv](https://arxiv.org/abs/2611.17331) |
-| 17 | 神经渲染 | VideoRNG | 预印本 | 2026-11-19 | [arXiv](https://arxiv.org/abs/2611.25338) |
-| 18 | 神经渲染 | WildAnySplat | SIGGRAPH Asia 2026 | 2026-11-23 | [arXiv](https://arxiv.org/abs/2611.31023) |
-| 19 | 神经渲染 | MeRM | SIGGRAPH Asia 2026（TOG 45(6)） | 2026-11-25 | [arXiv](https://arxiv.org/abs/2611.35307) |
-| 20 | 神经渲染 | 4EVER | 预印本 | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.37956) |
-| 21 | 神经渲染 | Warp-2DGS | NeurIPS 2026（spotlight） | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.40152) |
-| 22 | 世界模型 | 基于 Cosmos 的交互式世界仿真 | 预印本 | 2026-11-04 | [arXiv](https://arxiv.org/abs/2611.06627) |
-| 23 | 世界模型 | PlayGen2 | 预印本 | 2026-11-05 | [arXiv](https://arxiv.org/abs/2611.07867) |
-| 24 | 世界模型 | GPWM | 预印本 | 2026-11-05 | [arXiv](https://arxiv.org/abs/2611.08338) |
-| 25 | 世界模型 | The Flip Test | 预印本 | 2026-11-15 | [arXiv](https://arxiv.org/abs/2611.19822) |
-| 26 | 世界模型 | 反事实世界模型 | 预印本 | 2026-11-18 | [arXiv](https://arxiv.org/abs/2611.24778) |
-| 27 | 世界模型 | DriveOddsBench | 预印本 | 2026-11-22 | [arXiv](https://arxiv.org/abs/2611.29275) |
-| 28 | 世界模型 | M2R（Mesh to Remember） | 预印本 | 2026-11-24 | [arXiv](https://arxiv.org/abs/2611.32445) |
-| 29 | 具身智能 | HALO | 预印本 | 2026-11-04 | [arXiv](https://arxiv.org/abs/2611.06908) |
-| 30 | 具身智能 | Social Humanoid | CoRL 2026 | 2026-11-05 | [arXiv](https://arxiv.org/abs/2611.08407) |
-| 31 | 具身智能 | AMP1（智能体式操作策略） | 预印本 | 2026-11-06 | [arXiv](https://arxiv.org/abs/2611.09892) |
-| 32 | 具身智能 | ROAM | Science Robotics 2026 | 2026-11-18 | [arXiv](https://arxiv.org/abs/2611.25215) |
-| 33 | 具身智能 | STRING | 预印本 | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.39251) |
-| 34 | 具身智能 | NablaPO | 预印本 | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.39503) |
-| 35 | 具身智能 | GSWAM | CoRL 2026 | 2026-12-01 | [arXiv](https://arxiv.org/abs/2612.01342) |
-| 36 | HCI / XR | 可穿戴触觉输入/输出接口 | 预印本 | 2026-11-06 | [arXiv](https://arxiv.org/abs/2611.09708) |
-| 37 | HCI / XR | AdaptType | 预印本 | 2026-11-14 | [arXiv](https://arxiv.org/abs/2611.19096) |
-| 38 | HCI / XR | EyeDiT | 预印本 | 2026-11-18 | [arXiv](https://arxiv.org/abs/2611.23670) |
-| 39 | HCI / XR | MidasTUI | 预印本 | 2026-11-25 | [arXiv](https://arxiv.org/abs/2611.34945) |
-| 40 | HCI / XR | Vibe Coding Reality | 预印本 | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.37505) |
-| 41 | HCI / XR | Splatialize | 预印本 | 2026-12-01 | [arXiv](https://arxiv.org/abs/2612.01512) |
-| 42 | HCI / XR | BrickDisplay | IEEE TVCG 2026 | 2026-12-02 | [arXiv](https://arxiv.org/abs/2612.02976) |
+| 1 | <span class="text-nowrap">图形学</span> | 偏振环境贴图 | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-11-16</span> | [arXiv](https://arxiv.org/abs/2611.21334) |
+| 2 | <span class="text-nowrap">图形学</span> | ParaBMG | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-20</span> | [arXiv](https://arxiv.org/abs/2611.27396) |
+| 3 | <span class="text-nowrap">图形学</span> | VolMusCo | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-27</span> | [arXiv](https://arxiv.org/abs/2611.36883) |
+| 4 | <span class="text-nowrap">图形学</span> | 共旋弹性的奇异性 | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-27</span> | [arXiv](https://arxiv.org/abs/2611.37613) |
+| 5 | <span class="text-nowrap">图形学</span> | JADE | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.39801) |
+| 6 | <span class="text-nowrap">图形学</span> | B-IPC（批量 IPC） | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.39802) |
+| 7 | <span class="text-nowrap">图形学</span> | SimSure | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-12-02</span> | [arXiv](https://arxiv.org/abs/2612.04156) |
+| 8 | <span class="text-nowrap">引擎</span> | GSPIM | HPCA 2027 | <span class="text-nowrap">2026-11-03</span> | [arXiv](https://arxiv.org/abs/2611.04804) |
+| 9 | <span class="text-nowrap">引擎</span> | 动态 NanoVDB | ACM TOG 45 | <span class="text-nowrap">2026-11-05</span> | [arXiv](https://arxiv.org/abs/2611.08665) |
+| 10 | <span class="text-nowrap">引擎</span> | HaloRT（体积光传输推断） | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-09</span> | [arXiv](https://arxiv.org/abs/2611.12103) |
+| 11 | <span class="text-nowrap">引擎</span> | AF-NTC | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-09</span> | [arXiv](https://arxiv.org/abs/2611.12650) |
+| 12 | <span class="text-nowrap">引擎</span> | MatrixSplat | NeurIPS 2026 | <span class="text-nowrap">2026-11-11</span> | [arXiv](https://arxiv.org/abs/2611.15153) |
+| 13 | <span class="text-nowrap">引擎</span> | Neural Render Proxies | CGF（EGSR 2026） | <span class="text-nowrap">2026-11-12</span> | [arXiv](https://arxiv.org/abs/2611.17185) |
+| 14 | <span class="text-nowrap">引擎</span> | LiveRelight | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-25</span> | [arXiv](https://arxiv.org/abs/2611.34226) |
+| 15 | <span class="text-nowrap">神经渲染</span> | DynOLAT | SIGGRAPH Asia 2026（期刊轨道） | <span class="text-nowrap">2026-11-08</span> | [arXiv](https://arxiv.org/abs/2611.11210) |
+| 16 | <span class="text-nowrap">神经渲染</span> | TTB（测试时烘焙） | NeurIPS 2026（spotlight） | <span class="text-nowrap">2026-11-12</span> | [arXiv](https://arxiv.org/abs/2611.17331) |
+| 17 | <span class="text-nowrap">神经渲染</span> | VideoRNG | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-19</span> | [arXiv](https://arxiv.org/abs/2611.25338) |
+| 18 | <span class="text-nowrap">神经渲染</span> | WildAnySplat | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-11-23</span> | [arXiv](https://arxiv.org/abs/2611.31023) |
+| 19 | <span class="text-nowrap">神经渲染</span> | MeRM | SIGGRAPH Asia 2026（TOG 45(6)） | <span class="text-nowrap">2026-11-25</span> | [arXiv](https://arxiv.org/abs/2611.35307) |
+| 20 | <span class="text-nowrap">神经渲染</span> | 4EVER | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-27</span> | [arXiv](https://arxiv.org/abs/2611.37956) |
+| 21 | <span class="text-nowrap">神经渲染</span> | Warp-2DGS | NeurIPS 2026（spotlight） | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.40152) |
+| 22 | <span class="text-nowrap">世界模型</span> | 基于 Cosmos 的交互式世界仿真 | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-04</span> | [arXiv](https://arxiv.org/abs/2611.06627) |
+| 23 | <span class="text-nowrap">世界模型</span> | PlayGen2 | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-05</span> | [arXiv](https://arxiv.org/abs/2611.07867) |
+| 24 | <span class="text-nowrap">世界模型</span> | GPWM | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-05</span> | [arXiv](https://arxiv.org/abs/2611.08338) |
+| 25 | <span class="text-nowrap">世界模型</span> | The Flip Test | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-15</span> | [arXiv](https://arxiv.org/abs/2611.19822) |
+| 26 | <span class="text-nowrap">世界模型</span> | 反事实世界模型 | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-18</span> | [arXiv](https://arxiv.org/abs/2611.24778) |
+| 27 | <span class="text-nowrap">世界模型</span> | DriveOddsBench | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-22</span> | [arXiv](https://arxiv.org/abs/2611.29275) |
+| 28 | <span class="text-nowrap">世界模型</span> | M2R（Mesh to Remember） | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-24</span> | [arXiv](https://arxiv.org/abs/2611.32445) |
+| 29 | <span class="text-nowrap">具身智能</span> | HALO | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-04</span> | [arXiv](https://arxiv.org/abs/2611.06908) |
+| 30 | <span class="text-nowrap">具身智能</span> | Social Humanoid | CoRL 2026 | <span class="text-nowrap">2026-11-05</span> | [arXiv](https://arxiv.org/abs/2611.08407) |
+| 31 | <span class="text-nowrap">具身智能</span> | AMP1（智能体式操作策略） | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-06</span> | [arXiv](https://arxiv.org/abs/2611.09892) |
+| 32 | <span class="text-nowrap">具身智能</span> | ROAM | Science Robotics 2026 | <span class="text-nowrap">2026-11-18</span> | [arXiv](https://arxiv.org/abs/2611.25215) |
+| 33 | <span class="text-nowrap">具身智能</span> | STRING | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.39251) |
+| 34 | <span class="text-nowrap">具身智能</span> | NablaPO | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.39503) |
+| 35 | <span class="text-nowrap">具身智能</span> | GSWAM | CoRL 2026 | <span class="text-nowrap">2026-12-01</span> | [arXiv](https://arxiv.org/abs/2612.01342) |
+| 36 | <span class="text-nowrap">HCI / XR</span> | 可穿戴触觉输入/输出接口 | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-06</span> | [arXiv](https://arxiv.org/abs/2611.09708) |
+| 37 | <span class="text-nowrap">HCI / XR</span> | AdaptType | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-14</span> | [arXiv](https://arxiv.org/abs/2611.19096) |
+| 38 | <span class="text-nowrap">HCI / XR</span> | EyeDiT | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-18</span> | [arXiv](https://arxiv.org/abs/2611.23670) |
+| 39 | <span class="text-nowrap">HCI / XR</span> | MidasTUI | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-25</span> | [arXiv](https://arxiv.org/abs/2611.34945) |
+| 40 | <span class="text-nowrap">HCI / XR</span> | Vibe Coding Reality | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-11-27</span> | [arXiv](https://arxiv.org/abs/2611.37505) |
+| 41 | <span class="text-nowrap">HCI / XR</span> | Splatialize | <span class="text-nowrap">预印本</span> | <span class="text-nowrap">2026-12-01</span> | [arXiv](https://arxiv.org/abs/2612.01512) |
+| 42 | <span class="text-nowrap">HCI / XR</span> | BrickDisplay | IEEE TVCG 2026 | <span class="text-nowrap">2026-12-02</span> | [arXiv](https://arxiv.org/abs/2612.02976) |
 
 ## 代表性论文
 

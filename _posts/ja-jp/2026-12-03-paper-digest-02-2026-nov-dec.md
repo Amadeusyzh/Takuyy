@@ -776,48 +776,48 @@ for name, est in [("plain mean", lambda b: b.mean(0)),
 
 | # | カテゴリ | 論文 | ステータス | 初回投稿 | リンク |
 | --- | --- | --- | --- | --- | --- |
-| 1 | グラフィックス | 偏光環境マップ | SIGGRAPH Asia 2026 | 2026-11-16 | [arXiv](https://arxiv.org/abs/2611.21334) |
-| 2 | グラフィックス | ParaBMG | プレプリント | 2026-11-20 | [arXiv](https://arxiv.org/abs/2611.27396) |
-| 3 | グラフィックス | VolMusCo | プレプリント | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.36883) |
-| 4 | グラフィックス | 共回転弾性の特異点 | プレプリント | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.37613) |
-| 5 | グラフィックス | JADE | プレプリント | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.39801) |
-| 6 | グラフィックス | B-IPC（バッチ化 IPC） | プレプリント | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.39802) |
-| 7 | グラフィックス | SimSure | プレプリント | 2026-12-02 | [arXiv](https://arxiv.org/abs/2612.04156) |
-| 8 | エンジン | GSPIM | HPCA 2027 | 2026-11-03 | [arXiv](https://arxiv.org/abs/2611.04804) |
-| 9 | エンジン | 動的 NanoVDB | ACM TOG 45 | 2026-11-05 | [arXiv](https://arxiv.org/abs/2611.08665) |
-| 10 | エンジン | HaloRT（ボリューム光輸送の推論） | プレプリント | 2026-11-09 | [arXiv](https://arxiv.org/abs/2611.12103) |
-| 11 | エンジン | AF-NTC | プレプリント | 2026-11-09 | [arXiv](https://arxiv.org/abs/2611.12650) |
-| 12 | エンジン | MatrixSplat | NeurIPS 2026 | 2026-11-11 | [arXiv](https://arxiv.org/abs/2611.15153) |
-| 13 | エンジン | Neural Render Proxies | CGF（EGSR 2026） | 2026-11-12 | [arXiv](https://arxiv.org/abs/2611.17185) |
-| 14 | エンジン | LiveRelight | プレプリント | 2026-11-25 | [arXiv](https://arxiv.org/abs/2611.34226) |
-| 15 | ニューラルレンダリング | DynOLAT | SIGGRAPH Asia 2026（ジャーナルトラック） | 2026-11-08 | [arXiv](https://arxiv.org/abs/2611.11210) |
-| 16 | ニューラルレンダリング | TTB（テスト時ベイク） | NeurIPS 2026（スポットライト） | 2026-11-12 | [arXiv](https://arxiv.org/abs/2611.17331) |
-| 17 | ニューラルレンダリング | VideoRNG | プレプリント | 2026-11-19 | [arXiv](https://arxiv.org/abs/2611.25338) |
-| 18 | ニューラルレンダリング | WildAnySplat | SIGGRAPH Asia 2026 | 2026-11-23 | [arXiv](https://arxiv.org/abs/2611.31023) |
-| 19 | ニューラルレンダリング | MeRM | SIGGRAPH Asia 2026（TOG 45(6)） | 2026-11-25 | [arXiv](https://arxiv.org/abs/2611.35307) |
-| 20 | ニューラルレンダリング | 4EVER | プレプリント | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.37956) |
-| 21 | ニューラルレンダリング | Warp-2DGS | NeurIPS 2026（スポットライト） | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.40152) |
-| 22 | 世界モデル | Cosmos によるインタラクティブな世界シミュレーション | プレプリント | 2026-11-04 | [arXiv](https://arxiv.org/abs/2611.06627) |
-| 23 | 世界モデル | PlayGen2 | プレプリント | 2026-11-05 | [arXiv](https://arxiv.org/abs/2611.07867) |
-| 24 | 世界モデル | GPWM | プレプリント | 2026-11-05 | [arXiv](https://arxiv.org/abs/2611.08338) |
-| 25 | 世界モデル | The Flip Test | プレプリント | 2026-11-15 | [arXiv](https://arxiv.org/abs/2611.19822) |
-| 26 | 世界モデル | 反実仮想世界モデル | プレプリント | 2026-11-18 | [arXiv](https://arxiv.org/abs/2611.24778) |
-| 27 | 世界モデル | DriveOddsBench | プレプリント | 2026-11-22 | [arXiv](https://arxiv.org/abs/2611.29275) |
-| 28 | 世界モデル | M2R（Mesh to Remember） | プレプリント | 2026-11-24 | [arXiv](https://arxiv.org/abs/2611.32445) |
-| 29 | 身体性 AI | HALO | プレプリント | 2026-11-04 | [arXiv](https://arxiv.org/abs/2611.06908) |
-| 30 | 身体性 AI | Social Humanoid | CoRL 2026 | 2026-11-05 | [arXiv](https://arxiv.org/abs/2611.08407) |
-| 31 | 身体性 AI | AMP1（エージェント型操作方策） | プレプリント | 2026-11-06 | [arXiv](https://arxiv.org/abs/2611.09892) |
-| 32 | 身体性 AI | ROAM | Science Robotics 2026 | 2026-11-18 | [arXiv](https://arxiv.org/abs/2611.25215) |
-| 33 | 身体性 AI | STRING | プレプリント | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.39251) |
-| 34 | 身体性 AI | NablaPO | プレプリント | 2026-11-29 | [arXiv](https://arxiv.org/abs/2611.39503) |
-| 35 | 身体性 AI | GSWAM | CoRL 2026 | 2026-12-01 | [arXiv](https://arxiv.org/abs/2612.01342) |
-| 36 | HCI / XR | ウェアラブル触覚入出力インターフェース | プレプリント | 2026-11-06 | [arXiv](https://arxiv.org/abs/2611.09708) |
-| 37 | HCI / XR | AdaptType | プレプリント | 2026-11-14 | [arXiv](https://arxiv.org/abs/2611.19096) |
-| 38 | HCI / XR | EyeDiT | プレプリント | 2026-11-18 | [arXiv](https://arxiv.org/abs/2611.23670) |
-| 39 | HCI / XR | MidasTUI | プレプリント | 2026-11-25 | [arXiv](https://arxiv.org/abs/2611.34945) |
-| 40 | HCI / XR | Vibe Coding Reality | プレプリント | 2026-11-27 | [arXiv](https://arxiv.org/abs/2611.37505) |
-| 41 | HCI / XR | Splatialize | プレプリント | 2026-12-01 | [arXiv](https://arxiv.org/abs/2612.01512) |
-| 42 | HCI / XR | BrickDisplay | IEEE TVCG 2026 | 2026-12-02 | [arXiv](https://arxiv.org/abs/2612.02976) |
+| 1 | <span class="text-nowrap">グラフィックス</span> | 偏光環境マップ | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-11-16</span> | [arXiv](https://arxiv.org/abs/2611.21334) |
+| 2 | <span class="text-nowrap">グラフィックス</span> | ParaBMG | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-20</span> | [arXiv](https://arxiv.org/abs/2611.27396) |
+| 3 | <span class="text-nowrap">グラフィックス</span> | VolMusCo | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-27</span> | [arXiv](https://arxiv.org/abs/2611.36883) |
+| 4 | <span class="text-nowrap">グラフィックス</span> | 共回転弾性の特異点 | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-27</span> | [arXiv](https://arxiv.org/abs/2611.37613) |
+| 5 | <span class="text-nowrap">グラフィックス</span> | JADE | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.39801) |
+| 6 | <span class="text-nowrap">グラフィックス</span> | B-IPC（バッチ化 IPC） | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.39802) |
+| 7 | <span class="text-nowrap">グラフィックス</span> | SimSure | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-12-02</span> | [arXiv](https://arxiv.org/abs/2612.04156) |
+| 8 | <span class="text-nowrap">エンジン</span> | GSPIM | HPCA 2027 | <span class="text-nowrap">2026-11-03</span> | [arXiv](https://arxiv.org/abs/2611.04804) |
+| 9 | <span class="text-nowrap">エンジン</span> | 動的 NanoVDB | ACM TOG 45 | <span class="text-nowrap">2026-11-05</span> | [arXiv](https://arxiv.org/abs/2611.08665) |
+| 10 | <span class="text-nowrap">エンジン</span> | HaloRT（ボリューム光輸送の推論） | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-09</span> | [arXiv](https://arxiv.org/abs/2611.12103) |
+| 11 | <span class="text-nowrap">エンジン</span> | AF-NTC | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-09</span> | [arXiv](https://arxiv.org/abs/2611.12650) |
+| 12 | <span class="text-nowrap">エンジン</span> | MatrixSplat | NeurIPS 2026 | <span class="text-nowrap">2026-11-11</span> | [arXiv](https://arxiv.org/abs/2611.15153) |
+| 13 | <span class="text-nowrap">エンジン</span> | Neural Render Proxies | CGF（EGSR 2026） | <span class="text-nowrap">2026-11-12</span> | [arXiv](https://arxiv.org/abs/2611.17185) |
+| 14 | <span class="text-nowrap">エンジン</span> | LiveRelight | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-25</span> | [arXiv](https://arxiv.org/abs/2611.34226) |
+| 15 | <span class="text-nowrap">ニューラルレンダリング</span> | DynOLAT | SIGGRAPH Asia 2026（ジャーナルトラック） | <span class="text-nowrap">2026-11-08</span> | [arXiv](https://arxiv.org/abs/2611.11210) |
+| 16 | <span class="text-nowrap">ニューラルレンダリング</span> | TTB（テスト時ベイク） | NeurIPS 2026（スポットライト） | <span class="text-nowrap">2026-11-12</span> | [arXiv](https://arxiv.org/abs/2611.17331) |
+| 17 | <span class="text-nowrap">ニューラルレンダリング</span> | VideoRNG | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-19</span> | [arXiv](https://arxiv.org/abs/2611.25338) |
+| 18 | <span class="text-nowrap">ニューラルレンダリング</span> | WildAnySplat | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-11-23</span> | [arXiv](https://arxiv.org/abs/2611.31023) |
+| 19 | <span class="text-nowrap">ニューラルレンダリング</span> | MeRM | SIGGRAPH Asia 2026（TOG 45(6)） | <span class="text-nowrap">2026-11-25</span> | [arXiv](https://arxiv.org/abs/2611.35307) |
+| 20 | <span class="text-nowrap">ニューラルレンダリング</span> | 4EVER | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-27</span> | [arXiv](https://arxiv.org/abs/2611.37956) |
+| 21 | <span class="text-nowrap">ニューラルレンダリング</span> | Warp-2DGS | NeurIPS 2026（スポットライト） | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.40152) |
+| 22 | <span class="text-nowrap">世界モデル</span> | Cosmos によるインタラクティブな世界シミュレーション | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-04</span> | [arXiv](https://arxiv.org/abs/2611.06627) |
+| 23 | <span class="text-nowrap">世界モデル</span> | PlayGen2 | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-05</span> | [arXiv](https://arxiv.org/abs/2611.07867) |
+| 24 | <span class="text-nowrap">世界モデル</span> | GPWM | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-05</span> | [arXiv](https://arxiv.org/abs/2611.08338) |
+| 25 | <span class="text-nowrap">世界モデル</span> | The Flip Test | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-15</span> | [arXiv](https://arxiv.org/abs/2611.19822) |
+| 26 | <span class="text-nowrap">世界モデル</span> | 反実仮想世界モデル | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-18</span> | [arXiv](https://arxiv.org/abs/2611.24778) |
+| 27 | <span class="text-nowrap">世界モデル</span> | DriveOddsBench | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-22</span> | [arXiv](https://arxiv.org/abs/2611.29275) |
+| 28 | <span class="text-nowrap">世界モデル</span> | M2R（Mesh to Remember） | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-24</span> | [arXiv](https://arxiv.org/abs/2611.32445) |
+| 29 | <span class="text-nowrap">身体性 AI</span> | HALO | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-04</span> | [arXiv](https://arxiv.org/abs/2611.06908) |
+| 30 | <span class="text-nowrap">身体性 AI</span> | Social Humanoid | CoRL 2026 | <span class="text-nowrap">2026-11-05</span> | [arXiv](https://arxiv.org/abs/2611.08407) |
+| 31 | <span class="text-nowrap">身体性 AI</span> | AMP1（エージェント型操作方策） | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-06</span> | [arXiv](https://arxiv.org/abs/2611.09892) |
+| 32 | <span class="text-nowrap">身体性 AI</span> | ROAM | Science Robotics 2026 | <span class="text-nowrap">2026-11-18</span> | [arXiv](https://arxiv.org/abs/2611.25215) |
+| 33 | <span class="text-nowrap">身体性 AI</span> | STRING | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.39251) |
+| 34 | <span class="text-nowrap">身体性 AI</span> | NablaPO | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-29</span> | [arXiv](https://arxiv.org/abs/2611.39503) |
+| 35 | <span class="text-nowrap">身体性 AI</span> | GSWAM | CoRL 2026 | <span class="text-nowrap">2026-12-01</span> | [arXiv](https://arxiv.org/abs/2612.01342) |
+| 36 | <span class="text-nowrap">HCI / XR</span> | ウェアラブル触覚入出力インターフェース | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-06</span> | [arXiv](https://arxiv.org/abs/2611.09708) |
+| 37 | <span class="text-nowrap">HCI / XR</span> | AdaptType | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-14</span> | [arXiv](https://arxiv.org/abs/2611.19096) |
+| 38 | <span class="text-nowrap">HCI / XR</span> | EyeDiT | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-18</span> | [arXiv](https://arxiv.org/abs/2611.23670) |
+| 39 | <span class="text-nowrap">HCI / XR</span> | MidasTUI | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-25</span> | [arXiv](https://arxiv.org/abs/2611.34945) |
+| 40 | <span class="text-nowrap">HCI / XR</span> | Vibe Coding Reality | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-11-27</span> | [arXiv](https://arxiv.org/abs/2611.37505) |
+| 41 | <span class="text-nowrap">HCI / XR</span> | Splatialize | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-12-01</span> | [arXiv](https://arxiv.org/abs/2612.01512) |
+| 42 | <span class="text-nowrap">HCI / XR</span> | BrickDisplay | IEEE TVCG 2026 | <span class="text-nowrap">2026-12-02</span> | [arXiv](https://arxiv.org/abs/2612.02976) |
 
 ## 代表的な論文
 
