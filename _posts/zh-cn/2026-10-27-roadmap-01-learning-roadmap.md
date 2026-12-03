@@ -135,6 +135,7 @@ flowchart TB
 3. [视频世界模拟器]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})
 4. [3D 与 4D 世界生成]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})
 5. [JEPA、评测与开放问题]({{ '/blog/2026/world-models-05-jepa-evaluation-and-open-problems/' | relative_url }})
+6. [2026 年回顾与十个值得推进的想法]({{ '/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/' | relative_url }})
 
 ## 阶段 4：具身智能
 
@@ -164,7 +165,7 @@ flowchart TB
 
 ## 跟进最新论文
 
-各个系列讲的是基础，按日期更新的**论文速递**专栏则让它们保持最新。每一期覆盖一个固定的时间窗口，把近期论文分成六类（图形学、图形引擎与实时渲染、神经渲染、世界模型、具身智能、HCI/XR），逐篇说明它做了什么、怎么做、新在哪里，以及与本博客各系列的联系。第一期是 [2026 年 10–11 月]({{ '/blog/2026/paper-digest-01-2026-oct-nov/' | relative_url }})，收录了 2026 年 10 月 1 日至 11 月 2 日首次发布的 42 篇论文。
+各个系列讲的是基础，按日期更新的**论文速递**专栏则让它们保持最新。每一期覆盖一个固定的时间窗口，把近期论文分成六类（图形学、图形引擎与实时渲染、神经渲染、世界模型、具身智能、HCI/XR），逐篇说明它做了什么、怎么做、新在哪里，以及与本博客各系列的联系。第一期是 [2026 年 10–11 月]({{ '/blog/2026/paper-digest-01-2026-oct-nov/' | relative_url }})，收录了 2026 年 10 月 1 日至 11 月 2 日首次发布的 42 篇论文。第二期是 [2026 年 11–12 月]({{ '/blog/2026/paper-digest-02-2026-nov-dec/' | relative_url }})，收录了 2026 年 11 月 3 日至 12 月 2 日首次发布的 42 篇论文。
 
 ## 按分类浏览
 

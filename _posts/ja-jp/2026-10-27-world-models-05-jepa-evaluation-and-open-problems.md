@@ -14,7 +14,7 @@ related_posts: false
 
 ## なぜ重要か
 
-[第 3 回]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})と[第 4 回]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})では、ピクセル、トークン、あるいは明示的な 3D シーンを*生成する*世界モデルを扱いました。シリーズ最終回となる本記事では、それに対する最も有力な反対の立場を取り上げます。すなわち、知的なエージェントの世界モデルは**抽象的な表現空間で予測**すべきであり、すべてのピクセルを再構成する必要はない、という考え方です。これが Yann LeCun の結合埋め込み予測アーキテクチャ（joint-embedding predictive architecture, JEPA）の背後にあるアイデアです。続いて、この分野のすべての研究者が答えなければならない問い、**世界モデルが良いものかどうかをどうやって知るのか**を考えます。最後に未解決の課題を挙げ、次のシリーズである身体性AI（embodied AI）への橋渡しをします。
+[第 3 回]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})と[第 4 回]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})では、ピクセル、トークン、あるいは明示的な 3D シーンを*生成する*世界モデルを扱いました。シリーズ本編（解説編）の最終回となる本記事では、それに対する最も有力な反対の立場を取り上げます。すなわち、知的なエージェントの世界モデルは**抽象的な表現空間で予測**すべきであり、すべてのピクセルを再構成する必要はない、という考え方です。これが Yann LeCun の結合埋め込み予測アーキテクチャ（joint-embedding predictive architecture, JEPA）の背後にあるアイデアです。続いて、この分野のすべての研究者が答えなければならない問い、**世界モデルが良いものかどうかをどうやって知るのか**を考えます。最後に未解決の課題を挙げ、次のシリーズである身体性AI（embodied AI）への橋渡しをします。
 
 ## 前提知識
 
@@ -304,7 +304,7 @@ print("delta PSNR (model that ignores actions):",
 
 ## 2025〜2026 年の進展（2026 年 11 月時点）
 
-この節では、2025 年半ばから 2026 年 11 月初めまでの JEPA と評価に関する研究を補足し、明確にラベル付けした公開された主張の一覧も加えます。すべての研究は 2026 年 11 月に arXiv のページまたは公式記事で確認しました。「プレプリント」はまだ学会や論文誌で発表されていないものです。タイムラインのウィジェット（「JEPA」と「評価」で絞り込み）にすべての項目が載っています。
+この節では、2025 年半ばから 2026 年 11 月初めまでの JEPA と評価に関する研究を補足し、明確にラベル付けした公開された主張の一覧も加えます。すべての研究は 2026 年 11 月に arXiv のページまたは公式記事で確認しました。「プレプリント」はまだ学会や論文誌で発表されていないものです。タイムラインのウィジェット（「JEPA」と「評価」で絞り込み）にすべての項目が載っています。各項目の発表状況は 2026 年 12 月 3 日に再確認しました。
 
 {% include widget.liquid name="world-models-timeline" height="560" caption="試してみましょう：「JEPA」と「評価」のボタンでこの記事の項目を表示し、点をタップすると要約、ステータス、リンクが表示されます。2026 年に評価の論文が集中していることに注目してください。ベンチマークは、それが測るシステムからおよそ 1 年遅れてやってきます。" %}
 
@@ -313,7 +313,7 @@ print("delta PSNR (model that ignores actions):",
 - **V-JEPA 2.1**（Mur-Labadia et al.、プレプリント、[arXiv:2603.14482](https://arxiv.org/abs/2603.14482)、2026 年 3 月）は、V-JEPA 2 の既知の弱点に取り組みます。その特徴は全体的な理解には強い一方、位置ごとの*密な*タスクには弱いというものでした。解決策は、密な予測損失を加え、画像と動画で同時に学習することです。論文では、より良い密な特徴と、1B から 2B パラメータへのスケーリングが報告されています。3.2 節に関係する点として、実ロボットでの把持成功率が V-JEPA 2-AC より 20 ポイント高いことも報告されています。操作は物体が*どこにあるか*に依存し、場面に何があるかだけでは決まらないので、密な特徴はプランニングにとって重要です。
 - **LeJEPA**（Balestriero and LeCun、プレプリント、[arXiv:2511.08544](https://arxiv.org/abs/2511.08544)、2025 年 11 月）は、4.1 節の崩壊の問題に理論から取り組みます。論文は、下流の予測リスクを最小にする埋め込みの分布は**等方的なガウス分布**（isotropic Gaussian）だと論じ、その分布を **SIGReg**（Sketched Isotropic Gaussian Regularization）で課します。埋め込みのバッチをランダムな方向 $u$ に射影し、各 1 次元射影 $u^\top z$ が標準正規分布からどれだけ離れているかを、1 変数の統計的検定で罰するのです。分布はそのすべての 1 次元射影によって一意に決まる（Cramér-Wold の定理）ので、十分な数のランダム射影を合わせれば分布全体が目標に近づきます。これにより、崩壊のおもちゃの実験で必要だったヒューリスティクスが不要になります。EMA の教師も stop-gradient も要らず、トレードオフのハイパーパラメータは 1 つだけです。4.1 節の VICReg と比べてみてください。VICReg が最初の 2 つのモーメント（分散と共分散）しか合わせないのに対し、SIGReg はサンプルした各方向で分布全体を合わせます。
 - **LeWorldModel**（Maes et al.、プレプリント、[arXiv:2603.19312](https://arxiv.org/abs/2603.19312)、2026 年 3 月）は、同じ考え方を*世界モデル*に適用します。生のピクセルからエンドツーエンドで学習する JEPA で、損失項は 2 つだけなので、損失のハイパーパラメータは 6 個から 1 個に減ります。約 1500 万パラメータで、GPU 1 枚で数時間で学習でき、大規模な事前学習済みエンコーダに基づく世界モデルより最大 48 倍速くプランニングできると報告されています。それまでの潜在空間のプランナー（DINO-WM、3.3 節）は、エンドツーエンドの JEPA 学習が不安定だったため、凍結した基盤エンコーダに頼っていました。LeWorldModel は、もうその松葉杖は要らないと主張しています。
-- **VL-JEPA**（Chen et al.、プレプリント、[arXiv:2512.10942](https://arxiv.org/abs/2512.10942)、2025 年 12 月）は、JEPA の原理を視覚言語に持ち込みます。トークンを生成するのではなく、目標テキストの連続的な*埋め込み*を予測し、必要なときだけテキストにデコードします。統制された比較では、学習可能なパラメータが 50% 少ないにもかかわらず、トークン空間のベースラインを上回りました。
+- **VL-JEPA**（Chen et al.、ICLR 2026、[arXiv:2512.10942](https://arxiv.org/abs/2512.10942)）は、JEPA の原理を視覚言語に持ち込みます。トークンを生成するのではなく、目標テキストの連続的な*埋め込み*を予測し、必要なときだけテキストにデコードします。統制された比較では、学習可能なパラメータが 50% 少ないにもかかわらず、トークン空間のベースラインを上回りました。
 - **DINO-world**（Baldassarre et al.、プレプリント、[arXiv:2507.19468](https://arxiv.org/abs/2507.19468)、2025 年 7 月）は、第 4 節の 2 つの陣営の中間に位置します。凍結した DINOv2 エンコーダの特徴空間で将来のフレームを予測する汎用の動画世界モデルで、ピクセルでもゼロから学習した潜在表現でもない「中間の」ターゲットを使います。
 
 #### トイ実験：SIGReg が崩壊したエンコーダを広げ直す
@@ -387,9 +387,9 @@ step 200  SIGReg 3.7e-05  covariance eigenvalues 1.03 1.02 1.01 1.00 0.98 0.98 0
 
 {% include blog_figure.liquid path="assets/img/blog/world-models/05-update-benchmarks.svg" width="85%" caption="各ベンチマークが、その要旨によれば第 5 節の 5 つの問い（列 5.1 品質、5.2 物理、5.3 制御、5.4 記憶、5.5 有用性）のどれを明示的に採点しているかを示します。塗りつぶしの点は名前の付いた評価次元、白抜きの点は部分的なもの（WorldModelBench のテキスト指示への追従、WorldScore の「ダイナミクス」）です。破線より上は 2024〜2025 年、下は 2026 年のベンチマークです。物理（5.2 列）は混み合っていますが、記憶と有用性はそれぞれ 2 つしかありません。" %}
 
-**物理（5.2）。** *WorldModelBench*（Li et al.、プレプリント、[arXiv:2502.20694](https://arxiv.org/abs/2502.20694)）は、動画生成器を世界モデルとして、指示への追従と物理への忠実さで評価し、微調整した視覚言語モデルを判定者に使います。*VideoPhy-2*（Bansal et al.、プレプリント、[arXiv:2503.06800](https://arxiv.org/abs/2503.06800)）は、行動を中心とした物理的常識に焦点を当てます。*IntPhys 2*（Bordes et al.、プレプリント、[arXiv:2506.09849](https://arxiv.org/abs/2506.09849)）は、期待違反のテスト（5.2 節）を複雑な合成シーンに持ち込み、モデルの成績がチャンスレベルに近いことを報告しています。*World Models' Last Exam in Physics*（Gao et al.、プレプリント、[arXiv:2610.08791](https://arxiv.org/abs/2610.08791)、2026 年 10 月）は、力学、光学、流体、熱、電磁気、表面張力にわたる 40 の測定ベースのタスクを使います。各タスクは開始画像とプロンプトを物理的な基準と組み合わせるので、参照動画は要りません。8 つの動画生成器・1,280 本の動画で、最高得点は 100 点中 57.76 でした。
+**物理（5.2）。** *WorldModelBench*（Li et al.、NeurIPS 2025 Datasets and Benchmarks Track、[NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4ec03ed08a3fcb59e1c815b5598beff1-Abstract-Datasets_and_Benchmarks_Track.html)、[arXiv:2502.20694](https://arxiv.org/abs/2502.20694)）は、動画生成器を世界モデルとして、指示への追従と物理への忠実さで評価し、微調整した視覚言語モデルを判定者に使います。*VideoPhy-2*（Bansal et al.、ICLR 2026、[arXiv:2503.06800](https://arxiv.org/abs/2503.06800)）は、行動を中心とした物理的常識に焦点を当てます。*IntPhys 2*（Bordes et al.、プレプリント、[arXiv:2506.09849](https://arxiv.org/abs/2506.09849)）は、期待違反のテスト（5.2 節）を複雑な合成シーンに持ち込み、モデルの成績がチャンスレベルに近いことを報告しています。*World Models' Last Exam in Physics*（Gao et al.、プレプリント、[arXiv:2610.08791](https://arxiv.org/abs/2610.08791)、2026 年 10 月）は、力学、光学、流体、熱、電磁気、表面張力にわたる 40 の測定ベースのタスクを使います。各タスクは開始画像とプロンプトを物理的な基準と組み合わせるので、参照動画は要りません。8 つの動画生成器・1,280 本の動画で、最高得点は 100 点中 57.76 でした。
 
-**制御（5.3）。** *WorldScore*（Duan et al.、ICCV 2025、[arXiv:2504.00983](https://arxiv.org/abs/2504.00983)）は、世界生成を指定されたカメラ経路に沿った「次のシーンの生成」の連続とみなし、制御可能性、品質、ダイナミクスを採点します。*WorldMark*（Xu et al.、プレプリント、[arXiv:2604.21686](https://arxiv.org/abs/2604.21686)、2026 年 4 月）は、第 6 節の「共通の行動インターフェースがない」という問題を評価の面で解決します。モデルごとのアダプタで同じ WASD 型の入力を 10 個の対話型モデルに渡し、500 のケースで評価します。制御工学的な指標（方向の正確さ、応答遅延、動きの安定性）を加え、最も速く応答するモデルほど不安定なことが多いと報告しています。
+**制御（5.3）。** *WorldScore*（Duan et al.、ICCV 2025、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Duan_WorldScore_A_Unified_Evaluation_Benchmark_for_World_Generation_ICCV_2025_paper.html)、[arXiv:2504.00983](https://arxiv.org/abs/2504.00983)）は、世界生成を指定されたカメラ経路に沿った「次のシーンの生成」の連続とみなし、制御可能性、品質、ダイナミクスを採点します。*WorldMark*（Xu et al.、プレプリント、[arXiv:2604.21686](https://arxiv.org/abs/2604.21686)、2026 年 4 月）は、第 6 節の「共通の行動インターフェースがない」という問題を評価の面で解決します。モデルごとのアダプタで同じ WASD 型の入力を 10 個の対話型モデルに渡し、500 のケースで評価します。制御工学的な指標（方向の正確さ、応答遅延、動きの安定性）を加え、最も速く応答するモデルほど不安定なことが多いと報告しています。
 
 **記憶と永続的な状態（5.4）。** *WBench*（Ying et al.、プレプリント、[arXiv:2605.25874](https://arxiv.org/abs/2605.25874)、2026 年 5 月）は複数ターンのベンチマークで、289 のケース、1,058 の対話ターン、22 の自動サブ指標により、品質、設定と対話への追従、一貫性、物理を評価します。20 のモデルのうち、すべての次元で首位のものはありませんでした。*WRBench*（"Current World Models Lack a Persistent State Core"、Lu et al.、プレプリント、[arXiv:2606.20545](https://arxiv.org/abs/2606.20545)、2026 年 6 月）は、カメラの動きを使って進行中の出来事を*隠し*、見えていない間にそれが進み続けたかを調べます。23 のモデルの 9,600 本の動画で、モデルはたいてい出来事を離れたときの状態から再開し、先に進めませんでした。これは 5.4 節の再訪テストをより鋭くしたものです。見た目を覚えていることは、状態をシミュレーションすることと同じではありません。
 
@@ -433,15 +433,15 @@ JEPA 型と生成型の世界モデルがロボットの中でどう使われる
 | Physion: Evaluating Physical Prediction from Vision in Humans and Machines (Bear et al.) | NeurIPS Datasets and Benchmarks | 2021 | [arXiv:2106.08261](https://arxiv.org/abs/2106.08261) | 人間のデータを伴う物理予測ベンチマーク |
 | VBench: Comprehensive Benchmark Suite for Video Generative Models (Huang et al.) | CVPR | 2024 | [arXiv:2311.17982](https://arxiv.org/abs/2311.17982) | 多次元的な動画品質評価 |
 | Do generative video models understand physical principles? (Physics-IQ, Motamed et al.) | WACV | 2026 | [arXiv:2501.09038](https://arxiv.org/abs/2501.09038) | 視覚的リアリズムは物理的理解を意味しない |
-| WorldModelBench: Judging Video Generation Models As World Models (Li et al.) | プレプリント | 2025 | [arXiv:2502.20694](https://arxiv.org/abs/2502.20694) | 指示への追従と物理への忠実さ |
-| VideoPhy-2: A Challenging Action-Centric Physical Commonsense Evaluation in Video Generation (Bansal et al.) | プレプリント | 2025 | [arXiv:2503.06800](https://arxiv.org/abs/2503.06800) | 行動中心の物理的常識 |
-| WorldScore: A Unified Evaluation Benchmark for World Generation (Duan et al.) | ICCV | 2025 | [arXiv:2504.00983](https://arxiv.org/abs/2504.00983) | カメラ指定の次シーン生成 |
+| WorldModelBench: Judging Video Generation Models As World Models (Li et al.) | NeurIPS Datasets and Benchmarks | 2025 | [arXiv:2502.20694](https://arxiv.org/abs/2502.20694)、[NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4ec03ed08a3fcb59e1c815b5598beff1-Abstract-Datasets_and_Benchmarks_Track.html) | 指示への追従と物理への忠実さ |
+| VideoPhy-2: A Challenging Action-Centric Physical Commonsense Evaluation in Video Generation (Bansal et al.) | ICLR | 2026 | [arXiv:2503.06800](https://arxiv.org/abs/2503.06800) | 行動中心の物理的常識 |
+| WorldScore: A Unified Evaluation Benchmark for World Generation (Duan et al.) | ICCV | 2025 | [arXiv:2504.00983](https://arxiv.org/abs/2504.00983)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Duan_WorldScore_A_Unified_Evaluation_Benchmark_for_World_Generation_ICCV_2025_paper.html) | カメラ指定の次シーン生成 |
 | IntPhys 2: Benchmarking Intuitive Physics Understanding In Complex Synthetic Environments (Bordes et al.) | プレプリント | 2025 | [arXiv:2506.09849](https://arxiv.org/abs/2506.09849) | 複雑なシーンでの期待違反テスト |
 | Back to the Features: DINO as a Foundation for Video World Models (Baldassarre et al.) | プレプリント | 2025 | [arXiv:2507.19468](https://arxiv.org/abs/2507.19468) | 凍結した DINOv2 特徴空間での予測 |
 | Video models are zero-shot learners and reasoners (Wiedemer et al.) | プレプリント | 2025 | [arXiv:2509.20328](https://arxiv.org/abs/2509.20328) | 学習していない視覚タスクで Veo 3 を調査 |
 | World-in-World: World Models in a Closed-Loop World (Zhang et al.) | ICLR（口頭発表） | 2026 | [arXiv:2510.18135](https://arxiv.org/abs/2510.18135) | 閉ループ・タスク成功による評価 |
 | LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun) | プレプリント | 2025 | [arXiv:2511.08544](https://arxiv.org/abs/2511.08544) | SIGReg が EMA と stop-gradient を置き換える |
-| VL-JEPA: Joint Embedding Predictive Architecture for Vision-language (Chen et al.) | プレプリント | 2025 | [arXiv:2512.10942](https://arxiv.org/abs/2512.10942) | トークンではなくテキスト埋め込みを予測 |
+| VL-JEPA: Joint Embedding Predictive Architecture for Vision-language (Chen et al.) | ICLR | 2026 | [arXiv:2512.10942](https://arxiv.org/abs/2512.10942) | トークンではなくテキスト埋め込みを予測 |
 | LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels (Maes et al.) | プレプリント | 2026 | [arXiv:2603.19312](https://arxiv.org/abs/2603.19312) | エンドツーエンドの JEPA 世界モデル、損失は 2 項 |
 | V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning (Mur-Labadia et al.) | プレプリント | 2026 | [arXiv:2603.14482](https://arxiv.org/abs/2603.14482) | 密な特徴、ロボット把持の改善 |
 | WorldMark: A Unified Benchmark Suite for Interactive Video World Models (Xu et al.) | プレプリント | 2026 | [arXiv:2604.21686](https://arxiv.org/abs/2604.21686) | アダプタで制御を統一、制御指標 |
@@ -472,4 +472,4 @@ JEPA 型と生成型の世界モデルがロボットの中でどう使われる
 
 </details>
 
-**次回：** 本記事は世界モデルシリーズの最終回です。続きは[身体性AI（Embodied AI）]({{ '/blog/category/embodied-ai/' | relative_url }})シリーズへどうぞ。基礎に立ち返りたい場合は[第 1 回]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})に戻ってください。
+**次回：** [第 6 回]({{ '/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/' | relative_url }})では、2026 年の 1 年間にトップ会議で発表された世界モデル研究を振り返り、推し進める価値のある 10 のアイデアを提案します。その後は[身体性AI（Embodied AI）]({{ '/blog/category/embodied-ai/' | relative_url }})シリーズへどうぞ。基礎に立ち返りたい場合は[第 1 回]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})に戻ってください。

@@ -477,7 +477,7 @@ These models are small, task-specific and trained from scratch per environment. 
 
 ## 2025-2026 update (as of November 2026)
 
-This section adds what happened to model-based agents from 2025 to early November 2026. The main shift: the "small, task-specific, trained from scratch" world models of this post met the large video models of posts 2 and 3. Agents can now be trained *inside* a video-scale world model without touching the environment, and robot policies increasingly predict future video and actions with one network. "Preprint" means an arXiv paper not yet published at a venue.
+This section adds what happened to model-based agents from 2025 to early November 2026. The main shift: the "small, task-specific, trained from scratch" world models of this post met the large video models of posts 2 and 3. Agents can now be trained *inside* a video-scale world model without touching the environment, and robot policies increasingly predict future video and actions with one network. "Preprint" means an arXiv paper not yet published at a venue. Publication statuses were re-checked on 3 December 2026.
 
 ### Dreamer 4: imagination training at video scale
 
@@ -508,8 +508,8 @@ Two lessons come out. First, a model that generalizes makes imagination training
 
 ### World models as data generators and policy evaluators for robots
 
-- **DreamGen** (Jang et al., preprint, [arXiv:2505.12705](https://arxiv.org/abs/2505.12705), May 2025) fine-tunes video world models on a target robot and prompts them to generate videos of new behaviours. It then labels the videos with pseudo-actions (from latent actions or an inverse dynamics model) and trains policies on these "neural trajectories". This is Dyna (section 2.3) with a video generator as the model.
-- **Ctrl-World** (Guo et al., preprint, [arXiv:2510.10125](https://arxiv.org/abs/2510.10125), October 2025) is a controllable multi-view world model trained on the DROID robot dataset. It lets a generalist policy act inside imagination to *evaluate* it, and to *improve* it by fine-tuning on imagined successes. The authors report trajectories that stay consistent for over 20 seconds and a 44.7% improvement in policy success.
+- **DreamGen** (Jang et al., CoRL 2025, [PMLR](https://proceedings.mlr.press/v305/jang25a.html), [arXiv:2505.12705](https://arxiv.org/abs/2505.12705)) fine-tunes video world models on a target robot and prompts them to generate videos of new behaviours. It then labels the videos with pseudo-actions (from latent actions or an inverse dynamics model) and trains policies on these "neural trajectories". This is Dyna (section 2.3) with a video generator as the model.
+- **Ctrl-World** (Guo et al., ICLR 2026, [arXiv:2510.10125](https://arxiv.org/abs/2510.10125)) is a controllable multi-view world model trained on the DROID robot dataset. It lets a generalist policy act inside imagination to *evaluate* it, and to *improve* it by fine-tuning on imagined successes. The authors report trajectories that stay consistent for over 20 seconds and a 44.7% improvement in policy success.
 
 ### World action models: predicting video and actions together
 
@@ -539,9 +539,9 @@ Dreamer 4 would add a column: latent state = tokenized video latents; reconstruc
 | Transformers are Sample-Efficient World Models (IRIS, Micheli et al.) | ICLR | 2023 | [arXiv:2209.00588](https://arxiv.org/abs/2209.00588) | Discrete tokens + Transformer dynamics |
 | TD-MPC2: Scalable, Robust World Models for Continuous Control (Hansen et al.) | ICLR | 2024 | [arXiv:2310.16828](https://arxiv.org/abs/2310.16828) | Decoder-free latent MPC at scale |
 | Diffusion for World Modeling: Visual Details Matter in Atari (DIAMOND, Alonso et al.) | NeurIPS | 2024 | [arXiv:2405.12399](https://arxiv.org/abs/2405.12399) | Diffusion as the dynamics model; playable CS:GO model |
-| DreamGen: Unlocking Generalization in Robot Learning through Video World Models (Jang et al.) | preprint | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705) | Video world models generate robot training data |
+| DreamGen: Unlocking Generalization in Robot Learning through Video World Models (Jang et al.) | CoRL | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705), [PMLR](https://proceedings.mlr.press/v305/jang25a.html) | Video world models generate robot training data |
 | Training Agents Inside of Scalable World Models (Dreamer 4, Hafner et al.) | preprint | 2025 | [arXiv:2509.24527](https://arxiv.org/abs/2509.24527) | Offline imagination RL; Minecraft diamonds without interaction |
-| Ctrl-World: A Controllable Generative World Model for Robot Manipulation (Guo et al.) | preprint | 2025 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | Policy evaluation and improvement in imagination |
+| Ctrl-World: A Controllable Generative World Model for Robot Manipulation (Guo et al.) | ICLR | 2026 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | Policy evaluation and improvement in imagination |
 | World Action Models are Zero-shot Policies (DreamZero, Ye et al.) | preprint | 2026 | [arXiv:2602.15922](https://arxiv.org/abs/2602.15922) | Joint video-action prediction as the policy |
 | Fast-WAM: Do World Action Models Need Test-time Future Imagination? (Yuan et al.) | preprint | 2026 | [arXiv:2603.16666](https://arxiv.org/abs/2603.16666) | Video prediction as a training signal only |
 

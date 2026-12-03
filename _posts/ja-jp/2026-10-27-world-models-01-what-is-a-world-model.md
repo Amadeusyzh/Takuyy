@@ -477,7 +477,7 @@ for it in range(3):
 
 ## 2025〜2026 年の進展（2026 年 11 月時点）
 
-この節では、2025 年から 2026 年 11 月初めまでのモデルベースのエージェントの進展を補足します。主な変化は、この記事で扱った「小規模でタスク特化、ゼロから訓練する」世界モデルが、第 2 回・第 3 回の大規模な動画モデルと出会ったことです。エージェントは環境に触れずに動画規模の世界モデルの*中で*訓練できるようになり、ロボットの方策は将来の動画と行動を 1 つのネットワークで予測することが増えています。「プレプリント」はまだ学会や論文誌で発表されていない arXiv 論文を指します。
+この節では、2025 年から 2026 年 11 月初めまでのモデルベースのエージェントの進展を補足します。主な変化は、この記事で扱った「小規模でタスク特化、ゼロから訓練する」世界モデルが、第 2 回・第 3 回の大規模な動画モデルと出会ったことです。エージェントは環境に触れずに動画規模の世界モデルの*中で*訓練できるようになり、ロボットの方策は将来の動画と行動を 1 つのネットワークで予測することが増えています。「プレプリント」はまだ学会や論文誌で発表されていない arXiv 論文を指します。各項目の発表状況は 2026 年 12 月 3 日に再確認しました。
 
 ### Dreamer 4：動画規模での想像による訓練
 
@@ -508,8 +508,8 @@ for it in range(3):
 
 ### ロボットのためのデータ生成器・方策評価器としての世界モデル
 
-- **DreamGen**（Jang et al.、プレプリント、[arXiv:2505.12705](https://arxiv.org/abs/2505.12705)、2025 年 5 月）は、対象のロボットで動画世界モデルを微調整し、プロンプトで新しい振る舞いの動画を生成させます。その動画に（潜在行動または逆ダイナミクスモデルによる）疑似行動のラベルを付け、これらの「ニューラル軌跡」で方策を訓練します。動画生成器をモデルとする Dyna（2.3 節）です。
-- **Ctrl-World**（Guo et al.、プレプリント、[arXiv:2510.10125](https://arxiv.org/abs/2510.10125)、2025 年 10 月）は、ロボットデータセット DROID で学習した制御可能な多視点の世界モデルです。汎用の方策を想像の中で行動させて*評価*し、想像上の成功例で微調整して*改善*することもできます。20 秒以上一貫した軌跡と、方策の成功率の 44.7% の向上が報告されています。
+- **DreamGen**（Jang et al.、CoRL 2025、[PMLR](https://proceedings.mlr.press/v305/jang25a.html)、[arXiv:2505.12705](https://arxiv.org/abs/2505.12705)）は、対象のロボットで動画世界モデルを微調整し、プロンプトで新しい振る舞いの動画を生成させます。その動画に（潜在行動または逆ダイナミクスモデルによる）疑似行動のラベルを付け、これらの「ニューラル軌跡」で方策を訓練します。動画生成器をモデルとする Dyna（2.3 節）です。
+- **Ctrl-World**（Guo et al.、ICLR 2026、[arXiv:2510.10125](https://arxiv.org/abs/2510.10125)）は、ロボットデータセット DROID で学習した制御可能な多視点の世界モデルです。汎用の方策を想像の中で行動させて*評価*し、想像上の成功例で微調整して*改善*することもできます。20 秒以上一貫した軌跡と、方策の成功率の 44.7% の向上が報告されています。
 
 ### 世界行動モデル：動画と行動を一緒に予測する
 
@@ -539,9 +539,9 @@ Dreamer 4 なら次の列が加わります。潜在状態 = トークン化さ�
 | Transformers are Sample-Efficient World Models (IRIS, Micheli et al.) | ICLR | 2023 | [arXiv:2209.00588](https://arxiv.org/abs/2209.00588) | 離散トークン + トランスフォーマーによるダイナミクス |
 | TD-MPC2: Scalable, Robust World Models for Continuous Control (Hansen et al.) | ICLR | 2024 | [arXiv:2310.16828](https://arxiv.org/abs/2310.16828) | デコーダを持たない潜在 MPC の大規模化 |
 | Diffusion for World Modeling: Visual Details Matter in Atari (DIAMOND, Alonso et al.) | NeurIPS | 2024 | [arXiv:2405.12399](https://arxiv.org/abs/2405.12399) | ダイナミクスモデルとしての拡散モデル；プレイ可能な CS:GO モデル |
-| DreamGen: Unlocking Generalization in Robot Learning through Video World Models (Jang et al.) | プレプリント | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705) | 動画世界モデルでロボットの訓練データを生成 |
+| DreamGen: Unlocking Generalization in Robot Learning through Video World Models (Jang et al.) | CoRL | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705)、[PMLR](https://proceedings.mlr.press/v305/jang25a.html) | 動画世界モデルでロボットの訓練データを生成 |
 | Training Agents Inside of Scalable World Models (Dreamer 4, Hafner et al.) | プレプリント | 2025 | [arXiv:2509.24527](https://arxiv.org/abs/2509.24527) | オフラインの想像による強化学習、やり取りなしで Minecraft のダイヤモンド |
-| Ctrl-World: A Controllable Generative World Model for Robot Manipulation (Guo et al.) | プレプリント | 2025 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | 想像の中での方策の評価と改善 |
+| Ctrl-World: A Controllable Generative World Model for Robot Manipulation (Guo et al.) | ICLR | 2026 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | 想像の中での方策の評価と改善 |
 | World Action Models are Zero-shot Policies (DreamZero, Ye et al.) | プレプリント | 2026 | [arXiv:2602.15922](https://arxiv.org/abs/2602.15922) | 動画・行動の同時予測をそのまま方策に |
 | Fast-WAM: Do World Action Models Need Test-time Future Imagination? (Yuan et al.) | プレプリント | 2026 | [arXiv:2603.16666](https://arxiv.org/abs/2603.16666) | 動画予測は訓練信号としてのみ使う |
 

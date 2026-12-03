@@ -477,7 +477,7 @@ for it in range(3):
 
 ## 2025–2026 年进展（截至 2026 年 11 月）
 
-本节补充 2025 年至 2026 年 11 月初基于模型的智能体的进展。主要转变是：本篇中“规模小、针对特定任务、从零训练”的世界模型，与第 2、3 篇中的大型视频模型相遇了。智能体如今可以在视频规模的世界模型*内部*训练，而无需接触环境；机器人策略也越来越多地用一个网络同时预测未来视频和动作。“预印本”指尚未在会议或期刊发表的 arXiv 论文。
+本节补充 2025 年至 2026 年 11 月初基于模型的智能体的进展。主要转变是：本篇中“规模小、针对特定任务、从零训练”的世界模型，与第 2、3 篇中的大型视频模型相遇了。智能体如今可以在视频规模的世界模型*内部*训练，而无需接触环境；机器人策略也越来越多地用一个网络同时预测未来视频和动作。“预印本”指尚未在会议或期刊发表的 arXiv 论文。各条目的发表状态已于 2026 年 12 月 3 日重新核对。
 
 ### Dreamer 4：视频规模的想象训练
 
@@ -508,8 +508,8 @@ for it in range(3):
 
 ### 作为机器人数据生成器和策略评估器的世界模型
 
-- **DreamGen**（Jang et al.，预印本，[arXiv:2505.12705](https://arxiv.org/abs/2505.12705)，2025 年 5 月）在目标机器人上微调视频世界模型，并用提示让它生成新行为的视频。然后用伪动作（来自潜在动作或逆动力学模型）为视频打标签，并在这些“神经轨迹”上训练策略。这就是以视频生成器为模型的 Dyna（2.3 节）。
-- **Ctrl-World**（Guo et al.，预印本，[arXiv:2510.10125](https://arxiv.org/abs/2510.10125)，2025 年 10 月）是在 DROID 机器人数据集上训练的可控多视角世界模型。通用策略可以在其中的想象中行动，从而被*评估*，还能通过在想象的成功轨迹上微调而被*改进*。作者报告轨迹能保持 20 秒以上的一致性，策略成功率提升 44.7%。
+- **DreamGen**（Jang et al.，CoRL 2025，[PMLR](https://proceedings.mlr.press/v305/jang25a.html)，[arXiv:2505.12705](https://arxiv.org/abs/2505.12705)）在目标机器人上微调视频世界模型，并用提示让它生成新行为的视频。然后用伪动作（来自潜在动作或逆动力学模型）为视频打标签，并在这些“神经轨迹”上训练策略。这就是以视频生成器为模型的 Dyna（2.3 节）。
+- **Ctrl-World**（Guo et al.，ICLR 2026，[arXiv:2510.10125](https://arxiv.org/abs/2510.10125)）是在 DROID 机器人数据集上训练的可控多视角世界模型。通用策略可以在其中的想象中行动，从而被*评估*，还能通过在想象的成功轨迹上微调而被*改进*。作者报告轨迹能保持 20 秒以上的一致性，策略成功率提升 44.7%。
 
 ### 世界动作模型：同时预测视频和动作
 
@@ -539,9 +539,9 @@ Dreamer 4 会新增一列：隐状态 = token 化的视频隐变量；重建像�
 | Transformers are Sample-Efficient World Models (IRIS, Micheli et al.) | ICLR | 2023 | [arXiv:2209.00588](https://arxiv.org/abs/2209.00588) | 离散 token + Transformer 动力学 |
 | TD-MPC2: Scalable, Robust World Models for Continuous Control (Hansen et al.) | ICLR | 2024 | [arXiv:2310.16828](https://arxiv.org/abs/2310.16828) | 大规模的无解码器潜在 MPC |
 | Diffusion for World Modeling: Visual Details Matter in Atari (DIAMOND, Alonso et al.) | NeurIPS | 2024 | [arXiv:2405.12399](https://arxiv.org/abs/2405.12399) | 以扩散模型作为动力学模型；可玩的 CS:GO 模型 |
-| DreamGen: Unlocking Generalization in Robot Learning through Video World Models (Jang et al.) | 预印本 | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705) | 用视频世界模型生成机器人训练数据 |
+| DreamGen: Unlocking Generalization in Robot Learning through Video World Models (Jang et al.) | CoRL | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705)、[PMLR](https://proceedings.mlr.press/v305/jang25a.html) | 用视频世界模型生成机器人训练数据 |
 | Training Agents Inside of Scalable World Models (Dreamer 4, Hafner et al.) | 预印本 | 2025 | [arXiv:2509.24527](https://arxiv.org/abs/2509.24527) | 离线想象强化学习；无交互获得 Minecraft 钻石 |
-| Ctrl-World: A Controllable Generative World Model for Robot Manipulation (Guo et al.) | 预印本 | 2025 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | 在想象中评估和改进策略 |
+| Ctrl-World: A Controllable Generative World Model for Robot Manipulation (Guo et al.) | ICLR | 2026 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | 在想象中评估和改进策略 |
 | World Action Models are Zero-shot Policies (DreamZero, Ye et al.) | 预印本 | 2026 | [arXiv:2602.15922](https://arxiv.org/abs/2602.15922) | 视频-动作联合预测直接作为策略 |
 | Fast-WAM: Do World Action Models Need Test-time Future Imagination? (Yuan et al.) | 预印本 | 2026 | [arXiv:2603.16666](https://arxiv.org/abs/2603.16666) | 视频预测仅作为训练信号 |
 
