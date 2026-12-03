@@ -141,13 +141,13 @@
 
 ## 2025-2026（世界模型系列第 1-5 篇的 2025–2026 年更新，截至 2026 年 11 月）
 
-状态说明：“预印本”= 尚未在会议/期刊发表的 arXiv 论文；“公告”= 公司博客或新闻稿（其中的能力描述为公司自述）。所有条目已于 2026 年 11 月对照 arXiv 页面或官方文章核实；2026 年 12 月更新了 6 个条目的状态（Ctrl-World、WorldMem、WorldPlay、WorldModelBench、VideoPhy-2、VL-JEPA 已正式发表）。★ = 推荐优先阅读。
+状态说明：“预印本”= 尚未在会议/期刊发表的 arXiv 论文；“公告”= 公司博客或新闻稿（其中的能力描述为公司自述）。所有条目已于 2026 年 11 月对照 arXiv 页面或官方文章核实；2026 年 12 月更新了 6 个条目的状态（Ctrl-World、WorldMem、WorldPlay、WorldModelBench、VideoPhy-2、VL-JEPA 已正式发表）；2026 年 12 月 3 日又对照论文集与作者声明更新了 15 个条目（DreamGen、Shortcut Models、MeanFlow、Self-Forcing++、Representation Autoencoders、Long-Context State-Space Video World Models、Mixture of Contexts、LongLive、Stable Virtual Camera、Aether、Voyager、Lyra、FlashWorld、SAM 3D、Gen3R 已正式发表）。★ = 推荐优先阅读。
 
 ### 模型式强化学习、智能体与机器人世界模型（第 1 篇）
 
 | 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
 | --- | --- | --- | --- | --- |
-| DreamGen: Unlocking Generalization in Robot Learning through Video World Models | 预印本 | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705) | 用视频世界模型生成“神经轨迹”训练机器人策略 |
+| DreamGen: Unlocking Generalization in Robot Learning through Video World Models | CoRL | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705) | 用视频世界模型生成“神经轨迹”训练机器人策略 |
 | ★ Training Agents Inside of Scalable World Models (Dreamer 4) | 预印本 | 2025 | [arXiv:2509.24527](https://arxiv.org/abs/2509.24527) | shortcut forcing 视频世界模型；纯离线想象强化学习拿到 Minecraft 钻石 |
 | Ctrl-World: A Controllable Generative World Model for Robot Manipulation | ICLR | 2026 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | 在想象中评估并改进通用机器人策略 |
 | World Action Models are Zero-shot Policies (DreamZero) | 预印本 | 2026 | [arXiv:2602.15922](https://arxiv.org/abs/2602.15922) | 视频扩散骨干上的视频-动作联合预测策略 |
@@ -159,15 +159,15 @@
 
 | 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
 | --- | --- | --- | --- | --- |
-| One Step Diffusion via Shortcut Models | arXiv | 2024 | [arXiv:2410.12557](https://arxiv.org/abs/2410.12557) | 以步长为条件的少步采样（Dreamer 4 的基础之一） |
+| One Step Diffusion via Shortcut Models | ICLR | 2025 | [arXiv:2410.12557](https://arxiv.org/abs/2410.12557) | 以步长为条件的少步采样（Dreamer 4 的基础之一） |
 | From Slow Bidirectional to Fast Autoregressive Video Diffusion Models (CausVid) | CVPR | 2025 | [arXiv:2412.07772](https://arxiv.org/abs/2412.07772) | 双向教师 → 因果少步学生（DMD） |
 | History-Guided Video Diffusion | ICML | 2025 | [arXiv:2502.06764](https://arxiv.org/abs/2502.06764) | 对历史帧施加引导的 Diffusion Forcing Transformer |
 | Wan: Open and Advanced Large-Scale Video Generative Models | 预印本 | 2025 | [arXiv:2503.20314](https://arxiv.org/abs/2503.20314) | 许多开源世界模型的骨干 |
 | MAGI-1: Autoregressive Video Generation at Scale | 预印本 | 2025 | [arXiv:2505.13211](https://arxiv.org/abs/2505.13211) | 大规模逐块自回归视频扩散 |
-| Mean Flows for One-step Generative Modeling | 预印本 | 2025 | [arXiv:2505.13447](https://arxiv.org/abs/2505.13447) | 学习平均速度，单步生成 |
+| Mean Flows for One-step Generative Modeling | NeurIPS | 2025 | [arXiv:2505.13447](https://arxiv.org/abs/2505.13447) | 学习平均速度，单步生成 |
 | ★ Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion | NeurIPS | 2025 | [arXiv:2506.08009](https://arxiv.org/abs/2506.08009) | 在自身推演上训练，弥合训练-测试差距 |
-| Self-Forcing++: Towards Minute-Scale High-Quality Video Generation | 预印本 | 2025 | [arXiv:2510.02283](https://arxiv.org/abs/2510.02283) | 分钟级长视频 |
-| Diffusion Transformers with Representation Autoencoders | 技术报告 | 2025 | [arXiv:2510.11690](https://arxiv.org/abs/2510.11690) | 在冻结的表示编码器特征空间中做扩散 |
+| Self-Forcing++: Towards Minute-Scale High-Quality Video Generation | ICLR | 2026 | [arXiv:2510.02283](https://arxiv.org/abs/2510.02283) | 分钟级长视频 |
+| Diffusion Transformers with Representation Autoencoders | ICLR | 2026 | [arXiv:2510.11690](https://arxiv.org/abs/2510.11690) | 在冻结的表示编码器特征空间中做扩散 |
 | Causal Forcing | ICML | 2026 | [arXiv:2602.02214](https://arxiv.org/abs/2602.02214) | 用自回归教师初始化因果蒸馏 |
 | Causal Forcing++ | 预印本 | 2026 | [arXiv:2605.15141](https://arxiv.org/abs/2605.15141) | 逐帧 2 步自回归蒸馏 |
 | Causal-rCM | 技术报告 | 2026 | [arXiv:2606.25473](https://arxiv.org/abs/2606.25473) | 教师强制一致性 + Self Forcing 式 DMD 的开放配方 |
@@ -180,14 +180,14 @@
 | Cosmos-Transfer1 / Cosmos-Reason1 | 预印本 | 2025 | [arXiv:2503.14492](https://arxiv.org/abs/2503.14492) / [arXiv:2503.15558](https://arxiv.org/abs/2503.15558) | 多模态控制生成 / 物理常识推理 |
 | GAIA-2 | 预印本 | 2025 | [arXiv:2503.20523](https://arxiv.org/abs/2503.20523) | 多相机可控驾驶世界模型 |
 | WorldMem | NeurIPS | 2025 | [arXiv:2504.12369](https://arxiv.org/abs/2504.12369) | 带位姿的帧记忆库 |
-| Long-Context State-Space Video World Models | 预印本 | 2025 | [arXiv:2505.20171](https://arxiv.org/abs/2505.20171) | SSM 长程记忆 + 局部注意力 |
+| Long-Context State-Space Video World Models | ICCV | 2025 | [arXiv:2505.20171](https://arxiv.org/abs/2505.20171) | SSM 长程记忆 + 局部注意力 |
 | ★ Context as Memory | SIGGRAPH Asia | 2025 | [arXiv:2506.03141](https://arxiv.org/abs/2506.03141) | 按视锥重叠检索上下文帧 |
 | Hunyuan-GameCraft | 预印本 | 2025 | [arXiv:2506.17201](https://arxiv.org/abs/2506.17201) | 游戏视频交互生成 |
 | VMem | ICCV | 2025 | [arXiv:2506.18903](https://arxiv.org/abs/2506.18903) | 面元索引的视角记忆 |
 | Yan: Foundational Interactive Video Generation | 预印本 | 2025 | [arXiv:2508.08601](https://arxiv.org/abs/2508.08601) | 模拟、生成、编辑三合一 |
 | ★ Matrix-Game 2.0 | 预印本 | 2025 | [arXiv:2508.13009](https://arxiv.org/abs/2508.13009) | 开源实时流式世界模型 |
-| Mixture of Contexts for Long Video Generation | 预印本 | 2025 | [arXiv:2508.21058](https://arxiv.org/abs/2508.21058) | 长历史上的稀疏路由 |
-| LongLive | 预印本 | 2025 | [arXiv:2509.22622](https://arxiv.org/abs/2509.22622) | 实时、可切换提示的长视频 |
+| Mixture of Contexts for Long Video Generation | ICLR | 2026 | [arXiv:2508.21058](https://arxiv.org/abs/2508.21058) | 长历史上的稀疏路由 |
+| LongLive | ICLR | 2026 | [arXiv:2509.22622](https://arxiv.org/abs/2509.22622) | 实时、可切换提示的长视频 |
 | Emu3.5: Native Multimodal Models are World Learners | 预印本 | 2025 | [arXiv:2510.26583](https://arxiv.org/abs/2510.26583) | 下一个 token 多模态“世界学习者” |
 | WorldPlay | ICML | 2026 | [arXiv:2512.14614](https://arxiv.org/abs/2512.14614) | 720p/24 fps 实时，重建式上下文记忆 |
 | Matrix-Game 3.0 | 预印本 | 2026 | [arXiv:2604.08995](https://arxiv.org/abs/2604.08995) | 720p 实时 + 长时程记忆 |
@@ -206,19 +206,19 @@
 | ★ VGGT: Visual Geometry Grounded Transformer | CVPR | 2025 | [arXiv:2503.11651](https://arxiv.org/abs/2503.11651) | 前馈预测相机、深度、点图 |
 | GEN3C | CVPR | 2025 | [arXiv:2503.03751](https://arxiv.org/abs/2503.03751) | 3D 缓存引导的视频生成 |
 | Bolt3D | ICCV | 2025 | [arXiv:2503.14445](https://arxiv.org/abs/2503.14445) | 几秒钟内生成高斯场景 |
-| Stable Virtual Camera | 预印本 | 2025 | [arXiv:2503.14489](https://arxiv.org/abs/2503.14489) | 通用新视角扩散 |
-| Aether | 预印本 | 2025 | [arXiv:2503.18945](https://arxiv.org/abs/2503.18945) | 4D 重建 + 预测 + 规划 |
-| Voyager | 预印本 | 2025 | [arXiv:2506.04225](https://arxiv.org/abs/2506.04225) | RGB-D 视频 + 世界缓存 |
+| Stable Virtual Camera | ICCV | 2025 | [arXiv:2503.14489](https://arxiv.org/abs/2503.14489) | 通用新视角扩散 |
+| Aether | ICCV | 2025 | [arXiv:2503.18945](https://arxiv.org/abs/2503.18945) | 4D 重建 + 预测 + 规划 |
+| Voyager | ACM TOG | 2025 | [arXiv:2506.04225](https://arxiv.org/abs/2506.04225) | RGB-D 视频 + 世界缓存 |
 | π³ | ICLR | 2026 | [arXiv:2507.13347](https://arxiv.org/abs/2507.13347) | 置换等变的前馈几何 |
 | HunyuanWorld 1.0 | 预印本 | 2025 | [arXiv:2507.21809](https://arxiv.org/abs/2507.21809) | 全景优先、分层、可导出网格 |
 | Matrix-3D | 技术报告 | 2025 | [arXiv:2508.08086](https://arxiv.org/abs/2508.08086) | 全景视频 → 3D 重建 |
 | 4DNeX | 预印本 | 2025 | [arXiv:2508.13154](https://arxiv.org/abs/2508.13154) | 前馈图像到 4D |
 | MapAnything | 3DV | 2026 | [arXiv:2509.13414](https://arxiv.org/abs/2509.13414) | 度量尺度的通用前馈重建 |
-| ★ Lyra | 预印本 | 2025 | [arXiv:2509.19296](https://arxiv.org/abs/2509.19296) | 视频模型自蒸馏为 3DGS 解码器 |
-| FlashWorld | 预印本 | 2025 | [arXiv:2510.13678](https://arxiv.org/abs/2510.13678) | 几秒钟内生成 3D 高斯场景 |
+| ★ Lyra | ICLR | 2026 | [arXiv:2509.19296](https://arxiv.org/abs/2509.19296) | 视频模型自蒸馏为 3DGS 解码器 |
+| FlashWorld | ICLR | 2026 | [arXiv:2510.13678](https://arxiv.org/abs/2510.13678) | 几秒钟内生成 3D 高斯场景 |
 | Depth Anything 3 | ICLR | 2026 | [arXiv:2511.10647](https://arxiv.org/abs/2511.10647) | 任意视角的深度 + 光线 |
-| SAM 3D | 预印本 | 2025 | [arXiv:2511.16624](https://arxiv.org/abs/2511.16624) | 单图物体 3D 重建 |
-| Gen3R | 预印本 | 2026 | [arXiv:2601.04090](https://arxiv.org/abs/2601.04090) | 几何潜变量与视频潜变量对齐 |
+| SAM 3D | CVPR | 2026 | [arXiv:2511.16624](https://arxiv.org/abs/2511.16624) | 单图物体 3D 重建 |
+| Gen3R | CVPR | 2026 | [arXiv:2601.04090](https://arxiv.org/abs/2601.04090) | 几何潜变量与视频潜变量对齐 |
 | HY-World 2.0 | 预印本 | 2026 | [arXiv:2604.14268](https://arxiv.org/abs/2604.14268) | 重建 / 生成 / 模拟 3DGS 世界 |
 | Feed-Forward 3D Scene Modeling: A Problem-Driven Perspective（综述） | 预印本 | 2026 | [arXiv:2604.14025](https://arxiv.org/abs/2604.14025) | 前馈 3D 场景建模综述 |
 | FLAT | 预印本 | 2026 | [arXiv:2606.24876](https://arxiv.org/abs/2606.24876) | 由视频潜变量解码三角形泼溅 |

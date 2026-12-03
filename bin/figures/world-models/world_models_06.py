@@ -53,7 +53,7 @@ VENUES = [  # label, family, published, accepted (the 204 world-model papers onl
     ("AAAI 2026", "vision", 1, 0), ("WACV 2026", "vision", 1, 0), ("CVPR 2026", "vision", 21, 0),
     ("CVPR 2026 Findings", "vision", 1, 0), ("ECCV 2026", "vision", 12, 0),
     ("SIGGRAPH Asia 2025", "graphics", 5, 0), ("Eurographics 2026", "graphics", 2, 0),
-    ("SIGGRAPH 2026", "graphics", 7, 0), ("SIGGRAPH Asia 2026", "graphics", 5, 8),
+    ("SIGGRAPH 2026", "graphics", 7, 0), ("SIGGRAPH Asia 2026", "graphics", 6, 7),   # Lyra 2.0 published 30 Nov 2026
     ("ICRA 2026", "robotics", 0, 2), ("RSS 2026", "robotics", 10, 0), ("IROS 2026", "robotics", 0, 2),
     ("CoRL 2026", "robotics", 0, 21), ("arXiv", "preprint", 0, 0),
 ]
@@ -74,10 +74,11 @@ COUNTS = np.array([
     [0, 2, 4, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
 ])
 
-# Five venue labels rest on an OpenReview mirror or on search results only; the post marks them "unconfirmed".
-# The survey records (and COUNTS / V1_MONTHLY) count them at their venue. With UNCONFIRMED_AS_PREPRINT = True (the
-# setting the post uses, as of 2026-12-03) the figures count them as preprints; set it to False once their acceptance
-# is confirmed on openreview.net or the venue's site, and update the post's counts (section 1, tables 2.1 and 2.2).
+# Five venue labels are not stated on arXiv. The survey records (and COUNTS / V1_MONTHLY) count them at their venue.
+# A check on 2026-12-03 confirmed them on the venues' own sites (NeurIPS 2026 poster pages and schedule; ICLR 2026
+# virtual site and proceedings, seen through search results) and on a mirror of OpenReview, so the post now counts
+# them at their venue: UNCONFIRMED_AS_PREPRINT = False. With True the figures would count them as preprints (the
+# earlier setting; the post's counts in section 1 and tables 2.1 and 2.2 must then change with it).
 # Entries: name, venue column, status in the records, main direction, v1 month index.
 UNCONFIRMED_VENUE = [
     ("Code World Models for General Game Playing", "ICLR 2026", "published", "theory", 9),    # v1 2025-10
@@ -86,7 +87,7 @@ UNCONFIRMED_VENUE = [
     ("LeWorldModel", "NeurIPS 2026", "accepted", "latent", 14),                              # v1 2026-03
     ("Fast-WAM", "NeurIPS 2026", "accepted", "robot", 14),                                   # v1 2026-03
 ]
-UNCONFIRMED_AS_PREPRINT = True
+UNCONFIRMED_AS_PREPRINT = False
 
 
 def venue_data():
@@ -112,7 +113,7 @@ HEAT = LinearSegmentedColormap.from_list("wm06", ["#ece4f6", "#b39ad6", C["a"], 
 
 def status_name(s, lang, short=False):
     if s == "accepted" and not short:
-        return label(lang, "accepted (not yet in proceedings)", "已接收（尚未进入论文集）", "採択（論文集は未刊）")
+        return label(lang, "accepted (not yet in proceedings)", "已接收（尚未进入论文集）", "採択（論文集に未収録）")
     return {"published": label(lang, "published", "已发表", "出版済み"),
             "accepted": label(lang, "accepted", "已接收", "採択"),
             "preprint": label(lang, "preprint", "预印本", "プレプリント")}[s]
@@ -216,11 +217,11 @@ def fig_year(lang):
     # top-left: what is counted; top-right: status key for the venue bars
     note = T_("n = 204 papers covered\nin this post, each counted\nonce under its main\ndirection; not venue totals",
               "n = 204：本文覆盖的论文\n每篇只按主方向计一次\n不是会议的论文总数",
-              "n = 204：本記事で扱う論文\n各論文を主な方向で\n一度だけ数える\n会議全体の件数ではない")
+              "n = 204：本記事で扱う論文\n各論文を主な方向で\n一度だけ数える\n発表先全体の件数ではない")
     for k, line in enumerate(note.split("\n")):
         ax.text(0.12, H - 0.3 - k * 0.24, line, ha="left", va="center", fontsize=12, color="#555555")
     lx = xr + 0.25
-    ax.text(lx, H - 0.3, T_("per venue", "每个会议", "会議ごと"), ha="left", va="center", fontsize=12.5,
+    ax.text(lx, H - 0.3, T_("per venue", "每个会议", "発表先ごと"), ha="left", va="center", fontsize=12.5,
             color=C["dark"])
     for k, st in enumerate(("published", "accepted", "preprint")):
         fc, hatch, ec = STATUS_STYLE[st]
@@ -234,8 +235,8 @@ def fig_year(lang):
 # first arXiv version (v1) per month, Jan 2025 - Dec 2026, of the 203 covered papers that have an arXiv version
 # (one paper has none). December 2026 is partial (data as of 2026-12-03).
 V1_MONTHLY = {
-    "published": [1, 2, 1, 4, 4, 10, 2, 0, 2, 13, 8, 16, 10, 16, 11, 5, 3, 3, 1, 2, 4, 1, 0, 0],
-    "accepted": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 2, 5, 4, 7, 8, 4, 0, 6, 12, 1, 1],
+    "published": [1, 2, 1, 4, 4, 10, 2, 0, 2, 13, 8, 16, 10, 16, 11, 6, 3, 3, 1, 2, 4, 1, 0, 0],
+    "accepted": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 2, 5, 3, 7, 8, 4, 0, 6, 12, 1, 1],
     "preprint": [0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 2, 4, 1, 2, 1, 2, 1, 4, 2, 1, 0, 1, 5, 1],
 }
 V1_BY_DIR = {
@@ -340,11 +341,10 @@ LANDMARKS = [
     ("Matrix-Game 4.0", "2610.27999", "2026-10-20", "interactive", "preprint", ""),
     ("PERSIST", "2603.03482", "2026-03-03", "memory", "published", "ICML 2026"),
     ("ReMind", "2605.25333", "2026-05-25", "memory", "accepted", "NeurIPS 2026"),
-    ("Lyra 2.0", "2604.13036", "2026-04-14", "explicit", "accepted", "SIGGRAPH Asia 2026"),
-    # LeWorldModel: NeurIPS 2026 acceptance is seen only through an OpenReview mirror and search results; neither the
-    # arXiv record nor the PDF states a venue. As in the post: preprint, "NeurIPS 2026 unconfirmed". Once confirmed on
-    # neurips.cc or openreview.net, change the status to "accepted" and set UNCONFIRMED = set().
-    ("LeWorldModel", "2603.19312", "2026-03-13", "latent", "preprint", "NeurIPS 2026"),
+    ("Lyra 2.0", "2604.13036", "2026-04-14", "explicit", "published", "SIGGRAPH Asia 2026"),   # ACM DL, 30 Nov 2026
+    # LeWorldModel: NeurIPS 2026 acceptance is not stated on arXiv; it was confirmed on 2026-12-03 through its
+    # neurips.cc poster page (seen in search results) and a mirror of OpenReview, so it is shown as accepted.
+    ("LeWorldModel", "2603.19312", "2026-03-13", "latent", "accepted", "NeurIPS 2026"),
     ("HWM", "2604.03208", "2026-04-03", "latent", "accepted", "CoRL 2026"),
     ("mimic-video", "2512.15692", "2025-12-17", "robot", "published", "RSS 2026"),
     ("DreamDojo", "2602.06949", "2026-02-06", "robot", "published", "ICML 2026"),
@@ -358,7 +358,7 @@ LANDMARKS = [
     ("Veo World Simulator", "2512.10675", "2025-12-11", "eval", "preprint", ""),
     ("Self Forcing", "2506.08009", "2025-06-09", "efficiency", "published", "NeurIPS 2025 · spotlight"),
 ]
-UNCONFIRMED = {"LeWorldModel"}
+UNCONFIRMED = set()   # landmarks whose venue label is unconfirmed (none since 2026-12-03)
 
 
 def decimal_date(s):
@@ -446,10 +446,10 @@ def fig_landmarks(lang):
 # n, EN, ZH, JA short names; novelty, evidence, feasibility, impact (reviewer scores, 1-5); papers cited in the idea's
 # evidence and closest-prior lists (distinct papers)
 IDEAS = [
-    (1, "Geometric floors", "几何下限基线", "幾何学的フロア", 4, 4, 4, 4, 9),
+    (1, "Geometric floors", "几何下限", "幾何学的フロア", 4, 4, 4, 4, 9),
     (2, "Planted drift", "植入漂移", "仕込んだドリフト", 4, 4, 4, 4, 10),
     (3, "Cloth does not stretch", "布料不会拉伸", "布は伸びない", 4, 4, 4, 3, 10),
-    (4, "Null evaluators", "零假设评估器", "ヌル評価器", 4, 5, 3, 5, 13),
+    (4, "Null evaluators", "零假设评估器", "ヌル評価器", 3, 5, 3, 5, 13),   # novelty 4 -> 3: arXiv 2611.41627 (30 Nov 2026)
     (5, "Action-influence audit", "动作影响审计", "行動影響の監査", 3, 4, 3, 4, 11),
     (6, "Memory capacity", "记忆容量", "記憶容量", 3, 4, 3, 4, 11),
     (7, "Seen or imagined?", "看见的还是想象的？", "見たのか、想像したのか", 3, 4, 3, 4, 9),
@@ -1169,7 +1169,7 @@ def fig_action():
     a2.set_xscale("log"); a2.set_yscale("log")
     a2.set_ylabel(r"$\Vert \hat s' - s'\Vert \,/\, \Vert B a\Vert$")
     a2.tick_params(labelbottom=False)
-    a3.set_xlabel(r"$N$  ($\mathcal{D}_{\rm exp}$ episodes)")
+    a3.set_xlabel(r"$N = \vert\mathcal{D}_{\rm exp}\vert$")
     a3.set_ylabel(r"$\hat I(a;\, s' \mid s)$  [nats]")
     a3.set_ylim(0, None)
     handles = [Line2D([], [], color=C["b"], lw=2.6, label=r"$\mathcal{D}_{\rm exp}$"),

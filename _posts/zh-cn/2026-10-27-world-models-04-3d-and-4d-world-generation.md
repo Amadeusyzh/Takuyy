@@ -291,7 +291,7 @@ Marble 之所以适合作为参照点，是因为它端到端地体现了显式�
 
 ## 2025–2026 年进展（截至 2026 年 11 月）
 
-本节介绍 2025 年至 2026 年 11 月初的 3D 与 4D 世界生成。最重要的结论是：第 7 节的预测比预期更快地成为了现实。两条路线已经汇合：视频模型现在会输出几何，显式生成器则把视频模型当作引擎。第二个转变是，**前馈重建**（feed-forward reconstruction）已经好到足以充当两者之间的桥梁。状态标注规则与第 3 篇的更新相同：“预印本”指尚未在会议或期刊发表，公司文章属于公告。交互式时间线（筛选“3D/4D 生成”）列出了下文的所有工作。
+本节介绍 2025 年至 2026 年 11 月初的 3D 与 4D 世界生成。最重要的结论是：第 7 节的预测比预期更快地成为了现实。两条路线已经汇合：视频模型现在会输出几何，显式生成器则把视频模型当作引擎。第二个转变是，**前馈重建**（feed-forward reconstruction）已经好到足以充当两者之间的桥梁。状态标注规则与第 3 篇的更新相同：“预印本”指尚未在会议或期刊发表，公司文章属于公告。交互式时间线（筛选“3D/4D 生成”）列出了下文的所有工作。各条目的发表状态已于 2026 年 12 月 3 日重新核对。
 
 {% include widget.liquid name="world-models-timeline" height="560" caption="动手试试：点击“3D/4D 生成”按钮，只显示本篇的条目，再点击圆点查看摘要、状态和链接。实心点是论文，空心点是公司公告或产品。把日期与“交互式视频”一行对照：带显式记忆的视频模型紧跟在快速前馈 3D 生成器之后出现。" %}
 
@@ -299,26 +299,26 @@ Marble 之所以适合作为参照点，是因为它端到端地体现了显式�
 
 第 3 节以 DUSt3R 结尾：在相机未知的情况下由图像对预测点图。2025 年，这一思路扩展成了通用的**前馈几何模型**。它们的输出正是场景生成器把生成的像素变成持久 3D 状态所需要的东西。
 
-- **VGGT**（Wang et al.，CVPR 2025，[arXiv:2503.11651](https://arxiv.org/abs/2503.11651)）是一个大型 Transformer，给定一个到数百个视角，在一次前向传播中预测相机、深度图、点图和点轨迹，不需要测试时优化。
+- **VGGT**（Wang et al.，CVPR 2025，[CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html)，[arXiv:2503.11651](https://arxiv.org/abs/2503.11651)）是一个大型 Transformer，给定一个到数百个视角，在一次前向传播中预测相机、深度图、点图和点轨迹，不需要测试时优化。
 - **π³**（Wang et al.，ICLR 2026，[arXiv:2507.13347](https://arxiv.org/abs/2507.13347)）让网络具有置换等变性（permutation-equivariant），因此没有任何输入视角被特殊地当作参考系。**MapAnything**（Keetha et al.，3DV 2026，[arXiv:2509.13414](https://arxiv.org/abs/2509.13414)）预测*度量尺度*的几何，并可利用内参、位姿或深度等可选的额外输入。**Depth Anything 3**（Lin et al.，ICLR 2026，[arXiv:2511.10647](https://arxiv.org/abs/2511.10647)）表明，一个从任意数量视角预测深度图和光线图的朴素 Transformer 就足以得到一致的几何。
 
-这对世界生成为什么重要：4.2 节中的深度对齐步骤（把单目深度拟合到已有场景）现在可以替换为一次网络调用，一次性为所有生成的视角返回一致的相机和几何。**Gen3R**（Huang et al.，预印本，[arXiv:2601.04090](https://arxiv.org/abs/2601.04090)，2026 年 1 月）更进一步。它改造 VGGT，使其产生与预训练视频扩散模型的外观潜变量对齐的*几何潜变量*，于是生成器同时输出 RGB 视频以及相机、深度和点云。生成与重建合为一个模型。
+这对世界生成为什么重要：4.2 节中的深度对齐步骤（把单目深度拟合到已有场景）现在可以替换为一次网络调用，一次性为所有生成的视角返回一致的相机和几何。**Gen3R**（Huang et al.，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Gen3R_3D_Scene_Generation_Meets_Feed-Forward_Reconstruction_CVPR_2026_paper.html)，[arXiv:2601.04090](https://arxiv.org/abs/2601.04090)）更进一步。它改造 VGGT，使其产生与预训练视频扩散模型的外观潜变量对齐的*几何潜变量*，于是生成器同时输出 RGB 视频以及相机、深度和点云。生成与重建合为一个模型。
 
 ### 从视频先验到几秒钟内得到 3D 高斯
 
 第 3 节“在 2D 中生成，在 3D 中重建”的经验被做成了快速的单次前向管线：
 
-- **Stable Virtual Camera**（Zhou et al.，预印本，[arXiv:2503.14489](https://arxiv.org/abs/2503.14489)）是一个通用的新视角扩散模型。它接受任意数量的输入视角和目标相机，沿长相机路径生成一致的视角，相当于 CAT3D 思路的开放模型版本。
-- **GEN3C**（Ren et al.，CVPR 2025，[arXiv:2503.03751](https://arxiv.org/abs/2503.03751)）维护一个 **3D 缓存**：由预测深度反投影得到的点云。它沿请求的相机路径渲染该缓存，并用渲染结果作为视频生成的条件。这带来了精确的相机控制和一致性，相当于把第 4 节的循环放进了视频模型。
-- **Bolt3D**（Szymanowicz et al.，ICCV 2025，[arXiv:2503.14445](https://arxiv.org/abs/2503.14445)）是一个潜在扩散模型，能在几秒钟内直接生成场景的高斯“splatter image”，无需逐场景优化。
-- **Lyra**（Bahmani et al.，预印本，[arXiv:2509.19296](https://arxiv.org/abs/2509.19296)）把一个相机可控的视频扩散模型自蒸馏到一个解码器中，由视频潜变量输出 3D 高斯，因此不需要多视角训练数据；同样的技巧还可以扩展到动态（4D）场景。**FlashWorld**（Li et al.，预印本，[arXiv:2510.13678](https://arxiv.org/abs/2510.13678)）把面向多视角的生成质量蒸馏到面向 3D 的生成器中，从而在几秒钟内直接生成 3D 高斯场景。
+- **Stable Virtual Camera**（Zhou et al.，ICCV 2025，[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_Stable_Virtual_Camera_Generative_View_Synthesis_with_Diffusion_Models_ICCV_2025_paper.html)，[arXiv:2503.14489](https://arxiv.org/abs/2503.14489)）是一个通用的新视角扩散模型。它接受任意数量的输入视角和目标相机，沿长相机路径生成一致的视角，相当于 CAT3D 思路的开放模型版本。
+- **GEN3C**（Ren et al.，CVPR 2025，[CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Ren_GEN3C_3D-Informed_World-Consistent_Video_Generation_with_Precise_Camera_Control_CVPR_2025_paper.html)，[arXiv:2503.03751](https://arxiv.org/abs/2503.03751)）维护一个 **3D 缓存**：由预测深度反投影得到的点云。它沿请求的相机路径渲染该缓存，并用渲染结果作为视频生成的条件。这带来了精确的相机控制和一致性，相当于把第 4 节的循环放进了视频模型。
+- **Bolt3D**（Szymanowicz et al.，ICCV 2025，[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Szymanowicz_Bolt3D_Generating_3D_Scenes_in_Seconds_ICCV_2025_paper.html)，[arXiv:2503.14445](https://arxiv.org/abs/2503.14445)）是一个潜在扩散模型，能在几秒钟内直接生成场景的高斯“splatter image”，无需逐场景优化。
+- **Lyra**（Bahmani et al.，ICLR 2026，[arXiv:2509.19296](https://arxiv.org/abs/2509.19296)）把一个相机可控的视频扩散模型自蒸馏到一个解码器中，由视频潜变量输出 3D 高斯，因此不需要多视角训练数据；同样的技巧还可以扩展到动态（4D）场景。**FlashWorld**（Li et al.，ICLR 2026，[arXiv:2510.13678](https://arxiv.org/abs/2510.13678)）把面向多视角的生成质量蒸馏到面向 3D 的生成器中，从而在几秒钟内直接生成 3D 高斯场景。
 - **FLAT**（Kupyn et al.，预印本，[arXiv:2606.24876](https://arxiv.org/abs/2606.24876)，2026 年 6 月）在一次前向中直接从视频扩散潜变量解码出**三角形泼溅**（triangle splats）而不是高斯。论文报告其几何精度更高，且一个短暂的细化步骤就能得到游戏引擎可用的不透明表示。这很重要，因为与半透明的高斯不同，不透明三角形可以直接接入普通的光栅化器（[图形学第 2 篇]({{ '/blog/2026/graphics-02-rasterization/' | relative_url }})）和物理引擎。
 
 ### 全景优先的世界生成器
 
 2025 年的另一种配方是先生成 **360° 全景图**（因为全景图一次性确定了整个环境），再把它提升到 3D：
 
-- **HunyuanWorld 1.0**（HunyuanWorld Team，预印本，[arXiv:2507.21809](https://arxiv.org/abs/2507.21809)，2025 年 7 月）由文本或图像生成全景代理，把它分解为语义层（天空、背景、物体），再把各层提升到 3D 并导出网格，因此世界可以在标准工具中探索和编辑。**HunyuanWorld-Voyager**（Huang et al.，预印本，[arXiv:2506.04225](https://arxiv.org/abs/2506.04225)）沿用户的相机路径联合生成 RGB *和深度*视频，并维护一个世界缓存，因此能借助直接的 3D 重建在大范围内扩展场景。
+- **HunyuanWorld 1.0**（HunyuanWorld Team，预印本，[arXiv:2507.21809](https://arxiv.org/abs/2507.21809)，2025 年 7 月）由文本或图像生成全景代理，把它分解为语义层（天空、背景、物体），再把各层提升到 3D 并导出网格，因此世界可以在标准工具中探索和编辑。**HunyuanWorld-Voyager**（Huang et al.，ACM TOG 2025，[DOI](https://doi.org/10.1145/3763330)，[arXiv:2506.04225](https://arxiv.org/abs/2506.04225)）沿用户的相机路径联合生成 RGB *和深度*视频，并维护一个世界缓存，因此能借助直接的 3D 重建在大范围内扩展场景。
 - **Matrix-3D**（Yang et al.，技术报告，[arXiv:2508.08086](https://arxiv.org/abs/2508.08086)）沿轨迹生成全景视频，再用快速前馈模型或优化方法重建 3D。
 - **HY-World 2.0**（Team HY-World，预印本，[arXiv:2604.14268](https://arxiv.org/abs/2604.14268)，2026 年 4 月）统一了重建、生成和模拟。它通过四阶段管线由文本或单张图像生成可导航的 3DGS 世界，并在多视角输入时使用其前馈重建模型 WorldMirror 2.0。作者把它描述为一个*离线*世界模型，并报告其结果与 Marble 相当；这一比较是作者自己的说法。
 
@@ -334,8 +334,8 @@ Marble 之所以适合作为参照点，是因为它端到端地体现了显式�
 ### 4D 与物体
 
 - **4DNeX**（Chen et al.，预印本，[arXiv:2508.13154](https://arxiv.org/abs/2508.13154)）是一个前馈的图像到 4D 模型。它微调一个视频扩散模型，使其为每一帧输出 RGB 加一张 XYZ 点图，即一段可以直接转换为动态点云或高斯的“6D 视频”。可以把它与第 5 节中逐场景的 SDS 优化对比。
-- **Aether**（Aether Team，预印本，[arXiv:2503.18945](https://arxiv.org/abs/2503.18945)）在合成数据上训练一个几何感知模型，同时完成三项任务：4D 重建、以动作为条件的视频预测和以目标为条件的视觉规划。它表明，4D 生成器也可以兼作[第 1 篇]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})意义上的世界模型。
-- **SAM 3D**（SAM 3D Team，预印本，[arXiv:2511.16624](https://arxiv.org/abs/2511.16624)）从单张自然图像重建物体（形状、纹理和布局）。“免费”获得物体级 3D 意味着场景生成器可以用可分离、可编辑的物体来填充世界，而不是一整块融合的表面。
+- **Aether**（Aether Team，ICCV 2025，[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Zhu_Aether_Geometric-Aware_Unified_World_Modeling_ICCV_2025_paper.html)，[arXiv:2503.18945](https://arxiv.org/abs/2503.18945)）在合成数据上训练一个几何感知模型，同时完成三项任务：4D 重建、以动作为条件的视频预测和以目标为条件的视觉规划。它表明，4D 生成器也可以兼作[第 1 篇]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})意义上的世界模型。
+- **SAM 3D**（SAM 3D Team，CVPR 2026，[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_SAM_3D_3Dfy_Anything_in_Images_CVPR_2026_paper.html)，[arXiv:2511.16624](https://arxiv.org/abs/2511.16624)）从单张自然图像重建物体（形状、纹理和布局）。“免费”获得物体级 3D 意味着场景生成器可以用可分离、可编辑的物体来填充世界，而不是一整块融合的表面。
 
 ### 显式 3D 作为交互式生成的记忆
 
@@ -377,23 +377,23 @@ Marble 之所以适合作为参照点，是因为它端到端地体现了显式�
 | PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics (Xie et al.) | CVPR | 2024 | [arXiv:2311.12198](https://arxiv.org/abs/2311.12198) | 对同一批高斯既模拟又渲染 |
 | CAT3D: Create Anything in 3D with Multi-View Diffusion Models (Gao et al.) | NeurIPS | 2024 | [arXiv:2405.10314](https://arxiv.org/abs/2405.10314) | 面向场景的多视角扩散 + 重建 |
 | WonderWorld: Interactive 3D Scene Generation from a Single Image (Yu et al.) | CVPR | 2025 | [arXiv:2406.09394](https://arxiv.org/abs/2406.09394) | 可交互、10 秒以内的场景生成 |
-| VGGT: Visual Geometry Grounded Transformer (Wang et al.) | CVPR | 2025 | [arXiv:2503.11651](https://arxiv.org/abs/2503.11651) | 由多视角前馈预测相机、深度和点 |
-| GEN3C: 3D-Informed World-Consistent Video Generation with Precise Camera Control (Ren et al.) | CVPR | 2025 | [arXiv:2503.03751](https://arxiv.org/abs/2503.03751) | 用 3D 缓存为视频模型提供条件 |
-| Bolt3D: Generating 3D Scenes in Seconds (Szymanowicz et al.) | ICCV | 2025 | [arXiv:2503.14445](https://arxiv.org/abs/2503.14445) | 对高斯场景直接做潜在扩散 |
-| Stable Virtual Camera: Generative View Synthesis with Diffusion Models (Zhou et al.) | 预印本 | 2025 | [arXiv:2503.14489](https://arxiv.org/abs/2503.14489) | 开放的通用新视角扩散模型 |
-| Aether: Geometric-Aware Unified World Modeling (Aether Team) | 预印本 | 2025 | [arXiv:2503.18945](https://arxiv.org/abs/2503.18945) | 一个模型完成 4D 重建、预测和规划 |
-| Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation (Huang et al.) | 预印本 | 2025 | [arXiv:2506.04225](https://arxiv.org/abs/2506.04225) | 带世界缓存的 RGB-D 视频 |
+| VGGT: Visual Geometry Grounded Transformer (Wang et al.) | CVPR | 2025 | [arXiv:2503.11651](https://arxiv.org/abs/2503.11651)、[CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html) | 由多视角前馈预测相机、深度和点 |
+| GEN3C: 3D-Informed World-Consistent Video Generation with Precise Camera Control (Ren et al.) | CVPR | 2025 | [arXiv:2503.03751](https://arxiv.org/abs/2503.03751)、[CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Ren_GEN3C_3D-Informed_World-Consistent_Video_Generation_with_Precise_Camera_Control_CVPR_2025_paper.html) | 用 3D 缓存为视频模型提供条件 |
+| Bolt3D: Generating 3D Scenes in Seconds (Szymanowicz et al.) | ICCV | 2025 | [arXiv:2503.14445](https://arxiv.org/abs/2503.14445)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Szymanowicz_Bolt3D_Generating_3D_Scenes_in_Seconds_ICCV_2025_paper.html) | 对高斯场景直接做潜在扩散 |
+| Stable Virtual Camera: Generative View Synthesis with Diffusion Models (Zhou et al.) | ICCV | 2025 | [arXiv:2503.14489](https://arxiv.org/abs/2503.14489)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_Stable_Virtual_Camera_Generative_View_Synthesis_with_Diffusion_Models_ICCV_2025_paper.html) | 开放的通用新视角扩散模型 |
+| Aether: Geometric-Aware Unified World Modeling (Aether Team) | ICCV | 2025 | [arXiv:2503.18945](https://arxiv.org/abs/2503.18945)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Zhu_Aether_Geometric-Aware_Unified_World_Modeling_ICCV_2025_paper.html) | 一个模型完成 4D 重建、预测和规划 |
+| Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation (Huang et al.) | ACM TOG | 2025 | [arXiv:2506.04225](https://arxiv.org/abs/2506.04225)、[DOI](https://doi.org/10.1145/3763330) | 带世界缓存的 RGB-D 视频 |
 | π³: Permutation-Equivariant Visual Geometry Learning (Wang et al.) | ICLR | 2026 | [arXiv:2507.13347](https://arxiv.org/abs/2507.13347) | 无需参考视角的前馈几何 |
 | HunyuanWorld 1.0 (HunyuanWorld Team) | 预印本 | 2025 | [arXiv:2507.21809](https://arxiv.org/abs/2507.21809) | 全景优先、分层、可导出网格的世界 |
 | Matrix-3D: Omnidirectional Explorable 3D World Generation (Yang et al.) | 技术报告 | 2025 | [arXiv:2508.08086](https://arxiv.org/abs/2508.08086) | 先全景视频，再 3D 重建 |
 | 4DNeX: Feed-Forward 4D Generative Modeling Made Easy (Chen et al.) | 预印本 | 2025 | [arXiv:2508.13154](https://arxiv.org/abs/2508.13154) | 由图像生成 RGB + XYZ 视频（4D） |
 | MapAnything: Universal Feed-Forward Metric 3D Reconstruction (Keetha et al.) | 3DV | 2026 | [arXiv:2509.13414](https://arxiv.org/abs/2509.13414) | 可利用可选额外输入的度量几何 |
-| Lyra: Generative 3D Scene Reconstruction via Video Diffusion Model Self-Distillation (Bahmani et al.) | 预印本 | 2025 | [arXiv:2509.19296](https://arxiv.org/abs/2509.19296) | 把视频模型蒸馏为 3DGS 解码器 |
-| FlashWorld: High-quality 3D Scene Generation within Seconds (Li et al.) | 预印本 | 2025 | [arXiv:2510.13678](https://arxiv.org/abs/2510.13678) | 直接的、面向 3D 的高斯生成 |
+| Lyra: Generative 3D Scene Reconstruction via Video Diffusion Model Self-Distillation (Bahmani et al.) | ICLR | 2026 | [arXiv:2509.19296](https://arxiv.org/abs/2509.19296) | 把视频模型蒸馏为 3DGS 解码器 |
+| FlashWorld: High-quality 3D Scene Generation within Seconds (Li et al.) | ICLR | 2026 | [arXiv:2510.13678](https://arxiv.org/abs/2510.13678) | 直接的、面向 3D 的高斯生成 |
 | Marble: A Multimodal World Model (World Labs) | blog | 2025 | [worldlabs.ai](https://worldlabs.ai/blog/marble-world-model) | 产品化的显式世界生成器 |
 | Depth Anything 3: Recovering the Visual Space from Any Views (Lin et al.) | ICLR | 2026 | [arXiv:2511.10647](https://arxiv.org/abs/2511.10647) | 朴素 Transformer，深度 + 光线，任意视角 |
-| SAM 3D: 3Dfy Anything in Images (SAM 3D Team) | 预印本 | 2025 | [arXiv:2511.16624](https://arxiv.org/abs/2511.16624) | 单图物体重建 |
-| Gen3R: 3D Scene Generation Meets Feed-Forward Reconstruction (Huang et al.) | 预印本 | 2026 | [arXiv:2601.04090](https://arxiv.org/abs/2601.04090) | 与视频潜变量对齐的几何潜变量 |
+| SAM 3D: 3Dfy Anything in Images (SAM 3D Team) | CVPR | 2026 | [arXiv:2511.16624](https://arxiv.org/abs/2511.16624)、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_SAM_3D_3Dfy_Anything_in_Images_CVPR_2026_paper.html) | 单图物体重建 |
+| Gen3R: 3D Scene Generation Meets Feed-Forward Reconstruction (Huang et al.) | CVPR | 2026 | [arXiv:2601.04090](https://arxiv.org/abs/2601.04090)、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Gen3R_3D_Scene_Generation_Meets_Feed-Forward_Reconstruction_CVPR_2026_paper.html) | 与视频潜变量对齐的几何潜变量 |
 | HY-World 2.0 (Team HY-World) | 预印本 | 2026 | [arXiv:2604.14268](https://arxiv.org/abs/2604.14268) | 重建、生成并模拟 3DGS 世界 |
 | FLAT: Feedforward Latent Triangle Splatting (Kupyn et al.) | 预印本 | 2026 | [arXiv:2606.24876](https://arxiv.org/abs/2606.24876) | 由视频潜变量得到引擎可用的三角形泼溅 |
 | Atlas: A World Model for Spatial Intelligence (World Labs) | blog | 2026 | [worldlabs.ai](https://worldlabs.ai/blog/atlas) | 带位姿的图像上下文加显式 3D 输出 |

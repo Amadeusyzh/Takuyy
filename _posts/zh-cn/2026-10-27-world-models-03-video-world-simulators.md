@@ -244,7 +244,7 @@ with torch.no_grad():
 
 ## 2025–2026 年进展（截至 2026 年 11 月）
 
-本节补充正文写成之后、截至 2026 年 11 月初发生的进展。这一时期交互式视频世界模型发展极快：实时生成成为常态，开放模型追上了 2025 年的闭源演示，研究重心也从“看起来对不对”转向“它记不记得住、智能体能不能用它”。每个条目都标注了状态：“预印本”指尚未在会议或期刊发表的 arXiv 论文；“公告”指公司博客或产品页面，其中的能力描述是公司的自述，而非经过同行评审的结果。下面的时间线汇总了本次更新（以及第 4、5 篇更新）中的所有系统，点击条目即可查看摘要、状态和链接。
+本节补充正文写成之后、截至 2026 年 11 月初发生的进展。这一时期交互式视频世界模型发展极快：实时生成成为常态，开放模型追上了 2025 年的闭源演示，研究重心也从“看起来对不对”转向“它记不记得住、智能体能不能用它”。每个条目都标注了状态：“预印本”指尚未在会议或期刊发表的 arXiv 论文；“公告”指公司博客或产品页面，其中的能力描述是公司的自述，而非经过同行评审的结果。下面的时间线汇总了本次更新（以及第 4、5 篇更新）中的所有系统，点击条目即可查看摘要、状态和链接。发表状态（本节与时间线中）已于 2026 年 12 月 3 日重新核对。
 
 {% include widget.liquid name="world-models-timeline" height="560" caption="动手试试：第 3–5 篇 2025–2026 年更新中涉及的世界模型的可筛选时间线。按钮按类型筛选；点击圆点（或用箭头按钮）查看两行摘要、状态（实心点 = 论文，空心点 = 公司公告或产品）和链接。虚线标出 2026 年 11 月初。可以看到，交互式视频这一行从 2025 年年中开始变得密集，而评测论文大约滞后一年跟上。" %}
 
@@ -258,8 +258,8 @@ with torch.no_grad():
 
 - **Matrix-Game 2.0**（He et al.，预印本，[arXiv:2508.13009](https://arxiv.org/abs/2508.13009)，2025 年 8 月）是一个开源、实时、流式的世界模型。它的训练数据是约 1,200 小时带动作标注的交互视频，由其自建的数据流水线在 Unreal Engine 和 GTA5 中生成。它把因果少步扩散学生模型与键盘、鼠标条件结合起来，让 GameNGen 的思路（第 4 节）在开放域场景和长时流式生成中也能成立。**Matrix-Game 3.0**（Wang et al.，预印本，[arXiv:2604.08995](https://arxiv.org/abs/2604.08995)，2026 年 4 月）加入了记忆：它按相机位姿检索过去的帧，用 DMD 做多段蒸馏，并用量化和剪枝后的 VAE 解码器加速解码。论文报告 5B 模型在 720p 下最高 40 fps，并能在长达一分钟的序列中保持记忆一致性。
 - **Hunyuan-GameCraft**（Li et al.，预印本，[arXiv:2506.17201](https://arxiv.org/abs/2506.17201)，2025 年 6 月）把键盘和鼠标输入映射到共享的相机运动空间，并在训练中混合使用多种历史条件，使长的游戏风格视频能持续响应输入。**Yan**（Ye et al.，预印本，[arXiv:2508.08601](https://arxiv.org/abs/2508.08601)，2025 年 8 月）是一个由三部分组成的框架：实时模拟、多模态生成，以及用文本编辑正在运行的世界。
-- **WorldPlay**（Sun et al.，预印本，[arXiv:2512.14614](https://arxiv.org/abs/2512.14614)，2025 年 12 月）针对速度与记忆之间的权衡。它用两种方式表示动作，从过去的帧重建紧凑的上下文记忆，并使用“context forcing”蒸馏。它以 24 fps 流式生成 720p 视频，长期几何一致性更好。**AlayaWorld**（预印本，[arXiv:2607.18367](https://arxiv.org/abs/2607.18367)，2026 年 7 月）是一个 24 fps 的 15B 自回归视频 DiT。它的上下文由四部分组成：一个“sink”帧、压缩后的历史、空间记忆和最近的帧。蒸馏把每个块的采样步数从约 30 步降到 4 步。
-- **LongLive**（Yang et al.，预印本，[arXiv:2509.22622](https://arxiv.org/abs/2509.22622)，2025 年 9 月）不以动作为条件，但在长视频上展示了同一套机制。它是一个帧级自回归模型，用户可以在生成过程中切换提示。1.3B 模型在单块 H100 上达到 20.7 fps，可生成最长 240 秒的视频。
+- **WorldPlay**（Sun et al.，ICML 2026，[PMLR](https://proceedings.mlr.press/v306/sun26az.html)，[arXiv:2512.14614](https://arxiv.org/abs/2512.14614)）针对速度与记忆之间的权衡。它用两种方式表示动作，从过去的帧重建紧凑的上下文记忆，并使用“context forcing”蒸馏。它以 24 fps 流式生成 720p 视频，长期几何一致性更好。**AlayaWorld**（预印本，[arXiv:2607.18367](https://arxiv.org/abs/2607.18367)，2026 年 7 月）是一个 24 fps 的 15B 自回归视频 DiT。它的上下文由四部分组成：一个“sink”帧、压缩后的历史、空间记忆和最近的帧。蒸馏把每个块的采样步数从约 30 步降到 4 步。
+- **LongLive**（Yang et al.，ICLR 2026，[arXiv:2509.22622](https://arxiv.org/abs/2509.22622)）不以动作为条件，但在长视频上展示了同一套机制。它是一个帧级自回归模型，用户可以在生成过程中切换提示。1.3B 模型在单块 H100 上达到 20.7 fps，可生成最长 240 秒的视频。
 
 ### 记忆：最主要的研究前沿
 
@@ -269,9 +269,9 @@ with torch.no_grad():
 
 记忆设计大致可按从隐式到显式分为四类：
 
-1. **按相机位姿检索过去的帧。** *WorldMem*（Xiao et al.，预印本，[arXiv:2504.12369](https://arxiv.org/abs/2504.12369)）连同位姿和时间戳一起存储过去的帧，并对相关的帧做注意力。*Context as Memory*（Yu et al.，SIGGRAPH Asia 2025，[arXiv:2506.03141](https://arxiv.org/abs/2506.03141)）挑选相机视锥与当前视角重叠的帧作为上下文。*VMem*（Li et al.，ICCV 2025，[arXiv:2506.18903](https://arxiv.org/abs/2506.18903)）用面元（surfel）为过去的视角建立索引。*ReWorld*（Chen et al.，预印本，[arXiv:2608.23565](https://arxiv.org/abs/2608.23565)，2026 年 8 月）维护一个有界的 KV 缓存和一个按位姿索引的地标库。它用 4 个采样步流式生成 704x1280 视频，在 64 秒的往返行程后能重新生成起始视角。World Labs 的 **RTFM**（[博客，2025 年 10 月](https://worldlabs.ai/blog/rtfm)）在一个产品研究预览中应用了同样的原理。它没有显式 3D：带位姿的帧充当空间记忆，附近的帧被“轮换”（context juggling）进上下文。它在单块 H100 上以交互速率运行。
-2. **压缩的循环状态。** *Long-Context State-Space Video World Models*（Po et al.，预印本，[arXiv:2505.20171](https://arxiv.org/abs/2505.20171)）用分块状态空间层负责长程记忆，用局部注意力负责细节。这相当于把[第 1 篇]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})的 RSSM 思想放大到视频尺度。
-3. **对长上下文的可学习稀疏注意力。** *Mixture of Contexts*（Cai et al.，预印本，[arXiv:2508.21058](https://arxiv.org/abs/2508.21058)）让每个查询只路由到长历史中少数几个相关的块，而不是做稠密注意力。
+1. **按相机位姿检索过去的帧。** *WorldMem*（Xiao et al.，NeurIPS 2025，[NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2025/hash/470629a47e2d65ce0606c40055df5d26-Abstract-Conference.html)，[arXiv:2504.12369](https://arxiv.org/abs/2504.12369)）连同位姿和时间戳一起存储过去的帧，并对相关的帧做注意力。*Context as Memory*（Yu et al.，SIGGRAPH Asia 2025，[DOI](https://doi.org/10.1145/3757377.3763833)，[arXiv:2506.03141](https://arxiv.org/abs/2506.03141)）挑选相机视锥与当前视角重叠的帧作为上下文。*VMem*（Li et al.，ICCV 2025，[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Li_VMem_Consistent_Interactive_Video_Scene_Generation_with_Surfel-Indexed_View_Memory_ICCV_2025_paper.html)，[arXiv:2506.18903](https://arxiv.org/abs/2506.18903)）用面元（surfel）为过去的视角建立索引。*ReWorld*（Chen et al.，预印本，[arXiv:2608.23565](https://arxiv.org/abs/2608.23565)，2026 年 8 月）维护一个有界的 KV 缓存和一个按位姿索引的地标库。它用 4 个采样步流式生成 704x1280 视频，在 64 秒的往返行程后能重新生成起始视角。World Labs 的 **RTFM**（[博客，2025 年 10 月](https://worldlabs.ai/blog/rtfm)）在一个产品研究预览中应用了同样的原理。它没有显式 3D：带位姿的帧充当空间记忆，附近的帧被“轮换”（context juggling）进上下文。它在单块 H100 上以交互速率运行。
+2. **压缩的循环状态。** *Long-Context State-Space Video World Models*（Po et al.，ICCV 2025，[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Po_Long-Context_State-Space_Video_World_Models_ICCV_2025_paper.html)，[arXiv:2505.20171](https://arxiv.org/abs/2505.20171)）用分块状态空间层负责长程记忆，用局部注意力负责细节。这相当于把[第 1 篇]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})的 RSSM 思想放大到视频尺度。
+3. **对长上下文的可学习稀疏注意力。** *Mixture of Contexts*（Cai et al.，ICLR 2026，[arXiv:2508.21058](https://arxiv.org/abs/2508.21058)）让每个查询只路由到长历史中少数几个相关的块，而不是做稠密注意力。
 4. **显式 3D 记忆。** 这一类模型把帧反投影成点云或高斯，并把渲染出的状态作为条件。例子有第 4 篇更新中介绍的 GEN3C 和 Voyager，以及 *L3G-World*（2026 年 10 月），它的高斯记忆随已探索的场景而不是随时间增长。
 
 #### 玩具实验：窗口会忘掉什么
@@ -290,7 +290,7 @@ with torch.no_grad():
 
 ### 物理 AI 基础模型与通用世界模型
 
-- **Cosmos 第二代和第三代。** NVIDIA 的 *World Simulation with Video Foundation Models for Physical AI*（预印本，[arXiv:2511.00062](https://arxiv.org/abs/2511.00062)，2025 年 10 月）推出了 Cosmos-Predict2.5 和 Cosmos-Transfer2.5。这个基于流的视频模型统一了文本、图像和视频到世界的生成，Transfer 模型则加入深度、分割和边缘等控制输入（Cosmos-Transfer1：[arXiv:2503.14492](https://arxiv.org/abs/2503.14492)）。Cosmos-Reason1（[arXiv:2503.15558](https://arxiv.org/abs/2503.15558)）是负责推理的视觉语言部分。2026 年 6 月 1 日，NVIDIA 发布了 **Cosmos 3**（[新闻稿](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Cosmos-3-the-Open-Frontier-Foundation-Model-for-Physical-AI/default.aspx)）。它被描述为一个开放的“全模态模型”（omnimodel），采用混合 Transformer（mixture-of-transformers）设计：一个推理 Transformer 加一个生成专家，能理解并生成文本、图像、视频、环境声音和动作。它可以充当视觉语言模型、世界模型，或机器人“世界动作模型”（world action model）的骨干。NVIDIA 称它在包括 Physics-IQ 在内的多个排行榜上位列开放模型第一；在独立评测出现之前，应将其视为公司的说法。这一设计把 5.3 节中的模拟器角色与[具身智能第 5 篇]({{ '/blog/2026/embodied-ai-05-vision-language-action-models/' | relative_url }})中的规划器/策略角色合在了一起。
+- **Cosmos 第二代和第三代。** NVIDIA 的 *World Simulation with Video Foundation Models for Physical AI*（预印本，[arXiv:2511.00062](https://arxiv.org/abs/2511.00062)，2025 年 10 月）推出了 Cosmos-Predict2.5 和 Cosmos-Transfer2.5。这个基于流的视频模型统一了文本、图像和视频到世界的生成，Transfer 模型则加入深度、分割和边缘等控制输入（Cosmos-Transfer1：[arXiv:2503.14492](https://arxiv.org/abs/2503.14492)）。Cosmos-Reason1（[arXiv:2503.15558](https://arxiv.org/abs/2503.15558)）是负责推理的视觉语言部分。2026 年 6 月 1 日，NVIDIA 发布了 **Cosmos 3**（[新闻稿](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Cosmos-3-the-Open-Frontier-Foundation-Model-for-Physical-AI/default.aspx)；技术报告：预印本，[arXiv:2606.02800](https://arxiv.org/abs/2606.02800)，2026 年 6 月）。它被描述为一个开放的“全模态模型”（omnimodel），采用混合 Transformer（mixture-of-transformers）设计：一个推理 Transformer 加一个生成专家，能理解并生成文本、图像、视频、环境声音和动作。它可以充当视觉语言模型、世界模型，或机器人“世界动作模型”（world action model）的骨干。NVIDIA 称它在包括 Physics-IQ 在内的多个排行榜上位列开放模型第一；在独立评测出现之前，应将其视为公司的说法。这一设计把 5.3 节中的模拟器角色与[具身智能第 5 篇]({{ '/blog/2026/embodied-ai-05-vision-language-action-models/' | relative_url }})中的规划器/策略角色合在了一起。
 - **Runway GWM-1**（[Runway，2025 年 12 月 11 日](https://runway.com/research/introducing-runway-gwm-1)）是构建在 Gen-4.5 视频模型之上的自回归世界模型。它逐帧生成，可以用相机位姿、机器人指令或音频来控制。它有三个后训练变体（Worlds、Avatars、Robotics），输出 720p，视频最长两分钟。
 - **Emu3.5**（Cui et al.，预印本，[arXiv:2510.26583](https://arxiv.org/abs/2510.26583)，2025 年 10 月）是一个原生多模态的下一个 token 预测模型，在交错的视觉语言数据（包括来自视频的长序列）上训练，被定位为“世界学习者”。它说明第 2 篇中的自回归路线在扩散之外依然有生命力。
 
@@ -325,24 +325,24 @@ with torch.no_grad():
 | Genie 3: A new frontier for world models (Google DeepMind) | blog | 2025 | [deepmind.google](https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/) | 实时、文本提示、可提示的世界事件 |
 | How Far is Video Generation from World Model: A Physical Law Perspective (Kang et al.) | ICML | 2025 | [arXiv:2411.02385](https://arxiv.org/abs/2411.02385) | 视频模型按案例泛化，而非依据物理规律 |
 | GAIA-2: A Controllable Multi-View Generative World Model for Autonomous Driving (Russell et al.) | 预印本 | 2025 | [arXiv:2503.20523](https://arxiv.org/abs/2503.20523) | 控制方式丰富的多相机驾驶世界模型 |
-| WorldMem: Long-term Consistent World Simulation with Memory (Xiao et al.) | 预印本 | 2025 | [arXiv:2504.12369](https://arxiv.org/abs/2504.12369) | 带位姿的过去帧记忆库 |
-| Context as Memory (Yu et al.) | SIGGRAPH Asia | 2025 | [arXiv:2506.03141](https://arxiv.org/abs/2506.03141) | 按相机视锥重叠检索上下文帧 |
-| VMem: Consistent Interactive Video Scene Generation with Surfel-Indexed View Memory (Li et al.) | ICCV | 2025 | [arXiv:2506.18903](https://arxiv.org/abs/2506.18903) | 以几何为索引的视角记忆 |
-| Long-Context State-Space Video World Models (Po et al.) | 预印本 | 2025 | [arXiv:2505.20171](https://arxiv.org/abs/2505.20171) | SSM 记忆加局部注意力 |
+| WorldMem: Long-term Consistent World Simulation with Memory (Xiao et al.) | NeurIPS | 2025 | [arXiv:2504.12369](https://arxiv.org/abs/2504.12369)、[NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2025/hash/470629a47e2d65ce0606c40055df5d26-Abstract-Conference.html) | 带位姿的过去帧记忆库 |
+| Context as Memory (Yu et al.) | SIGGRAPH Asia | 2025 | [arXiv:2506.03141](https://arxiv.org/abs/2506.03141)、[DOI](https://doi.org/10.1145/3757377.3763833) | 按相机视锥重叠检索上下文帧 |
+| VMem: Consistent Interactive Video Scene Generation with Surfel-Indexed View Memory (Li et al.) | ICCV | 2025 | [arXiv:2506.18903](https://arxiv.org/abs/2506.18903)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Li_VMem_Consistent_Interactive_Video_Scene_Generation_with_Surfel-Indexed_View_Memory_ICCV_2025_paper.html) | 以几何为索引的视角记忆 |
+| Long-Context State-Space Video World Models (Po et al.) | ICCV | 2025 | [arXiv:2505.20171](https://arxiv.org/abs/2505.20171)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Po_Long-Context_State-Space_Video_World_Models_ICCV_2025_paper.html) | SSM 记忆加局部注意力 |
 | Hunyuan-GameCraft (Li et al.) | 预印本 | 2025 | [arXiv:2506.17201](https://arxiv.org/abs/2506.17201) | 动作统一到相机空间，混合历史条件 |
 | Matrix-Game 2.0 (He et al.) | 预印本 | 2025 | [arXiv:2508.13009](https://arxiv.org/abs/2508.13009) | 开放的实时流式世界模型 |
 | Yan: Foundational Interactive Video Generation (Ye et al.) | 预印本 | 2025 | [arXiv:2508.08601](https://arxiv.org/abs/2508.08601) | 模拟、生成与编辑合于一个框架 |
-| Mixture of Contexts for Long Video Generation (Cai et al.) | 预印本 | 2025 | [arXiv:2508.21058](https://arxiv.org/abs/2508.21058) | 在长历史上做可学习的稀疏路由 |
-| LongLive: Real-time Interactive Long Video Generation (Yang et al.) | 预印本 | 2025 | [arXiv:2509.22622](https://arxiv.org/abs/2509.22622) | 分钟级、可切换提示的实时自回归视频 |
+| Mixture of Contexts for Long Video Generation (Cai et al.) | ICLR | 2026 | [arXiv:2508.21058](https://arxiv.org/abs/2508.21058) | 在长历史上做可学习的稀疏路由 |
+| LongLive: Real-time Interactive Long Video Generation (Yang et al.) | ICLR | 2026 | [arXiv:2509.22622](https://arxiv.org/abs/2509.22622) | 分钟级、可切换提示的实时自回归视频 |
 | World Simulation with Video Foundation Models for Physical AI (NVIDIA, Cosmos-Predict2.5) | 预印本 | 2025 | [arXiv:2511.00062](https://arxiv.org/abs/2511.00062) | 第二代 Cosmos 世界模拟器 |
 | Emu3.5: Native Multimodal Models are World Learners (Cui et al.) | 预印本 | 2025 | [arXiv:2510.26583](https://arxiv.org/abs/2510.26583) | 作为世界学习者的下一个 token 多模态模型 |
 | RTFM: A Real-Time Frame Model (World Labs) | blog | 2025 | [worldlabs.ai](https://worldlabs.ai/blog/rtfm) | 带位姿的帧作为空间记忆，无显式 3D |
 | Introducing Runway GWM-1 (Runway) | blog | 2025 | [runway.com](https://runway.com/research/introducing-runway-gwm-1) | 基于 Gen-4.5 的通用世界模型系列 |
-| WorldPlay (Sun et al.) | 预印本 | 2025 | [arXiv:2512.14614](https://arxiv.org/abs/2512.14614) | 带重建式上下文记忆的实时 720p |
+| WorldPlay (Sun et al.) | ICML | 2026 | [arXiv:2512.14614](https://arxiv.org/abs/2512.14614)、[PMLR](https://proceedings.mlr.press/v306/sun26az.html) | 带重建式上下文记忆的实时 720p |
 | Project Genie (Google) | blog | 2026 | [blog.google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/) | Genie 3 作为公开原型 |
 | The Waymo World Model (Waymo) | blog | 2026 | [waymo.com](https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation) | 由 Genie 3 后训练而来的相机 + 激光雷达驾驶模拟器 |
 | Matrix-Game 3.0 (Wang et al.) | 预印本 | 2026 | [arXiv:2604.08995](https://arxiv.org/abs/2604.08995) | 带长时程记忆的 720p 实时模型 |
-| NVIDIA Launches Cosmos 3 (NVIDIA) | 新闻稿 | 2026 | [nvidia.com](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Cosmos-3-the-Open-Frontier-Foundation-Model-for-Physical-AI/default.aspx) | 开放全模态模型：推理 + 生成 + 动作 |
+| Cosmos 3: Omnimodal World Models for Physical AI (NVIDIA) | 预印本 | 2026 | [arXiv:2606.02800](https://arxiv.org/abs/2606.02800)、[nvidia.com](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Cosmos-3-the-Open-Frontier-Foundation-Model-for-Physical-AI/default.aspx) | 开放全模态模型：推理 + 生成 + 动作 |
 | Echo-Memory: A Controlled Study of Memory in Action World Models (King et al.) | 预印本 | 2026 | [arXiv:2606.09803](https://arxiv.org/abs/2606.09803) | 对记忆机制的公平比较 |
 | AlayaWorld (AlayaWorld Team) | 预印本 | 2026 | [arXiv:2607.18367](https://arxiv.org/abs/2607.18367) | 15B 长时程交互模型 |
 | GAIA-4 (Wayve) | blog | 2026 | [wayve.ai](https://wayve.ai/thinking/gaia-4/) | 闭环的相机 + 雷达驾驶仿真 |

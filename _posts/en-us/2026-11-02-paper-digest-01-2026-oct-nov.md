@@ -508,48 +508,48 @@ The matrix below shows, for every entry, which part of computer graphics it uses
 
 | # | Category | Paper | Status | First submitted | Link |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Graphics | Tabula Rasa | SIGGRAPH Asia 2026 | 2026-10-08 | [arXiv](https://arxiv.org/abs/2610.11653) |
-| 2 | Graphics | DiffGIPC | preprint | 2026-10-13 | [arXiv](https://arxiv.org/abs/2610.19091) |
-| 3 | Graphics | Neuroll | preprint | 2026-10-03 | [arXiv](https://arxiv.org/abs/2610.04689) |
-| 4 | Graphics | PhysSkin++ | preprint | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26067) |
-| 5 | Graphics | Total Deformation-based MPM | preprint | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36945) |
-| 6 | Graphics | Walk on Multiscale Media | preprint | 2026-10-24 | [arXiv](https://arxiv.org/abs/2610.35952) |
-| 7 | Graphics | Dynamic Skinning | IEEE TVCG 2026 | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40976) |
-| 8 | Engines | Windfoil | preprint | 2026-10-01 | [arXiv](https://arxiv.org/abs/2610.02468) |
-| 9 | Engines | SteadySplats | preprint | 2026-10-04 | [arXiv](https://arxiv.org/abs/2610.05576) |
-| 10 | Engines | Pre-integrated Neural Emitters (NEF) | preprint | 2026-10-05 | [arXiv](https://arxiv.org/abs/2610.06762) |
-| 11 | Engines | Masking Judder in Foveated Rendering | preprint | 2026-10-07 | [arXiv](https://arxiv.org/abs/2610.10811) |
-| 12 | Engines | Neural Caching of Prefiltered Radiance | preprint | 2026-10-08 | [arXiv](https://arxiv.org/abs/2610.11702) |
-| 13 | Engines | H2-Ray | preprint | 2026-10-09 | [arXiv](https://arxiv.org/abs/2610.13498) |
-| 14 | Engines | Tessellation-Free Displaced Surfaces | preprint | 2026-10-15 | [arXiv](https://arxiv.org/abs/2610.21584) |
-| 15 | Neural rendering | X-Splat | SIGGRAPH Asia 2026 | 2026-10-16 | [arXiv](https://arxiv.org/abs/2610.23237) |
-| 16 | Neural rendering | SwitchSplat | SIGGRAPH Asia 2026 | 2026-10-17 | [arXiv](https://arxiv.org/abs/2610.24812) |
-| 17 | Neural rendering | Holo4D | NeurIPS 2026 | 2026-10-18 | [arXiv](https://arxiv.org/abs/2610.25276) |
-| 18 | Neural rendering | RealMe | SIGGRAPH Asia 2026 | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.30023) |
-| 19 | Neural rendering | RADIANT | preprint | 2026-10-23 | [arXiv](https://arxiv.org/abs/2610.32075) |
-| 20 | Neural rendering | FL4N | preprint | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.35854) |
-| 21 | Neural rendering | LucidLyra | preprint | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40495) |
-| 22 | World models | Orbia | technical report | 2026-10-14 | [arXiv](https://arxiv.org/abs/2610.20693) |
-| 23 | World models | Matrix-Game 4.0 | preprint | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.27999) |
-| 24 | World models | CADRE (video autoencoders) | preprint | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.30129) |
-| 25 | World models | World-in-Context | preprint | 2026-10-23 | [arXiv](https://arxiv.org/abs/2610.33169) |
-| 26 | World models | BoxWorld | preprint | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.36371) |
-| 27 | World models | SWIM | preprint | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36662) |
-| 28 | World models | L3G-World | preprint | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40614) |
-| 29 | Embodied AI | Splat2Act | preprint | 2026-10-09 | [arXiv](https://arxiv.org/abs/2610.13945) |
-| 30 | Embodied AI | AdaDex | preprint | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28628) |
-| 31 | Embodied AI | SuperMimic | CoRL 2026 (oral) | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28480) |
-| 32 | Embodied AI | HyperDrone | CoRL 2026 | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28950) |
-| 33 | Embodied AI | Real2Sem2Real | preprint | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28880) |
-| 34 | Embodied AI | Zero-HLM | preprint | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.35075) |
-| 35 | Embodied AI | TAPESTRY | CoRL 2026 | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36823) |
-| 36 | HCI / XR | HoOPOE | SIGGRAPH Asia 2026 | 2026-10-12 | [arXiv](https://arxiv.org/abs/2610.17474) |
-| 37 | HCI / XR | FlowAvatar | IEEE ISMAR 2026 | 2026-10-12 | [arXiv](https://arxiv.org/abs/2610.16277) |
-| 38 | HCI / XR | SplatXR | UIST 2026 | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26338) |
-| 39 | HCI / XR | V-JEPA Hand | preprint | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26780) |
-| 40 | HCI / XR | Physics-based controllers in VR | preprint | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26278) |
-| 41 | HCI / XR | GenXR-Bench | preprint | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.29014) |
-| 42 | HCI / XR | DomeGS | preprint | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.37172) |
+| 1 | <span class="text-nowrap">Graphics</span> | Tabula Rasa | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-08</span> | [arXiv](https://arxiv.org/abs/2610.11653) |
+| 2 | <span class="text-nowrap">Graphics</span> | DiffGIPC | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-13</span> | [arXiv](https://arxiv.org/abs/2610.19091) |
+| 3 | <span class="text-nowrap">Graphics</span> | Neuroll | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-03</span> | [arXiv](https://arxiv.org/abs/2610.04689) |
+| 4 | <span class="text-nowrap">Graphics</span> | PhysSkin++ | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26067) |
+| 5 | <span class="text-nowrap">Graphics</span> | Total Deformation-based MPM | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36945) |
+| 6 | <span class="text-nowrap">Graphics</span> | Walk on Multiscale Media | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-24</span> | [arXiv](https://arxiv.org/abs/2610.35952) |
+| 7 | <span class="text-nowrap">Graphics</span> | Dynamic Skinning | IEEE TVCG 2026 | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40976) |
+| 8 | <span class="text-nowrap">Engines</span> | Windfoil | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-01</span> | [arXiv](https://arxiv.org/abs/2610.02468) |
+| 9 | <span class="text-nowrap">Engines</span> | SteadySplats | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-04</span> | [arXiv](https://arxiv.org/abs/2610.05576) |
+| 10 | <span class="text-nowrap">Engines</span> | Pre-integrated Neural Emitters (NEF) | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-05</span> | [arXiv](https://arxiv.org/abs/2610.06762) |
+| 11 | <span class="text-nowrap">Engines</span> | Masking Judder in Foveated Rendering | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-07</span> | [arXiv](https://arxiv.org/abs/2610.10811) |
+| 12 | <span class="text-nowrap">Engines</span> | Neural Caching of Prefiltered Radiance | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-08</span> | [arXiv](https://arxiv.org/abs/2610.11702) |
+| 13 | <span class="text-nowrap">Engines</span> | H2-Ray | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-09</span> | [arXiv](https://arxiv.org/abs/2610.13498) |
+| 14 | <span class="text-nowrap">Engines</span> | Tessellation-Free Displaced Surfaces | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-15</span> | [arXiv](https://arxiv.org/abs/2610.21584) |
+| 15 | <span class="text-nowrap">Neural rendering</span> | X-Splat | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-16</span> | [arXiv](https://arxiv.org/abs/2610.23237) |
+| 16 | <span class="text-nowrap">Neural rendering</span> | SwitchSplat | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-17</span> | [arXiv](https://arxiv.org/abs/2610.24812) |
+| 17 | <span class="text-nowrap">Neural rendering</span> | Holo4D | NeurIPS 2026 | <span class="text-nowrap">2026-10-18</span> | [arXiv](https://arxiv.org/abs/2610.25276) |
+| 18 | <span class="text-nowrap">Neural rendering</span> | RealMe | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.30023) |
+| 19 | <span class="text-nowrap">Neural rendering</span> | RADIANT | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-23</span> | [arXiv](https://arxiv.org/abs/2610.32075) |
+| 20 | <span class="text-nowrap">Neural rendering</span> | FL4N | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.35854) |
+| 21 | <span class="text-nowrap">Neural rendering</span> | LucidLyra | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40495) |
+| 22 | <span class="text-nowrap">World models</span> | Orbia | technical report | <span class="text-nowrap">2026-10-14</span> | [arXiv](https://arxiv.org/abs/2610.20693) |
+| 23 | <span class="text-nowrap">World models</span> | Matrix-Game 4.0 | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.27999) |
+| 24 | <span class="text-nowrap">World models</span> | CADRE (video autoencoders) | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.30129) |
+| 25 | <span class="text-nowrap">World models</span> | World-in-Context | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-23</span> | [arXiv](https://arxiv.org/abs/2610.33169) |
+| 26 | <span class="text-nowrap">World models</span> | BoxWorld | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.36371) |
+| 27 | <span class="text-nowrap">World models</span> | SWIM | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36662) |
+| 28 | <span class="text-nowrap">World models</span> | L3G-World | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40614) |
+| 29 | <span class="text-nowrap">Embodied AI</span> | Splat2Act | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-09</span> | [arXiv](https://arxiv.org/abs/2610.13945) |
+| 30 | <span class="text-nowrap">Embodied AI</span> | AdaDex | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28628) |
+| 31 | <span class="text-nowrap">Embodied AI</span> | SuperMimic | CoRL 2026 (oral) | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28480) |
+| 32 | <span class="text-nowrap">Embodied AI</span> | HyperDrone | CoRL 2026 | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28950) |
+| 33 | <span class="text-nowrap">Embodied AI</span> | Real2Sem2Real | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28880) |
+| 34 | <span class="text-nowrap">Embodied AI</span> | Zero-HLM | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.35075) |
+| 35 | <span class="text-nowrap">Embodied AI</span> | TAPESTRY | CoRL 2026 | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36823) |
+| 36 | <span class="text-nowrap">HCI / XR</span> | HoOPOE | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-12</span> | [arXiv](https://arxiv.org/abs/2610.17474) |
+| 37 | <span class="text-nowrap">HCI / XR</span> | FlowAvatar | IEEE ISMAR 2026 | <span class="text-nowrap">2026-10-12</span> | [arXiv](https://arxiv.org/abs/2610.16277) |
+| 38 | <span class="text-nowrap">HCI / XR</span> | SplatXR | UIST 2026 | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26338) |
+| 39 | <span class="text-nowrap">HCI / XR</span> | V-JEPA Hand | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26780) |
+| 40 | <span class="text-nowrap">HCI / XR</span> | Physics-based controllers in VR | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26278) |
+| 41 | <span class="text-nowrap">HCI / XR</span> | GenXR-Bench | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.29014) |
+| 42 | <span class="text-nowrap">HCI / XR</span> | DomeGS | <span class="text-nowrap">preprint</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.37172) |
 
 ## Representative papers
 

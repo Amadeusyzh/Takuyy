@@ -508,48 +508,48 @@ print(form_factor(np.zeros(3), ni, np.array([0.0, 2.0, 2.0]), nj, 0.1))  # ~0.00
 
 | # | カテゴリ | 論文 | ステータス | 初回投稿 | リンク |
 | --- | --- | --- | --- | --- | --- |
-| 1 | グラフィックス | Tabula Rasa | SIGGRAPH Asia 2026 | 2026-10-08 | [arXiv](https://arxiv.org/abs/2610.11653) |
-| 2 | グラフィックス | DiffGIPC | プレプリント | 2026-10-13 | [arXiv](https://arxiv.org/abs/2610.19091) |
-| 3 | グラフィックス | Neuroll | プレプリント | 2026-10-03 | [arXiv](https://arxiv.org/abs/2610.04689) |
-| 4 | グラフィックス | PhysSkin++ | プレプリント | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26067) |
-| 5 | グラフィックス | Total Deformation-based MPM | プレプリント | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36945) |
-| 6 | グラフィックス | Walk on Multiscale Media | プレプリント | 2026-10-24 | [arXiv](https://arxiv.org/abs/2610.35952) |
-| 7 | グラフィックス | Dynamic Skinning | IEEE TVCG 2026 | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40976) |
-| 8 | エンジン | Windfoil | プレプリント | 2026-10-01 | [arXiv](https://arxiv.org/abs/2610.02468) |
-| 9 | エンジン | SteadySplats | プレプリント | 2026-10-04 | [arXiv](https://arxiv.org/abs/2610.05576) |
-| 10 | エンジン | Pre-integrated Neural Emitters (NEF) | プレプリント | 2026-10-05 | [arXiv](https://arxiv.org/abs/2610.06762) |
-| 11 | エンジン | Masking Judder in Foveated Rendering | プレプリント | 2026-10-07 | [arXiv](https://arxiv.org/abs/2610.10811) |
-| 12 | エンジン | Neural Caching of Prefiltered Radiance | プレプリント | 2026-10-08 | [arXiv](https://arxiv.org/abs/2610.11702) |
-| 13 | エンジン | H2-Ray | プレプリント | 2026-10-09 | [arXiv](https://arxiv.org/abs/2610.13498) |
-| 14 | エンジン | Tessellation-Free Displaced Surfaces | プレプリント | 2026-10-15 | [arXiv](https://arxiv.org/abs/2610.21584) |
-| 15 | ニューラルレンダリング | X-Splat | SIGGRAPH Asia 2026 | 2026-10-16 | [arXiv](https://arxiv.org/abs/2610.23237) |
-| 16 | ニューラルレンダリング | SwitchSplat | SIGGRAPH Asia 2026 | 2026-10-17 | [arXiv](https://arxiv.org/abs/2610.24812) |
-| 17 | ニューラルレンダリング | Holo4D | NeurIPS 2026 | 2026-10-18 | [arXiv](https://arxiv.org/abs/2610.25276) |
-| 18 | ニューラルレンダリング | RealMe | SIGGRAPH Asia 2026 | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.30023) |
-| 19 | ニューラルレンダリング | RADIANT | プレプリント | 2026-10-23 | [arXiv](https://arxiv.org/abs/2610.32075) |
-| 20 | ニューラルレンダリング | FL4N | プレプリント | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.35854) |
-| 21 | ニューラルレンダリング | LucidLyra | プレプリント | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40495) |
-| 22 | 世界モデル | Orbia | テクニカルレポート | 2026-10-14 | [arXiv](https://arxiv.org/abs/2610.20693) |
-| 23 | 世界モデル | Matrix-Game 4.0 | プレプリント | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.27999) |
-| 24 | 世界モデル | CADRE（動画オートエンコーダ） | プレプリント | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.30129) |
-| 25 | 世界モデル | World-in-Context | プレプリント | 2026-10-23 | [arXiv](https://arxiv.org/abs/2610.33169) |
-| 26 | 世界モデル | BoxWorld | プレプリント | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.36371) |
-| 27 | 世界モデル | SWIM | プレプリント | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36662) |
-| 28 | 世界モデル | L3G-World | プレプリント | 2026-10-29 | [arXiv](https://arxiv.org/abs/2610.40614) |
-| 29 | 身体性 AI | Splat2Act | プレプリント | 2026-10-09 | [arXiv](https://arxiv.org/abs/2610.13945) |
-| 30 | 身体性 AI | AdaDex | プレプリント | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28628) |
-| 31 | 身体性 AI | SuperMimic | CoRL 2026（口頭発表） | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28480) |
-| 32 | 身体性 AI | HyperDrone | CoRL 2026 | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28950) |
-| 33 | 身体性 AI | Real2Sem2Real | プレプリント | 2026-10-20 | [arXiv](https://arxiv.org/abs/2610.28880) |
-| 34 | 身体性 AI | Zero-HLM | プレプリント | 2026-10-26 | [arXiv](https://arxiv.org/abs/2610.35075) |
-| 35 | 身体性 AI | TAPESTRY | CoRL 2026 | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.36823) |
-| 36 | HCI / XR | HoOPOE | SIGGRAPH Asia 2026 | 2026-10-12 | [arXiv](https://arxiv.org/abs/2610.17474) |
-| 37 | HCI / XR | FlowAvatar | IEEE ISMAR 2026 | 2026-10-12 | [arXiv](https://arxiv.org/abs/2610.16277) |
-| 38 | HCI / XR | SplatXR | UIST 2026 | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26338) |
-| 39 | HCI / XR | V-JEPA Hand | プレプリント | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26780) |
-| 40 | HCI / XR | 物理ベースのコントローラを VR へ | プレプリント | 2026-10-19 | [arXiv](https://arxiv.org/abs/2610.26278) |
-| 41 | HCI / XR | GenXR-Bench | プレプリント | 2026-10-21 | [arXiv](https://arxiv.org/abs/2610.29014) |
-| 42 | HCI / XR | DomeGS | プレプリント | 2026-10-27 | [arXiv](https://arxiv.org/abs/2610.37172) |
+| 1 | <span class="text-nowrap">グラフィックス</span> | Tabula Rasa | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-08</span> | [arXiv](https://arxiv.org/abs/2610.11653) |
+| 2 | <span class="text-nowrap">グラフィックス</span> | DiffGIPC | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-13</span> | [arXiv](https://arxiv.org/abs/2610.19091) |
+| 3 | <span class="text-nowrap">グラフィックス</span> | Neuroll | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-03</span> | [arXiv](https://arxiv.org/abs/2610.04689) |
+| 4 | <span class="text-nowrap">グラフィックス</span> | PhysSkin++ | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26067) |
+| 5 | <span class="text-nowrap">グラフィックス</span> | Total Deformation-based MPM | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36945) |
+| 6 | <span class="text-nowrap">グラフィックス</span> | Walk on Multiscale Media | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-24</span> | [arXiv](https://arxiv.org/abs/2610.35952) |
+| 7 | <span class="text-nowrap">グラフィックス</span> | Dynamic Skinning | IEEE TVCG 2026 | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40976) |
+| 8 | <span class="text-nowrap">エンジン</span> | Windfoil | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-01</span> | [arXiv](https://arxiv.org/abs/2610.02468) |
+| 9 | <span class="text-nowrap">エンジン</span> | SteadySplats | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-04</span> | [arXiv](https://arxiv.org/abs/2610.05576) |
+| 10 | <span class="text-nowrap">エンジン</span> | Pre-integrated Neural Emitters (NEF) | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-05</span> | [arXiv](https://arxiv.org/abs/2610.06762) |
+| 11 | <span class="text-nowrap">エンジン</span> | Masking Judder in Foveated Rendering | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-07</span> | [arXiv](https://arxiv.org/abs/2610.10811) |
+| 12 | <span class="text-nowrap">エンジン</span> | Neural Caching of Prefiltered Radiance | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-08</span> | [arXiv](https://arxiv.org/abs/2610.11702) |
+| 13 | <span class="text-nowrap">エンジン</span> | H2-Ray | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-09</span> | [arXiv](https://arxiv.org/abs/2610.13498) |
+| 14 | <span class="text-nowrap">エンジン</span> | Tessellation-Free Displaced Surfaces | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-15</span> | [arXiv](https://arxiv.org/abs/2610.21584) |
+| 15 | <span class="text-nowrap">ニューラルレンダリング</span> | X-Splat | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-16</span> | [arXiv](https://arxiv.org/abs/2610.23237) |
+| 16 | <span class="text-nowrap">ニューラルレンダリング</span> | SwitchSplat | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-17</span> | [arXiv](https://arxiv.org/abs/2610.24812) |
+| 17 | <span class="text-nowrap">ニューラルレンダリング</span> | Holo4D | NeurIPS 2026 | <span class="text-nowrap">2026-10-18</span> | [arXiv](https://arxiv.org/abs/2610.25276) |
+| 18 | <span class="text-nowrap">ニューラルレンダリング</span> | RealMe | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.30023) |
+| 19 | <span class="text-nowrap">ニューラルレンダリング</span> | RADIANT | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-23</span> | [arXiv](https://arxiv.org/abs/2610.32075) |
+| 20 | <span class="text-nowrap">ニューラルレンダリング</span> | FL4N | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.35854) |
+| 21 | <span class="text-nowrap">ニューラルレンダリング</span> | LucidLyra | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40495) |
+| 22 | <span class="text-nowrap">世界モデル</span> | Orbia | テクニカルレポート | <span class="text-nowrap">2026-10-14</span> | [arXiv](https://arxiv.org/abs/2610.20693) |
+| 23 | <span class="text-nowrap">世界モデル</span> | Matrix-Game 4.0 | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.27999) |
+| 24 | <span class="text-nowrap">世界モデル</span> | CADRE（動画オートエンコーダ） | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.30129) |
+| 25 | <span class="text-nowrap">世界モデル</span> | World-in-Context | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-23</span> | [arXiv](https://arxiv.org/abs/2610.33169) |
+| 26 | <span class="text-nowrap">世界モデル</span> | BoxWorld | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.36371) |
+| 27 | <span class="text-nowrap">世界モデル</span> | SWIM | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36662) |
+| 28 | <span class="text-nowrap">世界モデル</span> | L3G-World | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-29</span> | [arXiv](https://arxiv.org/abs/2610.40614) |
+| 29 | <span class="text-nowrap">身体性 AI</span> | Splat2Act | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-09</span> | [arXiv](https://arxiv.org/abs/2610.13945) |
+| 30 | <span class="text-nowrap">身体性 AI</span> | AdaDex | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28628) |
+| 31 | <span class="text-nowrap">身体性 AI</span> | SuperMimic | CoRL 2026（口頭発表） | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28480) |
+| 32 | <span class="text-nowrap">身体性 AI</span> | HyperDrone | CoRL 2026 | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28950) |
+| 33 | <span class="text-nowrap">身体性 AI</span> | Real2Sem2Real | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-20</span> | [arXiv](https://arxiv.org/abs/2610.28880) |
+| 34 | <span class="text-nowrap">身体性 AI</span> | Zero-HLM | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-26</span> | [arXiv](https://arxiv.org/abs/2610.35075) |
+| 35 | <span class="text-nowrap">身体性 AI</span> | TAPESTRY | CoRL 2026 | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.36823) |
+| 36 | <span class="text-nowrap">HCI / XR</span> | HoOPOE | SIGGRAPH Asia 2026 | <span class="text-nowrap">2026-10-12</span> | [arXiv](https://arxiv.org/abs/2610.17474) |
+| 37 | <span class="text-nowrap">HCI / XR</span> | FlowAvatar | IEEE ISMAR 2026 | <span class="text-nowrap">2026-10-12</span> | [arXiv](https://arxiv.org/abs/2610.16277) |
+| 38 | <span class="text-nowrap">HCI / XR</span> | SplatXR | UIST 2026 | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26338) |
+| 39 | <span class="text-nowrap">HCI / XR</span> | V-JEPA Hand | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26780) |
+| 40 | <span class="text-nowrap">HCI / XR</span> | 物理ベースのコントローラを VR へ | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-19</span> | [arXiv](https://arxiv.org/abs/2610.26278) |
+| 41 | <span class="text-nowrap">HCI / XR</span> | GenXR-Bench | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-21</span> | [arXiv](https://arxiv.org/abs/2610.29014) |
+| 42 | <span class="text-nowrap">HCI / XR</span> | DomeGS | <span class="text-nowrap">プレプリント</span> | <span class="text-nowrap">2026-10-27</span> | [arXiv](https://arxiv.org/abs/2610.37172) |
 
 ## 代表的な論文
 
