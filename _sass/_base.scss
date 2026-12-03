@@ -1630,6 +1630,17 @@ mjx-container > mjx-assistive-mml {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+// Chinese and Japanese text may break between any two characters, so in a table squeezed to phone width
+// a CJK column next to columns of long English words shrinks to one or two characters per line. A minimum
+// cell width keeps at least three characters per line (cells are border-box with 1rem right padding); a
+// table that no longer fits scrolls inside its own box (rule above). English pages are not affected.
+html:lang(zh) .post-content,
+html:lang(ja) .post-content {
+  td,
+  th {
+    min-width: 4em;
+  }
+}
 .post-content pre {
   max-width: 100%;
   overflow-x: auto;
