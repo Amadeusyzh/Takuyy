@@ -1,6 +1,6 @@
 # 世界模型（World Models）阅读清单
 
-对应博客系列 `world-models`（5 篇）。按学习阶段组织：每个阶段先读标 ★ 的论文。论文标题保留英文；链接均已核对（arXiv / DOI / 官方页面）。无法确认链接的条目只给出处。
+对应博客系列 `world-models`（6 篇）。按学习阶段组织：每个阶段先读标 ★ 的论文。论文标题保留英文；链接均已核对（arXiv / DOI / 官方页面）。无法确认链接的条目只给出处。
 
 ## 阶段 0：基础与背景
 
@@ -141,7 +141,7 @@
 
 ## 2025-2026（世界模型系列第 1-5 篇的 2025–2026 年更新，截至 2026 年 11 月）
 
-状态说明：“预印本”= 尚未在会议/期刊发表的 arXiv 论文；“公告”= 公司博客或新闻稿（其中的能力描述为公司自述）。所有条目已于 2026 年 11 月对照 arXiv 页面或官方文章核实。★ = 推荐优先阅读。
+状态说明：“预印本”= 尚未在会议/期刊发表的 arXiv 论文；“公告”= 公司博客或新闻稿（其中的能力描述为公司自述）。所有条目已于 2026 年 11 月对照 arXiv 页面或官方文章核实；2026 年 12 月更新了 6 个条目的状态（Ctrl-World、WorldMem、WorldPlay、WorldModelBench、VideoPhy-2、VL-JEPA 已正式发表）。★ = 推荐优先阅读。
 
 ### 模型式强化学习、智能体与机器人世界模型（第 1 篇）
 
@@ -149,7 +149,7 @@
 | --- | --- | --- | --- | --- |
 | DreamGen: Unlocking Generalization in Robot Learning through Video World Models | 预印本 | 2025 | [arXiv:2505.12705](https://arxiv.org/abs/2505.12705) | 用视频世界模型生成“神经轨迹”训练机器人策略 |
 | ★ Training Agents Inside of Scalable World Models (Dreamer 4) | 预印本 | 2025 | [arXiv:2509.24527](https://arxiv.org/abs/2509.24527) | shortcut forcing 视频世界模型；纯离线想象强化学习拿到 Minecraft 钻石 |
-| Ctrl-World: A Controllable Generative World Model for Robot Manipulation | 预印本 | 2025 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | 在想象中评估并改进通用机器人策略 |
+| Ctrl-World: A Controllable Generative World Model for Robot Manipulation | ICLR | 2026 | [arXiv:2510.10125](https://arxiv.org/abs/2510.10125) | 在想象中评估并改进通用机器人策略 |
 | World Action Models are Zero-shot Policies (DreamZero) | 预印本 | 2026 | [arXiv:2602.15922](https://arxiv.org/abs/2602.15922) | 视频扩散骨干上的视频-动作联合预测策略 |
 | Fast-WAM: Do World Action Models Need Test-time Future Imagination? | 预印本 | 2026 | [arXiv:2603.16666](https://arxiv.org/abs/2603.16666) | 训练时用视频监督、推理时不生成未来帧 |
 | From World Models to World Action Models: A Concise Tutorial for Robotics | 预印本 | 2026 | [arXiv:2607.00836](https://arxiv.org/abs/2607.00836) | WAM 入门教程 |
@@ -179,7 +179,7 @@
 | World Simulation with Video Foundation Models for Physical AI (Cosmos-Predict2.5) | 预印本 | 2025 | [arXiv:2511.00062](https://arxiv.org/abs/2511.00062) | 第二代 Cosmos |
 | Cosmos-Transfer1 / Cosmos-Reason1 | 预印本 | 2025 | [arXiv:2503.14492](https://arxiv.org/abs/2503.14492) / [arXiv:2503.15558](https://arxiv.org/abs/2503.15558) | 多模态控制生成 / 物理常识推理 |
 | GAIA-2 | 预印本 | 2025 | [arXiv:2503.20523](https://arxiv.org/abs/2503.20523) | 多相机可控驾驶世界模型 |
-| WorldMem | 预印本 | 2025 | [arXiv:2504.12369](https://arxiv.org/abs/2504.12369) | 带位姿的帧记忆库 |
+| WorldMem | NeurIPS | 2025 | [arXiv:2504.12369](https://arxiv.org/abs/2504.12369) | 带位姿的帧记忆库 |
 | Long-Context State-Space Video World Models | 预印本 | 2025 | [arXiv:2505.20171](https://arxiv.org/abs/2505.20171) | SSM 长程记忆 + 局部注意力 |
 | ★ Context as Memory | SIGGRAPH Asia | 2025 | [arXiv:2506.03141](https://arxiv.org/abs/2506.03141) | 按视锥重叠检索上下文帧 |
 | Hunyuan-GameCraft | 预印本 | 2025 | [arXiv:2506.17201](https://arxiv.org/abs/2506.17201) | 游戏视频交互生成 |
@@ -189,7 +189,7 @@
 | Mixture of Contexts for Long Video Generation | 预印本 | 2025 | [arXiv:2508.21058](https://arxiv.org/abs/2508.21058) | 长历史上的稀疏路由 |
 | LongLive | 预印本 | 2025 | [arXiv:2509.22622](https://arxiv.org/abs/2509.22622) | 实时、可切换提示的长视频 |
 | Emu3.5: Native Multimodal Models are World Learners | 预印本 | 2025 | [arXiv:2510.26583](https://arxiv.org/abs/2510.26583) | 下一个 token 多模态“世界学习者” |
-| WorldPlay | 预印本 | 2025 | [arXiv:2512.14614](https://arxiv.org/abs/2512.14614) | 720p/24 fps 实时，重建式上下文记忆 |
+| WorldPlay | ICML | 2026 | [arXiv:2512.14614](https://arxiv.org/abs/2512.14614) | 720p/24 fps 实时，重建式上下文记忆 |
 | Matrix-Game 3.0 | 预印本 | 2026 | [arXiv:2604.08995](https://arxiv.org/abs/2604.08995) | 720p 实时 + 长时程记忆 |
 | Echo-Memory | 预印本 | 2026 | [arXiv:2606.09803](https://arxiv.org/abs/2606.09803) | 动作世界模型中记忆机制的受控比较 |
 | AlayaWorld | 预印本 | 2026 | [arXiv:2607.18367](https://arxiv.org/abs/2607.18367) | 15B 长时程交互模型 |
@@ -230,15 +230,15 @@
 
 | 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
 | --- | --- | --- | --- | --- |
-| WorldModelBench | 预印本 | 2025 | [arXiv:2502.20694](https://arxiv.org/abs/2502.20694) | 指令遵循与物理一致性 |
-| VideoPhy-2 | 预印本 | 2025 | [arXiv:2503.06800](https://arxiv.org/abs/2503.06800) | 以动作为中心的物理常识 |
+| WorldModelBench | NeurIPS（Datasets & Benchmarks） | 2025 | [arXiv:2502.20694](https://arxiv.org/abs/2502.20694) | 指令遵循与物理一致性 |
+| VideoPhy-2 | ICLR | 2026 | [arXiv:2503.06800](https://arxiv.org/abs/2503.06800) | 以动作为中心的物理常识 |
 | WorldScore | ICCV | 2025 | [arXiv:2504.00983](https://arxiv.org/abs/2504.00983) | 指定相机路径的世界生成评测 |
 | IntPhys 2 | 预印本 | 2025 | [arXiv:2506.09849](https://arxiv.org/abs/2506.09849) | 复杂场景的违背预期测试 |
 | DINO-world (Back to the Features) | 预印本 | 2025 | [arXiv:2507.19468](https://arxiv.org/abs/2507.19468) | 在 DINOv2 特征空间中预测未来 |
 | Video models are zero-shot learners and reasoners | 预印本 | 2025 | [arXiv:2509.20328](https://arxiv.org/abs/2509.20328) | Veo 3 的零样本视觉能力 |
 | ★ World-in-World | ICLR（口头报告） | 2026 | [arXiv:2510.18135](https://arxiv.org/abs/2510.18135) | 闭环、以任务成功率评测世界模型 |
 | ★ LeJEPA | 预印本 | 2025 | [arXiv:2511.08544](https://arxiv.org/abs/2511.08544) | SIGReg：无启发式技巧的 JEPA |
-| VL-JEPA | 预印本 | 2025 | [arXiv:2512.10942](https://arxiv.org/abs/2512.10942) | 预测文本嵌入的视觉语言 JEPA |
+| VL-JEPA | ICLR | 2026 | [arXiv:2512.10942](https://arxiv.org/abs/2512.10942) | 预测文本嵌入的视觉语言 JEPA |
 | LeWorldModel | 预印本 | 2026 | [arXiv:2603.19312](https://arxiv.org/abs/2603.19312) | 端到端像素 JEPA 世界模型 |
 | V-JEPA 2.1 | 预印本 | 2026 | [arXiv:2603.14482](https://arxiv.org/abs/2603.14482) | 稠密特征，机器人抓取更好 |
 | WorldMark | 预印本 | 2026 | [arXiv:2604.21686](https://arxiv.org/abs/2604.21686) | 统一控制接口的交互模型评测 |
@@ -256,3 +256,77 @@
 3. VGGT → Lyra / FlashWorld → Gen3R → L3G-World（显式 3D 与视频模型的汇合）。
 4. Dreamer 4 → DreamZero / Fast-WAM（从想象训练到世界动作模型）。
 5. LeJEPA → LeWorldModel → V-JEPA 2.1；评测读 World-in-World 与 World Models' Last Exam in Physics。
+
+## 2026 年回顾（世界模型系列第 6 篇，截至 2026 年 12 月 3 日）
+
+对应第 6 篇“World models in 2026”。只收本年度的顶会 / 期刊论文和少数关键预印本；上面 2025-2026 小节已列出的不再重复（WorldPlay、Self Forcing、World-in-World、LeWorldModel、Fast-WAM 等）。状态说明：会议名 = 已进入论文集或期刊；“已接收”= 作者在 arXiv 注释、论文页脚或官方项目页声明已被接收，但截至 2026 年 12 月 3 日论文集尚未出版；“预印本（年-月）”= 只有 arXiv 版本，括号内为首个版本的月份。口头报告只在作者的 arXiv 注释写明时标出。LeWorldModel 与 Fast-WAM 的 NeurIPS 2026 录用信息只见于 OpenReview 镜像和搜索结果，未能在 openreview.net 或 neurips.cc 核实，仍按预印本处理。所有条目已于 2026 年 12 月对照 arXiv 页面以及 PMLR、CVF、RSS 论文集或作者声明核实。★ = 推荐优先阅读。
+
+### 交互式视频世界模型与记忆（第 6 篇 3.1-3.2 节）
+
+| 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| ★ Beyond Pixel Histories: World Models with Persistent 3D State (PERSIST) | ICML | 2026 | [arXiv:2603.03482](https://arxiv.org/abs/2603.03482) | 以潜在 3D 场景作为世界状态并渲染引导帧；需要 3D 真值监督 |
+| Spatia: Video Generation with Updatable Spatial Memory | CVPR | 2026 | [arXiv:2512.15716](https://arxiv.org/abs/2512.15716) | 在生成的帧上用 SLAM 更新点云记忆 |
+| OctWorld: Long-Range World-Consistent Video Generation with Octree-Based 3D Mapping | ECCV | 2026 | [arXiv:2609.03919](https://arxiv.org/abs/2609.03919) | 自适应八叉树 TSDF 作为显式 3D 记忆 |
+| ★ AnchorWeave: World-Consistent Video Generation with Retrieved Local Spatial Memories | ECCV | 2026 | [arXiv:2602.14941](https://arxiv.org/abs/2602.14941) | 检索多个局部空间记忆，而不是一个融合的全局重建 |
+| MemLearner: Learning to Query Context memory for Video World Models | ECCV | 2026 | [arXiv:2606.31734](https://arxiv.org/abs/2606.31734) | 由网络学习读取哪些记忆，而非手写检索规则 |
+| ★ Teaching Video Generators to Remember: Eliciting Dynamic Memory for Out-of-Sight State Evolution (ReMind) | NeurIPS（已接收） | 2026 | [arXiv:2605.25333](https://arxiv.org/abs/2605.25333) | 让画面外的状态继续随时间演化的动态记忆 |
+| Infinite-World: Scaling Interactive World Models to 1000-Frame Horizons via Pose-Free Hierarchical Memory | ICML | 2026 | [arXiv:2602.02393](https://arxiv.org/abs/2602.02393) | 不需要相机位姿的分层压缩记忆 |
+| WorldCompass: Reinforcement Learning for Long-Horizon World Models | ICML | 2026 | [arXiv:2602.09022](https://arxiv.org/abs/2602.09022) | 对 WorldPlay 做强化学习后训练；作者指出缺少可靠的漂移度量 |
+| Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds | 预印本（2026-10） | 2026 | [arXiv:2610.27999](https://arxiv.org/abs/2610.27999) | 轻量引擎执行规则并保存状态，视频模型只负责渲染 |
+
+### 显式 3D 世界、漂移与实时生成（3.3、3.9 节）
+
+| 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| ★ Lyra 2.0: Explorable Generative 3D Worlds | SIGGRAPH Asia（已接收） | 2026 | [arXiv:2604.13036](https://arxiv.org/abs/2604.13036) | 长程漫游视频提升为 3D；逐帧几何只用于信息路由，外观仍来自生成先验 |
+| WorldGen: From Text to Traversable and Interactive 3D Worlds | CVPR | 2026 | [arXiv:2511.16825](https://arxiv.org/abs/2511.16825) | 以导航网格为条件、可直接导入游戏引擎的场景生成 |
+| BAgger: Backwards Aggregation for Mitigating Drift in Autoregressive Video Diffusion Models | CVPR | 2026 | [arXiv:2512.12080](https://arxiv.org/abs/2512.12080) | 把漂移的推演反转成回到真实帧的轨迹再训练，不需要蒸馏 |
+| Stable Video Infinity: Infinite-Length Video Generation with Error Recycling | ICLR | 2026 | [arXiv:2510.09212](https://arxiv.org/abs/2510.09212) | 把模型自身的误差回收到训练输入中 |
+| Uncertainty DMD: Restoring Diversity in Few-Step Autoregressive Video Distillation | SIGGRAPH Asia（已接收） | 2026 | [arXiv:2609.11265](https://arxiv.org/abs/2609.11265) | 少步蒸馏让不同噪声生成几乎相同的首段，缓存再把这种坍缩传下去 |
+| A Frame is Worth One Token: Efficient Generative World Modeling with Delta Tokens (DeltaTok) | CVPR | 2026 | [arXiv:2604.04913](https://arxiv.org/abs/2604.04913) | 用一个 token 编码相邻帧特征之差 |
+
+### 潜在 / JEPA 世界模型与理论（3.4、3.10 节）
+
+| 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| Hierarchical Planning with Latent World Models | CoRL（已接收） | 2026 | [arXiv:2604.03208](https://arxiv.org/abs/2604.03208) | 多尺度潜空间规划，在真实机器人上验证 |
+| ★ DRILL: Training World Models to Improve Policies, Not Predict Pixels | NeurIPS（已接收） | 2026 | [arXiv:2610.30814](https://arxiv.org/abs/2610.30814) | 以改进策略而非预测像素为训练目标 |
+| The Surprising Difficulty of Search in Model-Based Reinforcement Learning | ICML | 2026 | [arXiv:2601.21306](https://arxiv.org/abs/2601.21306) | 即使模型完美，搜索也可能让结果变差 |
+| Inference-time Physics Alignment of Video Generative Models with Latent World Models (WMReward) | CVPR | 2026 | [arXiv:2601.10553](https://arxiv.org/abs/2601.10553) | 以 V-JEPA 2 的预测“惊讶度”为奖励，为像素生成器做物理对齐 |
+| ★ From Kepler to Newton: Inductive Biases Guide Learned World Models in Transformers | ICML | 2026 | [arXiv:2602.06923](https://arxiv.org/abs/2602.06923) | 只有把上下文限制为两步时才学出基于力的模型；预测准确不等于有世界模型 |
+| Verification of the Implicit World Model in a Generative Model via Adversarial Sequences | ICLR | 2026 | [arXiv:2602.05903](https://arxiv.org/abs/2602.05903) | 所测的国际象棋序列模型都能被诱导走出非法着法 |
+
+### 机器人学习与驾驶（3.5、3.6 节）
+
+| 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| ★ Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning | ICLR | 2026 | [arXiv:2601.16163](https://arxiv.org/abs/2601.16163) | 视频模型同时充当策略、规划器和价值函数 |
+| mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs | RSS | 2026 | [arXiv:2512.15692](https://arxiv.org/abs/2512.15692) | 视频只去噪一部分，从隐状态解码动作 |
+| RISE: Self-Improving Robot Policy with Compositional World Model | RSS | 2026 | [arXiv:2602.11075](https://arxiv.org/abs/2602.11075) | 完全在想象中对视觉-语言-动作模型做 on-policy 强化学习 |
+| Interactive World Simulator for Robot Policy Training and Evaluation | RSS | 2026 | [arXiv:2603.08546](https://arxiv.org/abs/2603.08546) | 在学到的模型里遥操作，采集模仿学习数据 |
+| DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos | ICML | 2026 | [arXiv:2602.06949](https://arxiv.org/abs/2602.06949) | 用大规模人类视频预训练的通用机器人世界模型 |
+| ★ Training Controllable World Models via Action Influence Maximization (AIM) | CoRL（已接收） | 2026 | [arXiv:2610.27387](https://arxiv.org/abs/2610.27387) | 证明数据集的动作影响力是在其上训练的任何模型的动作影响力的上限；只有专家示范的数据教不会模型其他动作的后果 |
+| SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model | CoRL（已接收，口头报告） | 2026 | [arXiv:2610.28480](https://arxiv.org/abs/2610.28480) | 用一个可微的神经动力学模型训练人形机器人全身跟踪策略 |
+| Scaling Sim-to-Real VLA Reinforcement Learning with Generative 3D Worlds | CoRL（已接收） | 2026 | [arXiv:2603.18532](https://arxiv.org/abs/2603.18532) | 首次度量生成的 3D 世界对训练机器人策略的价值 |
+| Cosmos 3: Omnimodal World Models for Physical AI | 预印本（2026-06） | 2026 | [arXiv:2606.02800](https://arxiv.org/abs/2606.02800) | NVIDIA 开放全模态世界模型的技术报告 |
+| WorldLens: Full-Spectrum Evaluations of Driving World Models in Real World | CVPR（口头报告） | 2026 | [arXiv:2512.10958](https://arxiv.org/abs/2512.10958) | 从五个方面评测驾驶世界模型，没有模型全面领先 |
+
+### 评测与物理（3.7-3.8 节）
+
+| 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| Evaluating Gemini Robotics Policies in a Veo World Simulator | 预印本（2025-12） | 2025 | [arXiv:2512.10675](https://arxiv.org/abs/2512.10675) | 在视频世界模型中评估机器人策略 |
+| ★ PolaRiS: Scalable Real-to-Sim Evaluations for Generalist Robot Policies | RSS | 2026 | [arXiv:2512.16881](https://arxiv.org/abs/2512.16881) | 用高斯泼溅重建 + 物理仿真器评估策略；作者报告一个开放的视频世界模型会把同样的策略排错 |
+| AnyRank: Reliable Anytime Policy Ranking via Sequential Testing | CoRL（已接收） | 2026 | [arXiv:2610.14603](https://arxiv.org/abs/2610.14603) | 把推演当先验、真机试验当裁决的序贯检验 |
+| ★ CaliBench: Are the Stochastic Dynamics of Video World Models Physically Calibrated? | TMLR | 2026 | [arXiv:2608.16829](https://arxiv.org/abs/2608.16829) | 首个检验结果分布是否校准的基准 |
+| Human-Level Accuracy, Non-Human Strategies: Revealing Model-Human Divergence in Video Physical Reasoning | ECCV | 2026 | [arXiv:2609.22788](https://arxiv.org/abs/2609.22788) | 准确率与人相当的视频编码器，在逐题层面与人的判断差异很大 |
+| The Flip Test: Video World Models Fail to Learn the World State | 预印本（2026-11） | 2026 | [arXiv:2611.19822](https://arxiv.org/abs/2611.19822) | 用最小对照对检验模型是否学到世界状态 |
+
+### 2026 回顾建议阅读顺序
+
+1. 记忆：AnchorWeave → Spatia / OctWorld → MemLearner → ReMind（显式记忆与学习式记忆之争，以及画面外的动态状态）。
+2. 状态放在哪里：PERSIST → Lyra 2.0 → Matrix-Game 4.0（从像素记忆到引擎持有状态）。
+3. 机器人：Cosmos Policy → Fast-WAM → AIM（测试时想象是否必要，可控性从哪里来）。
+4. 评测：World-in-World → PolaRiS → AnyRank → CaliBench（评估器能否信任，分布是否校准）。
+5. 理论：From Kepler to Newton → Verification of the Implicit World Model（预测准确与世界模型之间的距离）。

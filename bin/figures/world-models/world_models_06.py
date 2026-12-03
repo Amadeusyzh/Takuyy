@@ -75,8 +75,10 @@ COUNTS = np.array([
 ])
 
 # Five venue labels rest on an OpenReview mirror or on search results only; the post marks them "unconfirmed".
-# The survey records (and COUNTS / V1_MONTHLY) count them at their venue. Set UNCONFIRMED_AS_PREPRINT = True to count
-# them as preprints instead. Entries: name, venue column, status in the records, main direction, v1 month index.
+# The survey records (and COUNTS / V1_MONTHLY) count them at their venue. With UNCONFIRMED_AS_PREPRINT = True (the
+# setting the post uses, as of 2026-12-03) the figures count them as preprints; set it to False once their acceptance
+# is confirmed on openreview.net or the venue's site, and update the post's counts (section 1, tables 2.1 and 2.2).
+# Entries: name, venue column, status in the records, main direction, v1 month index.
 UNCONFIRMED_VENUE = [
     ("Code World Models for General Game Playing", "ICLR 2026", "published", "theory", 9),    # v1 2025-10
     ("Cambrian-S", "ICLR 2026", "published", "eval", 10),                                    # v1 2025-11
@@ -84,7 +86,7 @@ UNCONFIRMED_VENUE = [
     ("LeWorldModel", "NeurIPS 2026", "accepted", "latent", 14),                              # v1 2026-03
     ("Fast-WAM", "NeurIPS 2026", "accepted", "robot", 14),                                   # v1 2026-03
 ]
-UNCONFIRMED_AS_PREPRINT = False
+UNCONFIRMED_AS_PREPRINT = True
 
 
 def venue_data():
@@ -409,7 +411,7 @@ def fig_landmarks(lang):
             al.plot(x, yy, "D", ms=10.5, color=col, mec="white", mew=1.5, zorder=4)
         else:
             al.plot(x, yy, "o", ms=11, mfc="white", mec=col, mew=2.4, zorder=4)
-        left = x > 2026.55
+        left = x > 2026.55 or name in UNCONFIRMED   # the long "unconfirmed" label would run into the date line
         al.text(x + (-0.05 if left else 0.05), yy, venue_text(name, st, venue, lang), ha="right" if left else "left",
                 va="center", fontsize=12.5, color="#444444", zorder=5)
     al.set_yticks(ypos)
@@ -1015,9 +1017,9 @@ def fig_latent():
     a1 = fig.add_subplot(bot[0, 0])
     a2 = fig.add_subplot(bot[0, 1])
     for m in ("pca", "cca"):
-        a1.plot(ratio, res[m]["s"], "-o", color=cols[m], lw=2.6, ms=5, label=names[m])
+        a1.plot(ratio, res[m]["s"], "-o", color=cols[m], lw=2.6, ms=5)
         a1.plot(ratio, res[m]["ds"], "--", color=cols[m], lw=2.0)
-        a2.plot(ratio, res[m]["x"], "-o", color=cols[m], lw=2.6, ms=5)
+        a2.plot(ratio, res[m]["x"], "-o", color=cols[m], lw=2.6, ms=5, label=names[m])
     for a in (a1, a2):
         a.set_xscale("log")
         a.set_xlabel(r"$\sigma_d^2/\sigma_s^2$")
@@ -1027,7 +1029,7 @@ def fig_latent():
     a2.set_ylim(-0.03, 0.62)
     a1.set_title(r"$z_t \to s_t$ (—),   $(z_t, z_{t+1}) \to s_{t+1}-s_t$ (- -)", fontsize=13)
     a2.set_title(r"$z_t \to x_t$", fontsize=14)
-    a1.legend(loc="lower left", fontsize=12, frameon=False)
+    a2.legend(loc="upper right", fontsize=12, frameon=False)   # the left panel's dashed PCA line crosses its lower left
     save(fig, out("06-latent-vs-pixel.svg"))
 
 

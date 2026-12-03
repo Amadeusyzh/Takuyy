@@ -36,12 +36,12 @@ Posts 1-5 of this series built the subject from the ground up: model-based RL an
 - *accepted (venue, year)*: the authors or the venue state acceptance, and the proceedings entry was not available on the date stamp;
 - *preprint (arXiv id, month)*: everything else, including technical reports from companies.
 
-Of the 209 records, 125 are published, 54 accepted and 30 preprints.
+Of the 209 records, 123 are published, 51 accepted and 35 preprints.
 
-**How they were checked.** Titles, author lists and first-submission dates were read from the arXiv API. Venue labels come from the proceedings where they were reachable (PMLR volume 306 for ICML 2026, the NeurIPS 2025 proceedings, CVF open access for CVPR 2026 and WACV 2026, DOIs for ACM and RSS papers) and otherwise from the authors' arXiv comment field. Two kinds of check are weaker:
+**How they were checked.** Titles, author lists and first-submission dates were read from the arXiv API. Venue labels come from the proceedings where they were reachable (PMLR volume 306 for ICML 2026, the NeurIPS 2025 proceedings, CVF open access for CVPR 2026 and WACV 2026, DOIs for ACM and RSS papers) and otherwise from the authors' arXiv comment field. Oral and spotlight presentations are mentioned only where the authors' arXiv comment states them. Two kinds of check are weaker:
 
-- ECCV 2026, CoRL 2026, ICRA 2026 and IROS 2026 labels rest on the authors' arXiv comments or camera-ready footers. ICLR 2026 labels were read from a mirror of OpenReview and from DBLP records, because openreview.net was not reachable. Several SIGGRAPH Asia 2026 papers have no registered DOI yet (labelled *accepted*).
-- For LeWorldModel, Fast-WAM and Solaris (NeurIPS 2026) and for Cambrian-S and *Code World Models for General Game Playing* (ICLR 2026), acceptance is not stated on arXiv and rests on the mirror or on search results alone. These are marked "(unconfirmed)" below.
+- ECCV 2026, CoRL 2026, ICRA 2026 and IROS 2026 labels rest on the authors' arXiv comments or camera-ready footers. ICLR 2026 labels rest on the authors' arXiv comments or camera-ready headers where these exist, and otherwise on a mirror of OpenReview checked against DBLP records, because openreview.net was not reachable. Several SIGGRAPH Asia 2026 papers have no registered DOI yet (labelled *accepted*).
+- For LeWorldModel, Fast-WAM and Solaris (NeurIPS 2026) and for Cambrian-S and *Code World Models for General Game Playing* (ICLR 2026), acceptance is not stated on arXiv and rests on the mirror or on search results alone. These are marked "(unconfirmed)" below and counted as preprints in every table and figure.
 
 **Numbers.** Every number is what the authors report in their own setup. Numbers from different papers are not comparable unless the text says they come from one study.
 
@@ -49,45 +49,49 @@ Of the 209 records, 125 are published, 54 accepted and 30 preprints.
 
 ### 2.1 Ten directions
 
-Each paper was given one primary direction. The table also splits the primary count by the kind of venue.
+Each paper was given one main direction. The table also splits the count by the kind of venue (the figure below gives the individual venues).
 
 | Direction | Papers | ML | Vision | Graphics | Robotics | Preprint |
 | --- | --- | --- | --- | --- | --- | --- |
-| Interactive (playable) video world models and control signals | 21 | 9 | 4 | 2 | 0 | 6 |
+| Interactive (playable) video world models and control signals | 21 | 8 | 4 | 2 | 0 | 7 |
 | Memory, long-horizon consistency and drift | 25 | 10 | 8 | 4 | 0 | 3 |
 | Explicit 3D/4D world generation | 30 | 4 | 7 | 18 | 0 | 1 |
-| Latent and JEPA-style world models, model-based RL, planning | 24 | 17 | 1 | 0 | 3 | 3 |
-| Robot learning: world action models, RL in imagination, data engines | 42 | 10 | 1 | 0 | 27 | 4 |
+| Latent and JEPA-style world models, model-based RL, planning | 24 | 16 | 1 | 0 | 3 | 4 |
+| Robot learning: world action models, RL in imagination, data engines | 42 | 9 | 1 | 0 | 27 | 5 |
 | Driving world models | 10 | 4 | 4 | 0 | 1 | 1 |
 | Physics and causal faithfulness | 12 | 1 | 6 | 2 | 1 | 2 |
-| Evaluation and benchmarks | 27 | 12 | 3 | 0 | 3 | 9 |
+| Evaluation and benchmarks | 27 | 11 | 3 | 0 | 3 | 10 |
 | Efficiency, distillation, tokenizers | 4 | 2 | 1 | 1 | 0 | 0 |
-| Theory, interpretability, symbolic and code world models | 9 | 7 | 1 | 0 | 0 | 1 |
+| Theory, interpretability, symbolic and code world models | 9 | 6 | 1 | 0 | 0 | 2 |
 
-<!-- FIGURE PLACEHOLDER: expected file 06-map.svg (directions x venue family, stacked bars) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-map.svg" width="90%" caption="The 204 world-model papers of this survey by direction (rows) and venue family (colours). Look at how little the colours mix: graphics venues hold 18 of the 30 explicit-world papers and none of the latent or robot papers, robotics venues hold 27 of the 42 robot papers, and latent/JEPA work is almost all at ML venues. Memory is the one row shared by ML, vision and graphics. These are papers covered here, not venue statistics." %}
+{% include blog_figure.liquid path="assets/img/blog/world-models/06-year-at-a-glance.svg" localized="true" width="100%" caption="The 204 world-model papers of this survey by venue (rows, grouped by community) and main direction (columns); each paper is counted once. The bars on the right split each venue into published, accepted (not yet in the proceedings on 3 December 2026) and preprint; the bottom rows give each direction's total, and the total including papers where it is a secondary direction. Look at the dark blocks: explicit 3D/4D worlds sit at graphics venues (18 of 30), robot learning at robotics venues (27 of 42, 15 at CoRL 2026 alone), latent and JEPA work at ML venues (16 of 24), and evaluation has the most preprints (10 of 27). Physics is the main direction of only 12 papers but touches 27. The five unconfirmed acceptances are counted as preprints, and the five graphics papers kept as context are left out. These are papers covered here, not venue statistics." %}
 
-Three things stand out. First, **each community works on its own slice**, as the figure shows: a graphics researcher reading only SIGGRAPH sees world models as scene generation, a roboticist reading only CoRL sees policies and simulators. Second, **memory is the shared problem**, the only direction with substantial work at ML, vision and graphics venues at once. Third, **efficiency stopped being a headline**: 4 papers make it their main claim, 11 more report it as a side property. Evaluation has the largest share of preprints (9 of 27), so the measuring instruments are newer than the systems they measure.
+Three things stand out. First, **each community works on its own slice**, as the figure shows: a graphics researcher reading only SIGGRAPH sees world models as scene generation, a roboticist reading only CoRL sees policies and simulators. Second, **memory is shared across communities**: it is the main direction of 10 papers at ML venues, 8 at vision venues and 4 at graphics venues. Interactive video (8, 4 and 2) and explicit worlds (4, 7 and 18) also appear at all three, but each leans to one side. Third, **efficiency stopped being a headline**: 4 papers make it their main claim, and 11 more list it as a secondary direction. Evaluation has the largest share of preprints (10 of 27), so the measuring instruments are newer than the systems they measure.
 
 ### 2.2 Venues
 
 | Venue | Papers covered | Venue | Papers covered |
 | --- | --- | --- | --- |
 | NeurIPS 2025 | 16 | SIGGRAPH Asia 2025 | 5 |
-| ICLR 2026 | 18 | Eurographics 2026 | 2 |
-| ICML 2026 | 19 | SIGGRAPH 2026 | 8 |
-| NeurIPS 2026 | 21 | SIGGRAPH Asia 2026 (incl. ACM TOG) | 17 |
+| ICLR 2026 | 16 | Eurographics 2026 | 2 |
+| ICML 2026 | 19 | SIGGRAPH 2026 | 7 |
+| NeurIPS 2026 | 18 | SIGGRAPH Asia 2026 (incl. 1 Technical Communication) | 13 |
 | TMLR 2026 | 2 | RSS 2026 | 10 |
 | CVPR 2026 (incl. 1 Findings) | 22 | CoRL 2026 | 21 |
 | ECCV 2026 | 12 | ICRA 2026, IROS 2026 | 2 + 2 |
-| AAAI 2026, WACV 2026 | 1 + 1 | arXiv preprints and technical reports | 30 |
+| AAAI 2026, WACV 2026 | 1 + 1 | arXiv preprints and technical reports | 35 |
+
+The table counts the 204 world-model papers. The five graphics papers kept as context are one SIGGRAPH 2026 paper and four SIGGRAPH Asia 2026 papers (three of the five in ACM TOG); two of them, DAGS and S4R, reappear in ideas 9 and 10.
 
 ### 2.3 Timeline
 
-The papers reached arXiv long before their venues. The histogram of first-submission months peaks in December 2025 (22 papers) and February-March 2026 (20 and 17), roughly the submission seasons of CVPR and of ICML, RSS and ECCV. Smaller peaks follow in June 2026 (15) and September-October 2026 (12 and 15), when CoRL, NeurIPS and SIGGRAPH Asia papers were posted.
+The papers reached arXiv long before their venues. Counting the month of each paper's first arXiv version, the year peaks in December 2025 (22 papers), February and March 2026 (20 and 17), June 2026 (15) and October 2026 (14). The status stack in the figure shows the lag: of the 76 covered papers first posted in 2025, 61 are now published, while 60 of the 79 posted since April 2026 are accepted but not yet in proceedings, or still preprints. A reader who follows only proceedings sees much of this work several months after it appeared.
 
-<!-- FIGURE PLACEHOLDER: expected file 06-timeline.svg (arXiv first-submission month, stacked by direction) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-timeline.svg" width="95%" caption="Month of first arXiv submission for the surveyed papers, stacked by direction. Read it as a lag plot: a paper published at ICML 2026 was typically public by February. Notice that robot-learning papers (the largest block) arrive in bursts in February-March, June and October, matching the RSS and CoRL deadlines, while evaluation papers are spread evenly through the year." %}
+{% include blog_figure.liquid path="assets/img/blog/world-models/06-timeline.svg" localized="true" width="100%" caption="Month of the first arXiv version (v1) of the 203 covered papers that have one. Top: stacked by status on 3 December 2026. Bottom: the same papers by main direction, darker cells meaning more papers. Read the top as a lag plot: 61 of the 76 papers first posted in 2025 are now published, while 60 of the 79 posted since April 2026 are accepted but not yet in proceedings, or still preprints. In the bottom panel, robot-learning papers arrive in bursts (5 in December 2025, 6 and 7 in February and March 2026, 8 in June, 6 in October), while evaluation papers are spread over the whole period. December 2026 is incomplete." %}
+
+The second figure picks eighteen landmark works, all discussed in sections 2.4 and 3, and places each at the date of its first arXiv version with its status today.
+
+{% include blog_figure.liquid path="assets/img/blog/world-models/06-landmarks.svg" localized="true" width="100%" caption="Eighteen landmark works of the year by main direction, placed at the date of their first arXiv version. The marker gives the status on 3 December 2026 and the label the venue; oral and spotlight are shown only where the authors' arXiv comment states them. LeWorldModel is shown as a preprint because its NeurIPS 2026 acceptance is unconfirmed. HWM is Hierarchical Planning with Latent World Models, AIM is Action Influence Maximization, and Veo World Simulator is the Gemini Robotics report of section 2.4. Look at the lag between date and venue: the ICML and RSS 2026 papers were public by March 2026, and the newest landmarks (October 2026) are CoRL acceptances or preprints." %}
 
 ### 2.4 Industry systems and preprints in context
 
@@ -95,7 +99,7 @@ Posts 3-5 listed company announcements up to early November 2026 (Genie 4, Cosmo
 
 | System | Organization | arXiv (month) | What the report describes |
 | --- | --- | --- | --- |
-| Cosmos 3 | NVIDIA | [2606.02800](https://arxiv.org/abs/2606.02800) (Jun 2026) | Dual-tower mixture of transformers: a reasoner (text and vision in, text out) and a generator for vision, audio and actions. Post 3 said the internals were not public; they now are. |
+| Cosmos 3 | NVIDIA | [2606.02800](https://arxiv.org/abs/2606.02800) (Jun 2026) | Dual-tower mixture of transformers: a reasoner (text and vision in, text out) and a generator for vision, audio and actions. Posts 2 and 3 had only the announcement; the report gives the architecture. |
 | Interactive World Simulation with Cosmos | NVIDIA | [2611.06627](https://arxiv.org/abs/2611.06627) (Nov 2026) | A post-training recipe (causal training, few-step distillation, stateful streaming) with two modes: predict the result of actions, or render state kept by an external simulator. |
 | Evaluating Gemini Robotics Policies in a Veo World Simulator | Google DeepMind | [2512.10675](https://arxiv.org/abs/2512.10675) (Dec 2025) | Veo post-trained on robot actions, used to evaluate policies in nominal, out-of-distribution and safety scenes. |
 | SIMA 2 | Google DeepMind | [2512.04797](https://arxiv.org/abs/2512.04797) (Dec 2025) | A game-playing agent that also trains inside worlds generated by Genie 3. |
@@ -135,16 +139,17 @@ $$
 
 A **learned read-out** replaces the score by attention: query tokens $q$ attend to memory keys $k\_i$ with weights $\mathrm{softmax}\_i(q^\top k\_i / \sqrt{d})$, and the generator sees only the queries. An **explicit 3D memory** removes retrieval altogether: it renders the stored geometry from $P\_t$, so $\mathcal{C}\_t$ is an image with holes. The three differ in what they can get wrong: a bad score, a bad attention pattern, or bad geometry.
 
+Even the hand-written score matters more than it looks. The figure runs four retrieval rules on a toy revisit in which the camera returns to a room after a detour. Frames chosen by nearest camera pose saw on average 19% of the surface points that memory must supply; frustum overlap computed from poses alone, ignoring walls, 57%; the visibility score above, with occlusion, 80%; and a greedy rule that picks the frames jointly to cover the needed surface, all of them. Top-$K$ by a per-frame score can return near-duplicates of one good frame (three adjacent frames in the query shown), which is why AnchorWeave (below) retrieves by coverage. Both 3D rules assume the stored geometry is right, the assumption that a memory built from generated frames breaks (idea 7).
+
+{% include blog_figure.liquid path="assets/img/blog/world-models/06-memory-retrieval.svg" localized="true" width="100%" caption="Which past frames should a memory retrieve? A NumPy toy: a camera walks 349 frames through two rooms (dotted path) and comes back to the doorway looking into the left room. The yellow points with a dark rim are what memory must supply: visible now, seen by an earlier frame, but not by the 6 frames in context. Each rule retrieves 3 earlier frames (pins show position and viewing direction). Nearest camera poses return frames that were close to the camera, and frustum overlap computed from poses alone returns frames whose view cone crossed the wall; the two rules that use visibility with occlusion find the frames that actually saw the left room. Bottom: over all 66 revisits, the share of needed points that the retrieved frames saw, on average 0.19, 0.57, 0.80 and 1.00. The two 3D rules use the toy's true geometry, so they are upper bounds for a 3D memory whose geometry is right." %}
+
 - **PERSIST** (Garcin et al., published, ICML 2026, [arXiv:2603.03482](https://arxiv.org/abs/2603.03482)) simulates a latent 3D scene and renders guidance frames from it. It tracks dynamics outside the agent's view, but needs ground-truth 3D supervision and keeps a finite region.
 - **Spatia** (Zhao et al., published, CVPR 2026, [arXiv:2512.15716](https://arxiv.org/abs/2512.15716)) keeps a static point cloud and updates it by running SLAM on its own generated frames ([3D-vision post 6]({{ '/blog/2026/3d-vision-06-visual-slam/' | relative_url }})). **OctWorld** (Lv et al., published, ECCV 2026, [arXiv:2609.03919](https://arxiv.org/abs/2609.03919)) fuses generated RGB-D into a sparse octree TSDF; the authors report 23.47 dB reprojection PSNR against 19.89 dB for a point-cloud cache. **Persistent Planar Memory** (He et al., accepted, NeurIPS 2026, [arXiv:2610.23795](https://arxiv.org/abs/2610.23795)) stores oriented planes with 7 parameters each, about 5 MB per scene according to the authors.
 - **AnchorWeave** (Wang et al., published, ECCV 2026, [arXiv:2602.14941](https://arxiv.org/abs/2602.14941)) argues the opposite: fusing everything into one global reconstruction bakes in misalignment, so it keeps many local memories and retrieves by coverage. The authors add that residual errors are still written into memory and may accumulate.
 - **MemLearner** (Yu et al., published, ECCV 2026, [arXiv:2606.31734](https://arxiv.org/abs/2606.31734)) learns the read-out inside the video transformer. **GIM-World** (Wei et al., accepted, SIGGRAPH Asia 2026, [arXiv:2606.02436](https://arxiv.org/abs/2606.02436)) compresses history into a fixed number of tokens and distills geometry into them during training.
 - **ReMind** (Xu et al., accepted, NeurIPS 2026, [arXiv:2605.25333](https://arxiv.org/abs/2605.25333)) targets what post 3 called persistent dynamic state: things that keep changing while unobserved. The authors report gains for short occlusions and darkness, and state that their long-gap sweep is a negative result.
 
-<!-- FIGURE PLACEHOLDER: expected file 06-memory-design-space.svg (memory systems: implicit->explicit vs static->dynamic) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-memory-design-space.svg" width="90%" caption="The memory systems of this survey placed by what they store (horizontal: from stored frames and tokens to explicit 3D structure) and by what they can remember (vertical: static scene only, or content that changes while unseen). Marker shape separates memories built from ground-truth or real views from memories built from the model's own frames. Look at the upper right: almost nothing is explicit, dynamic and self-built at the same time." %}
-
-**Connection.** The empty corner of the figure is the open problem, and authors document it themselves. OctWorld and Spatia remember static content only; **WorldCanvas** (Wang et al., accepted, SIGGRAPH Asia 2026, [arXiv:2512.16924](https://arxiv.org/abs/2512.16924)) shows a cup being filled whose water level has not risen when the camera comes back; LingBot-World 2.0's report calls its world "persistent in appearance but not in identity".
+**Connection.** Sort these systems by what they store (frames, tokens or explicit 3D), by what they remember (a static scene, or content that changes while unseen) and by where the memory comes from (ground truth or the model's own frames), and one combination is missing: none of them is explicit, dynamic and self-built at once. PERSIST follows off-screen dynamics but learns its 3D state with ground-truth supervision; ReMind handles dynamic state inside the model's cache; Spatia, OctWorld and Persistent Planar Memory build explicit memory from their own frames but keep the static scene, and OctWorld's and Persistent Planar Memory's authors name dynamic memory as the next step. Other authors document the same gap. **WorldCanvas** (Wang et al., accepted, SIGGRAPH Asia 2026, [arXiv:2512.16924](https://arxiv.org/abs/2512.16924)) shows a cup being filled whose water level has not risen when the camera comes back; LingBot-World 2.0's report calls its world "persistent in appearance but not in identity".
 
 ### 3.3 Explicit 3D and 4D world generation
 
@@ -169,10 +174,14 @@ $$
 \qquad \hat z_t = E(x_t).
 $$
 
+Why predict in a latent space instead of reconstructing pixels? The figure shows the mechanism in a linear toy. Each frame holds an agent that moves smoothly and, next to it, a patch of noise that is redrawn every frame. A reconstruction objective (PCA, the optimal linear autoencoder) spends its four dimensions on whatever has the most pixel variance; a prediction objective (CCA between consecutive frames, the optimum of a linear JEPA whose regularizer $R$ whitens the code) keeps what is predictable. Once the noise has more than about twice the agent's pixel variance, PCA's code starts to lose the agent, and from about six times it has lost it; CCA keeps it at every level, at the price of explaining almost none of the pixels.
+
+{% include blog_figure.liquid path="assets/img/blog/world-models/06-latent-vs-pixel.svg" width="100%" caption="Reconstruct, or predict? A linear NumPy toy. Each frame shows an agent (a blob at position $s\_t$ that moves smoothly) next to a screen of noise redrawn every frame; the top row shows three distractor strengths ($\sigma\_d^2/\sigma\_s^2$ is its pixel variance relative to the agent's). Both encoders have 4 dimensions: PCA minimizes reconstruction error, while CCA between consecutive frames maximizes predictability under a whitening constraint, the optimum of a linear JEPA. Bottom left: a nearest-neighbour probe recovers the position (solid) and the displacement (dashed) from the code. PCA keeps the agent while the distractor's variance is below about twice the agent's, degrades at 2.7-3.6 times (R² 0.89, 0.84) and loses it beyond 6 times (R² about -0.1); CCA keeps 0.99 at every level. Bottom right, the price: CCA's code explains less and less of the pixels (R² from 0.50 to 0.01). The toy shows the mechanism, not the size of the effect in real models." %}
+
 Planning then searches for actions whose predicted latent ends close to a goal latent, $\min\_{a\_{1:H}} \lVert \hat z\_{t+H} - E(x\_g) \rVert$. The loss asks only that predictions be close to encodings. The planner additionally assumes that **Euclidean distance in the latent space reflects how many actions separate two states**, and nothing in the loss enforces that.
 
 - **LeWorldModel** (Maes et al., preprint, March 2026, [arXiv:2603.19312](https://arxiv.org/abs/2603.19312); NeurIPS 2026 unconfirmed) uses $H = 1$ and SIGReg for $R$ (post 5's update): two loss terms, no EMA teacher, about 15M parameters. **When Does LeJEPA Learn a World Model?** (Klindt et al., accepted, NeurIPS 2026, [arXiv:2605.26379](https://arxiv.org/abs/2605.26379)) proves that this objective linearly recovers the true latent variables under stationary additive-noise dynamics, at the population optimum.
-- **Hierarchical Planning with Latent World Models** (Zhang et al., accepted, CoRL 2026, [arXiv:2604.03208](https://arxiv.org/abs/2604.03208)) trains predictors at several time scales in one latent space; the slow model's predictions become subgoals for the fast one. The authors report 70% success on real pick-and-place from one goal image against 0% for single-level planning.
+- **Hierarchical Planning with Latent World Models** (HWM; Zhang et al., accepted, CoRL 2026, [arXiv:2604.03208](https://arxiv.org/abs/2604.03208)) trains predictors at several time scales in one latent space; the slow model's predictions become subgoals for the fast one. The authors report 70% success on real pick-and-place from one goal image against 0% for single-level planning.
 - **RC-aux** (Li et al., accepted, NeurIPS 2026, [arXiv:2605.07278](https://arxiv.org/abs/2605.07278)) names the gap in its title, "predictive but not plannable", and adds reachability supervision.
 - **DRILL** (Kang et al., accepted, NeurIPS 2026, [arXiv:2610.30814](https://arxiv.org/abs/2610.30814)) changes the target itself: train the world model for the return of the policy improved inside it. The authors report better policies from a model with 17% higher next-frame error.
 - **The Surprising Difficulty of Search in Model-Based RL** (Chang et al., published, ICML 2026, [arXiv:2601.21306](https://arxiv.org/abs/2601.21306)) reports that search can hurt even with a perfect dynamics model, because value functions overestimate on states that search visits.
@@ -189,18 +198,15 @@ Planning then searches for actions whose predicted latent ends close to a goal l
 - **RISE** (Yang et al., published, RSS 2026, [arXiv:2602.11075](https://arxiv.org/abs/2602.11075)) does on-policy RL for a vision-language-action model entirely in imagination, with a dynamics model and a separate progress-value model.
 - **Interactive World Simulator** (Wang et al., published, RSS 2026, [arXiv:2603.08546](https://arxiv.org/abs/2603.08546)) lets a person teleoperate *inside* the learned model. The authors report that imitation policies trained on this data match policies trained on the same amount of real data, with one model per task at 128x128.
 - **SuperMimic** (Liao et al., accepted, CoRL 2026 oral, [arXiv:2610.28480](https://arxiv.org/abs/2610.28480)) fits one differentiable neural model of humanoid dynamics from simulator logs and trains the tracking policy through it; the authors report matching a tracker trained for 7 days on 128 GPUs in 3 hours on one GPU.
-- **Action Influence Maximization** (Bateman et al., accepted, CoRL 2026, [arXiv:2610.27387](https://arxiv.org/abs/2610.27387)) explains why video models trained on demonstrations ignore actions: the expert's action is predictable from the state, so the data cannot teach what other actions would do. It proves that a dataset's action influence upper-bounds that of any model trained on it.
+- **Action Influence Maximization** (AIM; Bateman et al., accepted, CoRL 2026, [arXiv:2610.27387](https://arxiv.org/abs/2610.27387)) explains why video models trained on demonstrations ignore actions: the expert's action is predictable from the state, so the data cannot teach what other actions would do. It proves that a dataset's action influence upper-bounds that of any model trained on it.
 
-<!-- FIGURE PLACEHOLDER: expected file 06-wam-latency.svg (how much video is generated at test time vs reported latency) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-wam-latency.svg" width="85%" caption="World action models ordered by how much future video they generate at test time (none, latent subgoals, partial denoising, full video) against the latency each paper reports (log scale). The values come from different robots, chunk lengths and GPUs, so read only the order of magnitude: full imagine-then-act is in seconds, video-free inference is around 0.1-0.4 s." %}
-
-**Connection.** The dispute in the figure is post 1's trade-off: imagine at decision time (PlaNet, MuZero) or use the model only for training (Dreamer). **AVIC** (Yu et al., accepted, NeurIPS 2026, [arXiv:2602.08236](https://arxiv.org/abs/2602.08236)) decides per query whether to imagine and reports that indiscriminate imagination can lower accuracy. For the policies themselves, see [embodied-AI post 5]({{ '/blog/2026/embodied-ai-05-vision-language-action-models/' | relative_url }}).
+**Connection.** The latencies the authors report span more than an order of magnitude: about 5 s per action chunk for imagine-then-act planning (Cosmos Policy), against 84 ms with one denoising step (TAPESTRY) and 190 ms without test-time generation (Fast-WAM). They come from different robots, chunk lengths and GPUs, so only the order of magnitude is comparable. The dispute is post 1's trade-off: imagine at decision time (PlaNet, MuZero) or use the model only for training (Dreamer). **AVIC** (Yu et al., accepted, NeurIPS 2026, [arXiv:2602.08236](https://arxiv.org/abs/2602.08236)) decides per query whether to imagine and reports that indiscriminate imagination can lower accuracy. For the policies themselves, see [embodied-AI post 5]({{ '/blog/2026/embodied-ai-05-vision-language-action-models/' | relative_url }}).
 
 ### 3.6 Driving
 
 **What changed.** Driving models predict structure before pixels, and their benchmarks are the most mature.
 
-- **WorldLens** (Liang et al., published, CVPR 2026 oral, [arXiv:2512.10958](https://arxiv.org/abs/2512.10958)) scores driving world models on generation, reconstruction, action following, downstream tasks and human preference (24 dimensions). The authors find that no model is good on all axes.
+- **WorldLens** (Liang et al., published, CVPR 2026 oral, [arXiv:2512.10958](https://arxiv.org/abs/2512.10958)) scores driving world models on five aspects: generation, reconstruction, action following, downstream tasks and human preference. The authors find that no model is good on all of them.
 - **GenieDrive** (Yang et al., published, CVPR 2026, [arXiv:2512.12751](https://arxiv.org/abs/2512.12751)) forecasts 4D occupancy under the controls first and renders video from it.
 - **DreamStream** (Leng et al., accepted, CoRL 2026, [arXiv:2609.26792](https://arxiv.org/abs/2609.26792)) pairs a traffic simulator with a distilled video model and proposes FD-$\pi$, a Fréchet distance over the scene features of public driving policies, because FID misranks simulators.
 - **UNIVERSE** (Liu et al., accepted, NeurIPS 2026, [arXiv:2607.05133](https://arxiv.org/abs/2607.05133)) is the driving version of the Fast-WAM question: the authors report trajectory-only inference 4.3x faster than coupled video-action rollout at comparable accuracy.
@@ -230,10 +236,7 @@ Planning then searches for actions whose predicted latent ends close to a goal l
 
 The most consequential dispute is about **world models as policy evaluators**. The standard evidence is a correlation between success rates in the model and on the robot.
 
-<!-- FIGURE PLACEHOLDER: expected file 06-evaluator-trust.svg (reported agreement of world-model policy evaluators, by setup) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-evaluator-trust.svg" width="88%" caption="Agreement between policy success in a simulator or world model and on the real robot, as each paper reports it. Filled markers are single-lab or single-platform studies run by the model's authors; hollow markers are independent studies on diverse scenes. The values use different policies, tasks and statistics and are not comparable point by point. The pattern to see: the high correlations are all in-lab, and the two independent studies report misranking or little statistical value." %}
-
-In-lab studies report high agreement: $r = 0.78$ for **WorldGym** (Quevedo et al., published, ICLR 2026, [arXiv:2506.00613](https://arxiv.org/abs/2506.00613)), about 0.9 for **dWorldEval** (Li et al., published, ICML 2026, [arXiv:2604.22152](https://arxiv.org/abs/2604.22152)), 0.995 for **DreamDojo** (Gao et al., published, ICML 2026, [arXiv:2602.06949](https://arxiv.org/abs/2602.06949)), whose authors add that simulated success is often higher than real. Two independent studies disagree. **PolaRiS** (Jain et al., published, RSS 2026, [arXiv:2512.16881](https://arxiv.org/abs/2512.16881)) reaches $r = 0.83$ with Gaussian-splat reconstructions inside a physics simulator and reports that an open video world model misranks the same policies. **AnyRank** (Badithela et al., accepted, CoRL 2026, [arXiv:2610.14603](https://arxiv.org/abs/2610.14603)) treats rollouts as a prior for sequential hardware testing and reports that a world model whose ranking correlates at $r = 0.89$ changed the number of required hardware trials only slightly (204 against 195).
+In-lab studies report high agreement: $r = 0.78$ for **WorldGym** (Quevedo et al., published, ICLR 2026, [arXiv:2506.00613](https://arxiv.org/abs/2506.00613)), about 0.9 for **dWorldEval** (Li et al., published, ICML 2026, [PMLR](https://proceedings.mlr.press/v306/li26hi.html), [arXiv:2604.22152](https://arxiv.org/abs/2604.22152)), 0.995 for **DreamDojo** (Gao et al., published, ICML 2026, [arXiv:2602.06949](https://arxiv.org/abs/2602.06949)), whose authors add that simulated success is often higher than real. Two independent studies disagree. **PolaRiS** (Jain et al., published, RSS 2026, [arXiv:2512.16881](https://arxiv.org/abs/2512.16881)) reaches $r = 0.83$ with Gaussian-splat reconstructions inside a physics simulator and reports that an open video world model misranks the same policies. **AnyRank** (Badithela et al., accepted, CoRL 2026, [arXiv:2610.14603](https://arxiv.org/abs/2610.14603)) treats rollouts as a prior for sequential hardware testing and reports that a world model whose ranking correlates at $r = 0.89$ changed the number of required hardware trials only slightly (204 against 195).
 
 How can $r = 0.89$ be worth so little? A toy calculation shows one way. Suppose success depends on policy skill and task difficulty, and compare a world model with an evaluator that never sees the policy at all.
 
@@ -264,7 +267,7 @@ print(f"lift over the null: {(r_wm - r_null) / (1 - r_null):.2f}")
 print(f"r within tasks (task means removed): world model {r(centre(wm), centre(real)):.2f}")
 ```
 
-```
+```text
 aggregate r: world model 0.90, action-blind null 0.78
 lift over the null: 0.55
 r within tasks (task means removed): world model 0.75
@@ -277,7 +280,7 @@ In this toy, an evaluator that ignores the policy reaches $r = 0.78$, because mo
 **What changed.** Real-time generation is now reported by at least ten systems in this survey, and the papers in this direction study its side effects.
 
 - **Self Forcing** (Huang et al., published, NeurIPS 2025 spotlight, [arXiv:2506.08009](https://arxiv.org/abs/2506.08009)), which post 2 covered as a preprint, is the base recipe: train the causal few-step model on its own rollouts with a distribution-matching loss.
-- **BAgger** (Po et al., published, CVPR 2026, [arXiv:2512.12080](https://arxiv.org/abs/2512.12080)) avoids distillation: it rolls the model out, *reverses* the drifted rollouts to get trajectories that lead back to real frames, and trains on those. **Stable Video Infinity** (Li et al., published, ICLR 2026 oral, [arXiv:2510.09212](https://arxiv.org/abs/2510.09212)) recycles the model's own errors into its inputs.
+- **BAgger** (Po et al., published, CVPR 2026, [arXiv:2512.12080](https://arxiv.org/abs/2512.12080)) avoids distillation: it rolls the model out, *reverses* the drifted rollouts to get trajectories that lead back to real frames, and trains on those. **Stable Video Infinity** (Li et al., published, ICLR 2026, [arXiv:2510.09212](https://arxiv.org/abs/2510.09212)) recycles the model's own errors into its inputs.
 - **Uncertainty DMD** (Duan et al., accepted, SIGGRAPH Asia 2026, [arXiv:2609.11265](https://arxiv.org/abs/2609.11265)) diagnoses a cost: few-step distillation maps different noise to nearly the same first chunk, and the cache propagates that collapse.
 - **DeltaTok** (Kerssies et al., published, CVPR 2026, [arXiv:2604.04913](https://arxiv.org/abs/2604.04913)) encodes the *difference* between consecutive frames' features as one token; the authors report a 1,024x token reduction at 512x512.
 
@@ -300,7 +303,7 @@ In this toy, an evaluator that ignores the policy reaches $r = 0.78$, because mo
 
 | Trend | Supporting work | What limits it |
 | --- | --- | --- |
-| T1. Memory became explicit and geometry-grounded | PERSIST, Spatia, OctWorld, Persistent Planar Memory, GIM-World | Mostly static content; errors are written back (AnchorWeave, Spatia) |
+| T1. Memory became explicit and geometry-grounded | PERSIST, Spatia, OctWorld, Persistent Planar Memory, GIM-World | Mostly static content; errors are written back into the memory (AnchorWeave) |
 | T2. Drift is fought by training on the model's own rollouts and by RL post-training | Self Forcing, BAgger, Stable Video Infinity, WorldCompass | No trusted drift metric to use as reward (WorldCompass) |
 | T3. State moves out of the pixels | Matrix-Game 4.0, Cosmos interactive, Lyra 2.0, GenieDrive, PAN 2 | Pose-free pixel memory still competes (Infinite-World, WorldPlay) |
 | T4. Video generators became policies | Cosmos Policy, mimic-video, DreamZero, TAPESTRY | Test-time imagination may be unnecessary (Fast-WAM) or harmful (AVIC) |
@@ -323,17 +326,24 @@ $$
 
 Teacher forcing minimizes $\varepsilon$ only. It never shows the model its own outputs, so nothing constrains $L$, and for $L > 1$ the bound grows exponentially with the horizon. Training on the model's own rollouts (Self Forcing, BAgger, error recycling) does something different: it teaches $\hat f$ to map slightly wrong states back towards right ones, which is a reduction of $L$ on the states that matter. With $L < 1$ the error saturates at $\varepsilon / (1 - L)$ instead of growing.
 
-<!-- FIGURE PLACEHOLDER: expected file 06-rollout-error.svg (e_k for several L and epsilon, bound and toy rollout) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-rollout-error.svg" width="85%" caption="Rollout error $e\_k$ against the number of autoregressive steps $k$ for the same one-step error $\varepsilon$ and three values of the Lipschitz constant $L$ (log vertical axis). For $L > 1$ the error grows exponentially; for $L = 1$ linearly; for $L < 1$ it levels off at $\varepsilon / (1 - L)$ (dashed). Halving $\varepsilon$ shifts a curve down by a constant; changing $L$ changes its shape. That is why the 2026 drift papers train on rollouts instead of only lowering the one-step loss." %}
+The figure runs the argument on a toy video model: a bump moves around a ring of 48 pixels, a small network predicts the next frame, and every generated frame receives a little sampling noise. Teacher forcing has the smallest one-step error (0.004, against 0.030 and 0.081 for two models trained with noise added to their context), yet its rollouts leave the set of valid frames within a few steps: the median distance to the nearest valid frame is 0.54 at step 10 and 84 at step 200. Noise augmentation, the cheapest way to show a model imperfect inputs during training, keeps the frames at the noise floor. It is not free: with the larger noise ($\sigma = 0.2$) the frames stay clean but the bump falls behind, by 0.52 rad at step 60 and 1.78 rad at step 200. Both failures are rollout error in the sense of the bound, but a metric that only checks whether frames look valid sees the first and misses the second.
 
-Post 2's update ran this comparison as a toy; the bound explains its curves. It also shows what RL post-training adds: a reward on the *whole* rollout can penalize $e\_k$ directly, but only if a metric for it exists. **WorldCompass** (Wang et al., published, ICML 2026, [arXiv:2602.09022](https://arxiv.org/abs/2602.09022)) applies RL post-training to WorldPlay and states the obstacle: no reliable metric for visual drift and spatial-memory retention exists, so the reward cannot penalize them (idea 2).
+{% include blog_figure.liquid path="assets/img/blog/world-models/06-drift.svg" width="100%" caption="Two kinds of drift in a toy video model (NumPy). Each frame is a bump on a ring of 48 pixels that moves at a state-dependent speed; a residual MLP predicts the next frame and is rolled out for 200 steps, with a little sampling noise added to every generated frame. TF is trained on clean context (teacher forcing), NA with Gaussian noise of scale σ added to the context (noise augmentation). Top: one rollout, true bump position dashed. Bottom left: distance to the nearest valid frame (median and quartiles of 200 rollouts, log scale). Teacher forcing has the smallest one-step error (0.004 against 0.030 and 0.081) yet leaves the set of valid frames at once (median 0.54 at step 10, 84 at step 200), while both noise-augmented models stay at the noise floor. Bottom right: error of the state the frames show. With σ = 0.2 the frames stay clean but the bump falls behind (0.52 rad at step 60, 1.78 at step 200, nearly all of it a systematic lag); σ = 0.05 keeps it at 0.06 rad at step 60. Noise augmentation removes off-manifold drift; too much of it trades it for on-manifold drift." %}
+
+Post 2's update compared teacher forcing with training on the model's own rollouts in a similar toy; the bound explains both toys. It also shows what RL post-training adds: a reward on the *whole* rollout can penalize $e\_k$ directly, but only if a metric for it exists. **WorldCompass** (Wang et al., published, ICML 2026, [arXiv:2602.09022](https://arxiv.org/abs/2602.09022)) applies RL post-training to WorldPlay and states the obstacle: no reliable metric for visual drift and spatial-memory retention exists, so the reward cannot penalize them (idea 2).
 
 ### 4.3 Where the state lives
 
-T3 is the trend a graphics reader should watch most closely. Post 4 drew a line between pixel models and explicit 3D; in 2026 the line became a spectrum.
+T3 is the trend a graphics reader should watch most closely. Post 4 drew a line between pixel models and explicit 3D; in 2026 the line became a spectrum. The table orders the systems of this survey by where they keep the world state, from the frames themselves to an engine.
 
-<!-- FIGURE PLACEHOLDER: expected file 06-state-spectrum.svg (spectrum from pixels-only to engine/simulator-held state) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-state-spectrum.svg" width="95%" caption="Where the world state is kept, from left (only in the pixel context of a video model) to right (in an engine or simulator, with the network used as a renderer). In between: retrieved frames, learned memory tokens, 3D structure built from the model's own frames, and a generated 3D proxy. Each surveyed system is placed once. Moving right buys persistence and exact rules; moving left buys open-ended content that nobody modelled by hand." %}
+| Where the state is kept | Systems in this survey | What it buys, what it costs |
+| --- | --- | --- |
+| A compressed history of frames, no geometry | Infinite-World (pose-free hierarchical memory) | Works on real video without poses; nothing guarantees geometric consistency |
+| Past frames, retrieved by a hand-written rule | WorldPlay (reconstituted context), AnchorWeave (local memories, coverage), Lyra 2.0 (per-frame geometry used only for retrieval) | Revisits of a static scene; the rule decides what is remembered |
+| Memory tokens read by learned attention | MemLearner, GIM-World (fixed token budget, geometry distilled in training) | No hand-written rule; what is read is hard to inspect, and the capacity of a fixed budget is untested (idea 6) |
+| Explicit 3D built from the model's own frames | Spatia (point cloud, SLAM), OctWorld (octree TSDF), Persistent Planar Memory (planes) | Persistence by construction for static content; generation errors are written in (idea 7) |
+| A structured state predicted before the pixels | PERSIST (latent 3D scene), GenieDrive (4D occupancy), PAN 2 (state as structured text) | The state can be checked and edited; it needs supervision or a schema |
+| An engine or simulator; the network only renders | Matrix-Game 4.0, the second mode of Interactive World Simulation with Cosmos | Exact rules and state; only what the engine or simulator models can exist |
 
 At the right end, the video model is a neural renderer and the hard questions are engine questions: what proxy to send, at what level of detail, how to keep appearance temporally stable. At the left end, the model has to keep state it cannot see (section 3.2).
 
@@ -344,16 +354,13 @@ Post 5 listed eight open problems. Here is what the year did to each.
 | Post 5 problem | Status in December 2026 |
 | --- | --- |
 | 1. Memory and persistence | Sharper: static revisits improved; **dynamic off-screen state**, **memory built from generated frames**, and **hour-scale horizons** are open and documented by the authors themselves. |
-| 2. Physical grounding | Solvers in the loop work for chosen materials. Contact, small objects and deformables are named as failures by at least a dozen robot papers. Physics is not yet measured separately from visual quality. |
+| 2. Physical grounding | Solvers in the loop work for chosen materials. Contact, small objects and deformables are named as limitations by authors across the survey, in robot-learning, evaluation and physics papers alike. Physics is not yet measured separately from visual quality. |
 | 3. Shared action interface | Now has a data bound: action influence in the dataset caps controllability. |
-| 4. Uncertainty | First benchmark (CaliBench) and still no method. Requested as future work by RISE, AnyRank and others. |
+| 4. Uncertainty | First benchmark (CaliBench) and still no method. Requested as future work by RISE (uncertainty-aware imagination) and Schrödinger's Navigator (uncertainty-calibrated imagination; idea 7). |
 | 5. Prediction target | Direct evidence that prediction quality and planning quality separate (RC-aux, DRILL). No agreed decision-aware objective. |
 | 6. Evaluation that predicts usefulness | From a gap to a disagreement: in-lab correlations against independent misranking. |
-| 7. Efficiency | Largely met for flat-screen streaming. Open for closed-loop robot control and for high-resolution, low-latency display. |
+| 7. Efficiency | Real-time streaming is reported by at least ten systems (section 3.9). Open: latency for closed-loop robot control (section 3.5), and the loss of diversity that few-step distillation causes (idea 8). |
 | 8. Multi-agent worlds | First models (ActionParty, Solaris, LingBot-World 2.0), all without shared persistent state. |
-
-<!-- FIGURE PLACEHOLDER: expected file 06-open-problems.svg (open problem x direction matrix) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-open-problems.svg" width="92%" caption="How many surveyed papers name each open problem as a limitation (rows), split by the paper's direction (columns). Darker cells mean more papers. Look for rows that are dark across several columns: dynamic off-screen state and contact-rich physics are admitted by papers from four or more directions, which makes them shared problems and good targets." %}
 
 Several published results disagree outright, and each disagreement is a research opportunity:
 
@@ -363,9 +370,6 @@ Several published results disagree outright, and each disagreement is a research
 4. **Data or architecture for long horizons.** GameVerse and Action Influence Maximization say data; WorldPlay and Infinite-World build mechanisms.
 5. **Does prediction imply a world model?** Provable recovery under assumptions against Keplerian shortcuts, unsound chess models and below-chance state reading.
 
-<!-- FIGURE PLACEHOLDER: expected file 06-negative-findings.svg (negative evaluation findings vs their reference levels) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-negative-findings.svg" width="88%" caption="Negative findings of 2026 benchmarks, each bar next to its own reference level (chance, human agreement, or the short-video score). The bars are in different units and from different papers; compare each bar only with its own reference mark. The Flip Test's best model is below chance, and ICAT's strongest system shows the documented consequence of a risky action in under a quarter of cases." %}
-
 ## 6. Ten ideas worth pushing
 
 ### How these were selected
@@ -374,10 +378,9 @@ The ideas were drafted from the open-problem map, reviewed twice against arXiv, 
 
 A caveat on novelty: prior work was checked on arXiv only. OpenReview-only submissions and literature outside arXiv were not searched, so run that search before committing to any of these.
 
-The ideas lean towards measurement, deliberately. Section 5 showed that the field's disagreements are about what the numbers mean, and a clean measurement is something a small group can contribute next to large labs. They are ordered from cheapest to most involved.
+The ideas lean towards measurement, deliberately. Section 5 showed that the field's disagreements are about what the numbers mean, and a clean measurement is something a small group can contribute next to large labs. They are ordered as the selection ranked them: three cheap measurement ideas first (1-3), then the statistics idea with the highest impact (4), data and memory (5-6), 3D state and calibration (7-8), and two graphics-facing studies (9-10). The figure places them by feasibility and impact.
 
-<!-- FIGURE PLACEHOLDER: expected file 06-ideas-map.svg (ten ideas vs open problems / directions, with novelty-evidence-feasibility-impact scores) -->
-{% include blog_figure.liquid path="assets/img/blog/world-models/06-ideas-map.svg" width="95%" caption="The ten ideas (rows) against the open problems they address (columns), with each idea's self-assessed scores for novelty, evidence, feasibility and impact on a 1-5 scale at the right. The scores are the selection panel's judgement, not measurements. Look at the feasibility column: ideas 1-3 are inference-only and score highest; idea 4 has the highest impact and the hardest data requirement." %}
+{% include blog_figure.liquid path="assets/img/blog/world-models/06-ideas-map.svg" localized="true" width="100%" caption="The ten ideas placed by the feasibility and impact scores of the selection (1-5). Colour gives the novelty score and circle area the number of distinct papers the selection weighed as evidence or closest prior work (the text names the main ones); the table lists all four scores. The scores are the judgement of the selection process, not measurements. Read it by column and row: ideas 1-3 are the only ones with feasibility 4, idea 4 is the only one with impact 5 and the only evidence score of 5, and five ideas share one cell (feasibility 3, impact 4)." %}
 
 ### Idea 1. Geometric floors: how much of a camera-controlled model's score does reprojecting the last frame earn?
 
@@ -439,7 +442,7 @@ for dynamic in (False, True):
           f"{lift(22, c, 35):.2f} over copy and {lift(22, w, 35):.2f} over warp")
 ```
 
-```
+```text
 dynamic=False: copy 13.0 dB, warp 22.0 dB; a model at 22 dB has lift 0.41 over copy and -0.00 over warp
 dynamic=True: copy 10.9 dB, warp 11.9 dB; a model at 22 dB has lift 0.46 over copy and 0.44 over warp
 ```
@@ -528,6 +531,10 @@ $$
 I(s_t, a_t) = \big\lVert g(s_t) - \phi(s_{t+1}) \big\rVert^2 - \big\lVert h(s_t, a_t) - \phi(s_{t+1}) \big\rVert^2 .
 $$
 
+The figure shows why this quantity predicts controllability, in a linear toy. Expert episodes steer towards a goal, so the action is almost a function of the state. With weight decay, which stands in for the implicit regularization of real models, a model fitted to expert data alone predicts nearly the same next state whatever the action; ten random episodes repair it, but only while they are a sizeable share of the data. The influence estimate in the figure is the Gaussian form of the gap above (half the log ratio of the held-out residual covariances without and with the action, which equals $I(a; s' \mid s)$ for linear-Gaussian data), and it is computed before any model is trained.
+
+{% include blog_figure.liquid path="assets/img/blog/world-models/06-action-influence.svg" width="100%" caption="Why controllability depends on the data (NumPy toy with a linear world model s' = A s + B a). Expert episodes steer almost deterministically toward a goal g (grey paths), so the action is nearly a function of the state; random episodes vary the action independently. Left: from the black state, eight commanded actions lead to the arrow tips. A model fitted with weight decay ($\lambda = 10^{-3}$) on 100 expert episodes predicts almost the same next state whatever the action (orange); adding 10 random episodes fixes it (purple rings). Top right: counterfactual action-following error (median and quartiles of 10 runs). Without weight decay, expert data alone eventually identifies B (0.28 at 10 episodes, 0.005 at 30 000); with it, expert-only models ignore the action at every size (about 1.1), and the same 10 random episodes help only while they are a sizable share of the data (0.02 at 10 expert episodes, 0.97 at 30 000). Bottom right: the action influence of each dataset, an estimate of the information the action carries about the next state given the current one, computed before any training: 0.24 nats for expert data, falling from 3.75 to 0.31 as expert data dilutes the random episodes. The regularized error curves move opposite to it." %}
+
 Validate on simulated mixtures of expert, noisy-expert and random-play data in known proportions. Then audit two public datasets by scene, task phase (reach, contact, transport) and action dimension, and compare five subsets at equal size and steps: full, random, state-matched random, top-influence, expert-only.
 
 **First experiment (5 weeks, 2-4 GPUs).** Simulated mixtures first; then the audit from precomputed features and the five-subset comparison with a small open model.
@@ -562,7 +569,7 @@ and recall accuracy against the prior-only floor converts to bits retained. Swee
 
 **Pitch.** A world model that lifts its own frames into a 3D store writes invented geometry next to observed geometry and then conditions on both. Test, against scans, whether any uncertainty signal ranks the wrong elements first: an expensive one (disagreement among sampled completions) against two free ones (distance from the observed frustum, the reconstructor's own confidence).
 
-**Evidence.** AnchorWeave and Spatia (section 3.2) both describe errors being written into memory. Lyra 2.0 uses geometry for retrieval routing only because fused geometry is unreliable. *Schrödinger's Navigator* (He et al., accepted, CoRL 2026, [arXiv:2512.21201](https://arxiv.org/abs/2512.21201)) plans over an ensemble of imagined 3D futures and names calibrated imagination as future work. CaliBench shows that sample diversity of video models is not a calibrated distribution, so sample disagreement must be tested, not assumed.
+**Evidence.** AnchorWeave's authors argue that fused reconstructions such as Spatia's bake misalignment into memory, and state that residual errors can still be written into their own local memories (section 3.2). Lyra 2.0 keeps per-frame geometry but uses it only to route information, leaving appearance to the generative prior. The 3D retrieval rules in the toy of section 3.2 work only because the toy's geometry is exact. *Schrödinger's Navigator* (He et al., accepted, CoRL 2026, [arXiv:2512.21201](https://arxiv.org/abs/2512.21201)) plans over an ensemble of imagined 3D futures and names calibrated imagination as future work. CaliBench shows that sample diversity of video models is not a calibrated distribution, so sample disagreement must be tested, not assumed.
 
 **Gap and closest work.** World-delta ([arXiv:2611.25802](https://arxiv.org/abs/2611.25802), preprint, November 2026) already separates observation-supported content from provisional hypotheses in incremental 3D scene generation, so that split is taken. Its abstract reports no calibration test against scans, and it integrates new real images, not a video model's own frames. FoundationCov ([arXiv:2611.39478](https://arxiv.org/abs/2611.39478), preprint) adds covariances to feed-forward geometry models: a candidate free signal.
 
@@ -653,7 +660,7 @@ Thirteen candidates were not selected. The instructive ones were pre-empted: a s
 **Resources.**
 
 - Proceedings to browse by keyword "world model": [ICML 2026 (PMLR 306)](https://proceedings.mlr.press/v306/), [CVPR 2026 open access](https://openaccess.thecvf.com/CVPR2026?day=all), [NeurIPS 2025 proceedings](https://proceedings.neurips.cc/paper_files/paper/2025), [RSS proceedings](https://www.roboticsproceedings.org/).
-- The arXiv API ([export.arxiv.org](https://export.arxiv.org/api/query?search_query=all:%22world+model%22&max_results=5)) returns titles, authors and the comment field where authors state acceptance. The statuses in this post were built from it.
+- The arXiv API ([export.arxiv.org](https://export.arxiv.org/api/query?search_query=all:%22world+model%22&max_results=5)) returns titles, authors and the comment field where authors state acceptance. The statuses in this post start from it and were checked against the proceedings above where a paper appears in them.
 - This blog's reading list for the series, `docs/reading-lists/world-models.md` in the site repository.
 
 **Try it.** The XPBD cloth demo on this site's home page ([Interactive Lab]({{ '/' | relative_url }}#lab)) is the valid-versus-stretchy control of idea 3: a stiff cloth keeps marked distances at or below their rest length, a compliant one does not. The Gaussian World demo next to it is a small explicit world of the kind idea 9 lifts walkthroughs into.
@@ -671,7 +678,7 @@ Thirteen candidates were not selected. The instructive ones were pre-empted: a s
 | OctWorld: Long-Range World-Consistent Video Generation with Octree-Based 3D Mapping (Lv et al.) | ECCV | 2026 | [arXiv:2609.03919](https://arxiv.org/abs/2609.03919) | Adaptive octree TSDF memory |
 | AnchorWeave: World-Consistent Video Generation with Retrieved Local Spatial Memories (Wang et al.) | ECCV | 2026 | [arXiv:2602.14941](https://arxiv.org/abs/2602.14941) | Local memories instead of one fused reconstruction |
 | MemLearner: Learning to Query Context memory for Video World Models (Yu et al.) | ECCV | 2026 | [arXiv:2606.31734](https://arxiv.org/abs/2606.31734) | Learned memory read-out |
-| Teaching Video Generators to Remember (ReMind, Xu et al.) | NeurIPS (accepted) | 2026 | [arXiv:2605.25333](https://arxiv.org/abs/2605.25333) | Dynamic state that evolves out of sight |
+| Teaching Video Generators to Remember: Eliciting Dynamic Memory for Out-of-Sight State Evolution (ReMind, Xu et al.) | NeurIPS (accepted) | 2026 | [arXiv:2605.25333](https://arxiv.org/abs/2605.25333) | Dynamic state that evolves out of sight |
 | Lyra 2.0: Explorable Generative 3D Worlds (Shen et al.) | SIGGRAPH Asia (accepted) | 2026 | [arXiv:2604.13036](https://arxiv.org/abs/2604.13036) | Long walkthroughs lifted to 3D; geometry for routing only |
 | WorldGen: From Text to Traversable and Interactive 3D Worlds (Wang et al.) | CVPR | 2026 | [arXiv:2511.16825](https://arxiv.org/abs/2511.16825) | Navmesh-conditioned, engine-ready scene generation |
 | Scaling Sim-to-Real VLA Reinforcement Learning with Generative 3D Worlds (Choi et al.) | CoRL (accepted) | 2026 | [arXiv:2603.18532](https://arxiv.org/abs/2603.18532) | First measured training value of generated 3D worlds |
@@ -684,10 +691,10 @@ Thirteen candidates were not selected. The instructive ones were pre-empted: a s
 | RISE: Self-Improving Robot Policy with Compositional World Model (Yang et al.) | RSS | 2026 | [arXiv:2602.11075](https://arxiv.org/abs/2602.11075) | On-policy RL for a VLA in imagination |
 | Interactive World Simulator for Robot Policy Training and Evaluation (Wang et al.) | RSS | 2026 | [arXiv:2603.08546](https://arxiv.org/abs/2603.08546) | Teleoperation inside a learned model |
 | Training Controllable World Models via Action Influence Maximization (Bateman et al.) | CoRL (accepted) | 2026 | [arXiv:2610.27387](https://arxiv.org/abs/2610.27387) | Data bound on controllability |
-| DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos (Gao et al.) | ICML (spotlight) | 2026 | [arXiv:2602.06949](https://arxiv.org/abs/2602.06949) | Human-video pretraining; in-lab policy evaluation |
+| DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos (Gao et al.) | ICML | 2026 | [arXiv:2602.06949](https://arxiv.org/abs/2602.06949) | Human-video pretraining; in-lab policy evaluation |
 | PolaRiS: Scalable Real-to-Sim Evaluations for Generalist Robot Policies (Jain et al.) | RSS | 2026 | [arXiv:2512.16881](https://arxiv.org/abs/2512.16881) | Independent test of evaluators on diverse scenes |
 | AnyRank: Reliable Anytime Policy Ranking via Sequential Testing (Badithela et al.) | CoRL (accepted) | 2026 | [arXiv:2610.14603](https://arxiv.org/abs/2610.14603) | Rollouts as a prior, hardware trials as the verdict |
-| WorldLens: Full-Spectrum Evaluations of Driving World Models in Real World (Liang et al.) | CVPR (oral) | 2026 | [arXiv:2512.10958](https://arxiv.org/abs/2512.10958) | 24-dimension driving benchmark |
+| WorldLens: Full-Spectrum Evaluations of Driving World Models in Real World (Liang et al.) | CVPR (oral) | 2026 | [arXiv:2512.10958](https://arxiv.org/abs/2512.10958) | Five-aspect driving benchmark; no model wins on all |
 | Inference-time Physics Alignment of Video Generative Models with Latent World Models (WMReward, Yuan et al.) | CVPR | 2026 | [arXiv:2601.10553](https://arxiv.org/abs/2601.10553) | A JEPA as physics critic for pixel generators |
 | CaliBench: Are the Stochastic Dynamics of Video World Models Physically Calibrated? (Sadeghi et al.) | TMLR | 2026 | [arXiv:2608.16829](https://arxiv.org/abs/2608.16829) | First calibration test of outcome distributions |
 | The Flip Test: Video World Models Fail to Learn the World State (Luo et al.) | preprint | 2026 | [arXiv:2611.19822](https://arxiv.org/abs/2611.19822) | Minimal pairs for world state |
