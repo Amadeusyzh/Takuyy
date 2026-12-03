@@ -8,17 +8,19 @@ assets/img/blog/paper-digest/02-*.svg:
   02-overview_{en,zh,ja}.svg  entries per category, split by status (accepted / preprint) and open code
   02-timeline.svg             first-submission dates across the window, one lane per category
   02-cg-matrix.svg            papers x {representation, rendering, geometry, simulation, animation, interaction}
-  02-corotated-kink.svg       entry 5: the kink and the removable 0/0 of 2D fixed corotated elasticity
-  02-texture-footprint.svg    entry 10: pixel footprints on a ground plane and the three sampler values of AF-NTC
-  02-olat-relighting.svg      entry 16: relighting a Lambertian sphere as a weighted sum of OLAT bases
-  02-rank-calibration.svg     entry 28: rank histograms and the 2/(N+1) rule (toy Monte Carlo, not the paper's data)
-  02-gaussian-overlap.svg     entry 33: Gaussian overlap integrals as an orientation-aware collision cost (toy)
+  02-corotated-kink.svg       entry 4: the kink and the removable 0/0 of 2D fixed corotated elasticity
+  02-texture-footprint.svg    entry 11: pixel footprints on a ground plane and the three sampler values of AF-NTC
+  02-olat-relighting.svg      entry 15: relighting a Lambertian sphere as a weighted sum of OLAT bases
+  02-rank-calibration.svg     entry 27: rank histograms and the 2/(N+1) rule (toy Monte Carlo, not the paper's data)
+  02-contact-gradients.svg    entry 34: exact but noisy per-sample gradients through stiff contact, and clipping
+                              relative to the batch median (1-D toy of my own, not the paper's engine or data)
 
 It also writes assets/js/widgets/paper-digest-explorer-02.js, the data of this issue's explorer (the shared
 explorer code is assets/js/widgets/paper-digest-explorer.js; embed with widget name "paper-digest-explorer-02").
 
 Everything in the deep-dive figures is computed with NumPy from the formulas in the post. The only number taken
 from a paper is the 28-61% band in 02-rank-calibration, reported by the DriveOddsBench authors and labelled as such.
+The contact-gradient toy takes about half a minute (it differentiates 15 batches of 65,536 rollouts of 1,200 steps).
 """
 import datetime as dt
 import json
@@ -150,7 +152,7 @@ def fig_timeline():
     save(fig, OUT / "02-timeline.svg")
 
 
-# ---------------------------------------------------------------- 4. corotated elasticity (entry 5)
+# ---------------------------------------------------------------- 4. corotated elasticity (entry 4)
 def nearest_rotation_2d(F):
     """Polar rotation of a 2x2 matrix; undefined (atan2(0, 0)) when a + d = c - b = 0."""
     a, b, c, d = F.ravel()
@@ -248,7 +250,7 @@ def fig_corotated():
     save(fig, OUT / "02-corotated-kink.svg")
 
 
-# ---------------------------------------------------------------- 5. texture footprints (entry 10)
+# ---------------------------------------------------------------- 5. texture footprints (entry 11)
 FP_W, FP_H, FP_VFOV = 1920, 1080, np.radians(60.0)
 FP_F = (FP_H / 2) / np.tan(FP_VFOV / 2)
 FP_CAM_H, FP_PITCH, FP_TEXEL = 1.6, np.radians(10.0), 0.01  # metres; 1 texel = 1 cm
@@ -284,12 +286,18 @@ def lod_aniso(smax, smin, max_aniso=16):
 def fig_footprint():
     y_hor = FP_H / 2 - FP_F * np.tan(FP_PITCH)
     cols = {960: C["z"], 1800: C["b"]}
-    # numbers for the record
-    for py in (1070, 700, 560, 545):
-        for px in cols:
-            M, m, th, d = footprint(px, py)
-            print(f"   footprint: pixel ({px},{py}) d={d:5.1f} m  {M:6.2f} x {m:5.2f} texels  aspect {M / m:5.1f}"
-                  f"  LOD iso {np.log2(M):5.2f} aniso {lod_aniso(M, m):5.2f}  theta {th:5.1f}")
+    # numbers for the record: the pixel of each column that sees the ground 9 m and 12 m away, and where the
+    # aspect ratio passes 16 (beyond it the gap between the two levels stays at log2(16) = 4)
+    for px in cols:
+        py = np.linspace(1079.5, y_hor + 4, 20000)
+        M, m, th, d = footprint(np.full_like(py, px), py)
+        for d0 in (9.0, 12.0):
+            i = int(np.argmin(np.abs(d - d0)))
+            print(f"   footprint: x={px} d={d[i]:5.2f} m  {M[i]:6.2f} x {m[i]:5.2f} texels  aspect {M[i] / m[i]:5.2f}"
+                  f"  LOD iso {np.log2(M[i]):5.2f} aniso {lod_aniso(M[i], m[i]):5.2f}"
+                  f"  gap {np.log2(M[i]) - lod_aniso(M[i], m[i]):4.2f}  theta {th[i]:5.1f}")
+        i16 = int(np.argmax(M / m >= 16))
+        print(f"   footprint: x={px} aspect passes 16 at d={d[i16]:5.2f} m (theta {th[i16]:5.1f})")
 
     fig = plt.figure(figsize=(10, 6.0))
     gs = GridSpec(3, 2, figure=fig, width_ratios=[1.3, 1.0], hspace=0.22, wspace=0.32)
@@ -347,9 +355,9 @@ def fig_footprint():
         a2.plot(d, M / m, color=col, lw=2.6)
         a3.plot(d, th, color=col, lw=2.6)
     a1.text(4.2, 5.6, r"$\log_2\sigma_{\max}$", fontsize=13, ha="center")
-    a1.text(40, -0.9, r"$\log_2\sigma_{\min}$", fontsize=13, ha="center")
+    a1.text(62, -4.0, r"$\log_2\max(\sigma_{\min},\,\sigma_{\max}/16)$", fontsize=12, ha="right", va="bottom")
     a1.set_ylabel("LOD", fontsize=14)
-    a1.set_ylim(-3.2, 9.5)
+    a1.set_ylim(-4.2, 9.5)
     a2.axhline(16, color=C["gray"], ls=":", lw=1.6)
     a2.text(2.05, 17.5, "16", fontsize=12, color=C["gray"], va="bottom")
     a2.set_yscale("log", base=2)
@@ -371,7 +379,7 @@ def fig_footprint():
     save(fig, OUT / "02-texture-footprint.svg")
 
 
-# ---------------------------------------------------------------- 6. OLAT relighting (entry 16)
+# ---------------------------------------------------------------- 6. OLAT relighting (entry 15)
 def fibonacci_sphere(n):
     i = np.arange(n) + 0.5
     z = 1 - 2 * i / n
@@ -457,7 +465,8 @@ def fig_olat():
     a_err.loglog(Ks, 100 * errs, "o-", color=C["a"], lw=2.4, ms=6)
     for K in (16, 64, 256):
         e = 100 * errs[list(Ks).index(K)]
-        a_err.annotate(f"{e:.1f}%", (K, e), (K * 1.25, e * 1.45), fontsize=12.5, color=C["a"])
+        a_err.annotate(f"{e:.1f}%" if e >= 1 else f"{e:.2f}%", (K, e), (K * 1.25, e * 1.45), fontsize=12.5,
+                       color=C["a"])
     a_err.set_xlabel("$K$")
     a_err.set_ylabel(r"$\|I_K-I\|\,/\,\|I\|$ (%)", fontsize=13)
     a_err.set_xticks([4, 16, 64, 256, 1024])
@@ -487,7 +496,7 @@ def fig_olat():
     save(fig, OUT / "02-olat-relighting.svg")
 
 
-# ---------------------------------------------------------------- 7. rank calibration (entry 28, toy)
+# ---------------------------------------------------------------- 7. rank calibration (entry 27, toy)
 def norm_cdf(x):
     return 0.5 * (1 + np.vectorize(math.erf)(np.asarray(x) / math.sqrt(2)))
 
@@ -551,78 +560,171 @@ def fig_rank():
     save(fig, OUT / "02-rank-calibration.svg")
 
 
-# ---------------------------------------------------------------- 8. Gaussian overlap (entry 33, toy)
-def overlap(a, A, b, B):
-    """Integral over the plane of two peak-one Gaussian kernels exp(-x^T C^-1 x / 2) centred at a and b."""
-    S, d = A + B, a - b
-    k = 2 * np.pi * np.sqrt(np.linalg.det(A) * np.linalg.det(B) / np.linalg.det(S))
-    return k * np.exp(-0.5 * d @ np.linalg.solve(S, d))
+# ---------------------------------------------------------------- 8. contact gradients (entry 34, toy)
+# A 1-D toy of my own, not NablaPO's engine, tasks or data: a ball of mass 1 starts at height h0 ~ U(0.3, 1.5) m
+# with launch speed v0 = a + b*h0, a two-parameter "policy" theta = (a, b). The ground is a Hunt-Crossley contact,
+# f = max(0, k*d*(1 - 0.1*v)) with penetration d = -y, continuous at contact onset. Semi-implicit Euler with
+# dt = 1 ms over T = 1.2 s; the loss of one sample is (y_T - 0.8)^2. Per-sample gradients come from forward-mode
+# sensitivities through all 1,200 steps, so they are the exact gradients of the discrete simulator.
+CG_G, CG_DT, CG_ALPHA, CG_T, CG_YSTAR = 9.81, 1e-3, 0.1, 1.2, 0.8
+CG_THETA = np.array([1.0, 0.5])
+CG_KS = (1e3, 1e4, 1e5)  # ground stiffness, N/m
+CG_COL = {1e3: C["y"], 1e4: C["b"], 1e5: C["x"]}
+CG_BATCH = (16, 64, 256, 1024)
 
 
-def rot(t):
-    c, s = np.cos(t), np.sin(t)
-    return np.array([[c, -s], [s, c]])
+def ball_rollout(h0, v0, k, dt=CG_DT):
+    """Final height y_T and its exact derivative dy_T/dv0 (forward-mode sensitivities through every step)."""
+    y, v = np.array(h0, float), np.array(v0, float)
+    dy, dv = np.zeros_like(y), np.ones_like(y)
+    for _ in range(int(round(CG_T / dt))):
+        d = -y
+        c = k * (1 - CG_ALPHA * v)
+        raw = c * d
+        on = (d > 0) & (raw > 0)
+        f = np.where(on, raw, 0.0) - CG_G
+        df = np.where(on, -c * dy - (k * CG_ALPHA) * d * dv, 0.0)  # d(raw) = c*dd - k*alpha*d*dv, dd = -dy
+        v = v + dt * f
+        dv = dv + dt * df
+        y = y + dt * v
+        dy = dy + dt * dv
+    return y, dy
 
 
-def kernel(P, m, Cov):
-    d = P - m
-    return np.exp(-0.5 * np.einsum("...i,ij,...j->...", d, np.linalg.inv(Cov), d))
+def per_sample_grads(theta, h0, k):
+    """Exact per-sample gradients of (y_T - 0.8)^2 with respect to theta = (a, b), and the losses."""
+    yT, dyT = ball_rollout(h0, theta[0] + theta[1] * h0, k)
+    r = yT - CG_YSTAR
+    gv = 2 * r * dyT
+    return np.stack([gv, gv * h0], 1), r ** 2
 
 
-def fig_overlap():
-    obstacle = np.diag([0.25 ** 2, 0.25 ** 2])
-    centres = [np.array([0.0, 0.45]), np.array([0.0, -0.45])]
-    robot = lambda deg: rot(np.radians(deg)) @ np.diag([0.5 ** 2, 0.08 ** 2]) @ rot(np.radians(deg)).T  # noqa: E731
-    cost = lambda Cov: sum(overlap(np.zeros(2), Cov, c, obstacle) for c in centres)  # noqa: E731
-    # check the closed form against brute-force quadrature on a grid
-    xs = np.linspace(-4, 4, 801)
-    P = np.stack(np.meshgrid(xs, xs), -1)
-    dA = (xs[1] - xs[0]) ** 2
-    for deg in (0, 30, 90):
-        quad = sum(np.sum(kernel(P, np.zeros(2), robot(deg)) * kernel(P, c, obstacle)) * dA for c in centres)
-        assert abs(quad - cost(robot(deg))) < 1e-9, (deg, quad, cost(robot(deg)))
-    iso = cost(np.diag([0.5 ** 2, 0.5 ** 2]))
-    marks = {0: C["y"], 45: C["b"], 90: C["x"]}
-    print("   overlap:", {d: round(cost(robot(d)), 4) for d in marks}, "round sigma=0.5:", round(iso, 4))
+def clip_to_median(g, kappa):
+    """Scale every per-sample gradient whose norm exceeds kappa times the batch median down to that norm."""
+    nrm = np.linalg.norm(g, axis=1)
+    return g * np.minimum(1.0, kappa * np.median(nrm) / np.maximum(nrm, 1e-12))[:, None]
 
-    fig, (a0, a1) = plt.subplots(1, 2, figsize=(10, 4.6), gridspec_kw=dict(width_ratios=[1.0, 1.15], wspace=0.3))
-    g = np.linspace(-1.1, 1.1, 441)
-    G = np.stack(np.meshgrid(g, g), -1)
-    field = sum(kernel(G, c, obstacle) for c in centres)
-    a0.imshow(field, extent=(-1.1, 1.1, -1.1, 1.1), origin="lower", cmap="Greys", vmin=0, vmax=1.6, alpha=0.85)
-    for c in centres:
-        a0.add_patch(Circle(c, 0.25, fill=False, ec=C["dark"], lw=1.8))
-    a0.add_patch(Circle((0, 0), 0.5, fill=False, ec=C["gray"], lw=1.8, ls="--"))
-    for deg, col in marks.items():
-        a0.add_patch(Ellipse((0, 0), 1.0, 0.16, angle=deg, fc=col, ec="white", alpha=0.85, lw=1.0))
-    a0.annotate("", (0.62, -0.62), (0.36, -0.36), arrowprops=dict(arrowstyle="<-", color=C["gray"], lw=1.4))
-    a0.text(0.64, -0.72, "$r=0.5$", color=C["gray"], fontsize=13)
-    a0.text(0.3, 0.83, r"$\sigma=0.25$", fontsize=13, color=C["dark"])
-    a0.set_xlim(-1.1, 1.1)
-    a0.set_ylim(-1.1, 1.1)
-    a0.set_aspect("equal")
-    a0.set_xticks([-1, 0, 1])
-    a0.set_yticks([-1, -0.45, 0, 0.45, 1])
-    a0.tick_params(labelsize=12)
-    a0.grid(False)
-    panel_label(a0, "(a)")
-    th = np.linspace(0, 180, 361)
-    cs = np.array([cost(robot(d)) for d in th])
-    a1.axhline(iso, color=C["gray"], ls="--", lw=1.8)
-    a1.text(178, iso - 0.012, rf"$\Sigma_r=0.5^2 I$: {iso:.3f}", color=C["gray"], fontsize=13, ha="right", va="top")
-    a1.plot(th, cs, color=C["a"], lw=2.8)
-    for deg, col in marks.items():
-        v = cost(robot(deg))
-        a1.plot(deg, v, "o", color=col, ms=10, mec="white", mew=1.2, zorder=4)
-        dx, ha = {0: (4, "left"), 45: (-4, "right"), 90: (0, "center")}[deg]
-        a1.text(deg + dx, v + 0.016, f"{v:.3f}", color=col, fontsize=13, ha=ha, va="bottom")
-    a1.set_xlim(0, 180)
-    a1.set_xticks([0, 45, 90, 135, 180])
-    a1.set_ylim(0, 0.5)
-    a1.set_xlabel(r"$\theta$ (°)")
-    a1.set_ylabel(r"$\sum_m\int g_r\,g_m\,dx$")
+
+def mean_loss(theta, h0, k):
+    return np.mean((ball_rollout(h0, theta[0] + theta[1] * h0, k)[0] - CG_YSTAR) ** 2)
+
+
+def fd_reference(theta, h0, k, h=1e-2):
+    """Central finite differences of the mean loss over all heights (common random numbers)."""
+    g = []
+    for i in range(2):
+        e = np.zeros(2)
+        e[i] = h
+        g.append((mean_loss(theta + e, h0, k) - mean_loss(theta - e, h0, k)) / (2 * h))
+    return np.array(g)
+
+
+def angle_deg(u, v):
+    c = u @ v / (np.linalg.norm(u) * np.linalg.norm(v) + 1e-300)
+    return float(np.degrees(np.arccos(np.clip(c, -1, 1))))
+
+
+def fig_contact_gradients():
+    # (a) per-sample loss against v0 for h0 = 1 m, with a quadratic fit
+    v0 = np.linspace(1.40, 1.60, 4001)
+    ripple = {}
+    for k in (1e3, 1e5):
+        yT, dy = ball_rollout(np.full_like(v0, 1.0), v0, k)
+        loss, slope = (yT - CG_YSTAR) ** 2, 2 * (yT - CG_YSTAR) * dy
+        fit = np.polyfit(v0, loss, 2)
+        ripple[k] = (loss, np.polyval(fit, v0))
+        print(f"   contact (a) k={k:.0e}: residual max {np.abs(loss - ripple[k][1]).max():.2e}, exact slope median "
+              f"|.| {np.median(np.abs(slope)):.3g}, sign changes {int(np.sum(np.diff(np.sign(slope)) != 0))}, "
+              f"fit slope at 1.5 {np.polyval(np.polyder(fit), 1.5):.3g}")
+    # (b), (c): 65,536 heights per stiffness; the random stream follows the prototype the post quotes
+    rng = np.random.default_rng(0)
+    norms, angles = {}, {}
+    for k in CG_KS:
+        h0 = rng.uniform(0.3, 1.5, 65536)
+        g, _ = per_sample_grads(CG_THETA, h0, k)
+        ref = fd_reference(CG_THETA, h0, k)
+        nrm = np.linalg.norm(g, axis=1)
+        norms[k] = nrm
+        snr = np.linalg.norm(ref) / np.sqrt(np.trace(np.cov(g.T)))
+        print(f"   contact (b) k={k:.0e}: |g| median {np.median(nrm):.3g} p99 {np.quantile(nrm, 0.99):.3g}, "
+              f"P(|g| > 3 med) {np.mean(nrm > 3 * np.median(nrm)):.3f}, SNR {snr:.4f} (B for SNR 1: {1 / snr ** 2:.0f}), "
+              f"pathwise mean vs FD reference {angle_deg(g.mean(0), ref):.2f} deg")
+        for kappa in (1.0, 3.0, 10.0):
+            gc = clip_to_median(g, kappa).mean(0)
+            print(f"      clipped mean of all samples, kappa={kappa:g}: {angle_deg(gc, ref):6.1f} deg from the reference,"
+                  f" {np.linalg.norm(gc) / np.linalg.norm(ref):.2f} x its norm")
+        res = {}
+        for B in CG_BATCH:
+            am, a1, a3 = [], [], []
+            for _ in range(1000):
+                gb = g[rng.integers(0, len(h0), B)]
+                am.append(angle_deg(gb.mean(0), ref))
+                a1.append(angle_deg(clip_to_median(gb, 1.0).mean(0), ref))
+                a3.append(angle_deg(clip_to_median(gb, 3.0).mean(0), ref))
+            res[B] = (np.median(am), np.median(a1), np.median(a3))
+        angles[k] = res
+        print("      median angle mean / kappa=1 / kappa=3 by B:",
+              {B: tuple(round(float(x), 1) for x in r) for B, r in res.items()})
+
+    fig = plt.figure(figsize=(10, 8.4))
+    gs = GridSpec(2, 2, figure=fig, height_ratios=[1.0, 1.25], hspace=0.42, wspace=0.34)
+    a0 = fig.add_subplot(gs[0, :])
+    for k in (1e3, 1e5):
+        loss, trend = ripple[k]
+        a0.plot(v0, loss, color=CG_COL[k], lw=1.8, label=rf"$k=10^{{{int(np.log10(k))}}}$")
+        a0.plot(v0, trend, color=C["dark"], lw=1.6, ls="--")
+    a0.plot([], [], color=C["dark"], lw=1.6, ls="--", label=r"$p_2(v_0)$")
+    a0.set_xlim(1.40, 1.60)
+    a0.set_xticks([1.40, 1.45, 1.50, 1.55, 1.60])
+    a0.set_xlabel(r"$v_0$ (m/s),   $h_0=1$ m")
+    a0.set_ylabel(r"$\ell=(y_T-0.8)^2$")
+    a0.legend(loc="upper right", fontsize=13, frameon=False, ncol=3, handlelength=1.6, columnspacing=1.2)
+    a0.set_ylim(0.06, 0.2)
+    panel_label(a0, "(a)", x=-0.01)
+    # (b) complementary CDF of the per-sample gradient norms, with the clipping thresholds
+    a1 = fig.add_subplot(gs[1, 0])
+    for k in CG_KS:
+        x = np.sort(norms[k])
+        ccdf = 1.0 - np.arange(len(x)) / len(x)
+        a1.loglog(x, ccdf, color=CG_COL[k], lw=2.4, label=rf"$k=10^{{{int(np.log10(k))}}}$")
+        med = np.median(x)
+        for kappa, mk in ((1, "o"), (3, "^")):
+            a1.plot(kappa * med, np.mean(x > kappa * med), mk, color=CG_COL[k], ms=9, mec="white", mew=1.2, zorder=4)
+    a1.plot([], [], "o", color=C["gray"], ms=8, label=r"$\kappa=1$")
+    a1.plot([], [], "^", color=C["gray"], ms=8, label=r"$\kappa=3$")
+    a1.set_xlim(1e-3, 1e3)
+    a1.set_ylim(1e-5, 1.5)
+    a1.set_xticks([1e-2, 1e0, 1e2])
+    a1.set_xlabel(r"$\| g_i \|$")
+    a1.set_ylabel(r"$P(\| g \| > x)$")
+    a1.legend(loc="lower left", fontsize=12, frameon=False, handlelength=1.2, labelspacing=0.3)
     panel_label(a1, "(b)")
-    save(fig, OUT / "02-gaussian-overlap.svg")
+    # (c) median angle between a batch gradient and the reference, against batch size
+    a2 = fig.add_subplot(gs[1, 1])
+    Bs = np.array(CG_BATCH)
+    styles = [("-", "o"), ("--", "s"), (":", "^")]
+    for k, which in ((1e5, (0, 1, 2)), (1e3, (0, 1))):
+        for j in which:
+            ls, mk = styles[j]
+            a2.plot(Bs, [angles[k][B][j] for B in CG_BATCH], ls=ls, marker=mk, color=CG_COL[k], lw=2.2, ms=7)
+    for j, lab in enumerate((r"$\bar g$", r"$\bar g_{\kappa=1}$", r"$\bar g_{\kappa=3}$")):
+        ls, mk = styles[j]
+        a2.plot([], [], ls=ls, marker=mk, color=C["dark"], lw=2.0, ms=7, label=lab)
+    a2.text(1024 * 1.12, angles[1e5][1024][0], r"$10^5$", color=CG_COL[1e5], fontsize=13, va="center")
+    a2.text(1024 * 1.12, (angles[1e3][1024][0] + angles[1e3][1024][1]) / 2, r"$10^3$", color=CG_COL[1e3], fontsize=13,
+            va="center")
+    a2.set_xscale("log", base=2)
+    a2.set_xticks(list(CG_BATCH))
+    a2.set_xticklabels([str(B) for B in CG_BATCH])
+    a2.set_xlim(12, 1700)
+    a2.set_ylim(-5, 112)
+    a2.set_yticks([0, 30, 60, 90])
+    a2.set_xlabel("$B$")
+    a2.set_ylabel(r"$\angle(\hat g_B,\,\nabla_\theta\,\mathbb{E}\,\ell)$ (°)")
+    a2.legend(loc="upper right", fontsize=12, frameon=False, ncol=3, handlelength=2.0, columnspacing=0.8,
+              bbox_to_anchor=(1.0, 1.02))
+    panel_label(a2, "(c)")
+    save(fig, OUT / "02-contact-gradients.svg")
 
 
 # ---------------------------------------------------------------- 9. explorer data (assets/js/widgets)
@@ -680,5 +782,5 @@ if __name__ == "__main__":
     fig_footprint()
     fig_olat()
     fig_rank()
-    fig_overlap()
+    fig_contact_gradients()
     write_explorer_data()
