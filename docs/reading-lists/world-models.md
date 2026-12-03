@@ -259,7 +259,7 @@
 
 ## 2026 年回顾（世界模型系列第 6 篇，截至 2026 年 12 月 3 日）
 
-对应第 6 篇“World models in 2026”。只收本年度的顶会 / 期刊论文和少数关键预印本；上面 2025-2026 小节已列出的不再重复（WorldPlay、Self Forcing、World-in-World、LeWorldModel、Fast-WAM 等）。状态说明：会议名 = 已进入论文集或期刊；“已接收”= 作者在 arXiv 注释、论文页脚或官方项目页声明已被接收，但截至 2026 年 12 月 3 日论文集尚未出版；“预印本（年-月）”= 只有 arXiv 版本，括号内为首个版本的月份。口头报告只在作者的 arXiv 注释写明时标出。LeWorldModel 与 Fast-WAM 的 NeurIPS 2026 录用信息只见于 OpenReview 镜像和搜索结果，未能在 openreview.net 或 neurips.cc 核实，仍按预印本处理。所有条目已于 2026 年 12 月对照 arXiv 页面以及 PMLR、CVF、RSS 论文集或作者声明核实。★ = 推荐优先阅读。
+对应第 6 篇“World models in 2026”。只收本年度的顶会 / 期刊论文和少数关键预印本；上面 2025-2026 小节已列出的不再重复（WorldPlay、Self Forcing、World-in-World、LeWorldModel、Fast-WAM 等）。状态说明：会议名 = 已进入论文集或期刊；“已接收”= 作者在 arXiv 注释、论文页脚或官方项目页声明已被接收，但截至 2026 年 12 月 3 日论文集尚未出版；“预印本（年-月）”= 只有 arXiv 版本，括号内为首个版本的月份。口头报告只在作者的 arXiv 注释写明时标出。LeWorldModel 与 Fast-WAM 的 NeurIPS 2026 录用信息只见于 OpenReview 镜像和搜索结果，未能在 openreview.net 或 neurips.cc 核实，仍按预印本处理。所有条目已于 2026 年 12 月对照 arXiv 页面以及 PMLR、CVF、RSS 论文集或作者声明核实；Stable Video Infinity 与 Cosmos Policy 的 ICLR 2026 标签依据 OpenReview 镜像，并与 DBLP / Semantic Scholar 交叉核对（openreview.net 无法访问）。★ = 推荐优先阅读。
 
 ### 交互式视频世界模型与记忆（第 6 篇 3.1-3.2 节）
 
