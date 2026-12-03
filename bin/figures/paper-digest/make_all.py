@@ -4,7 +4,8 @@
 
 Runs every script named paper_digest_NN.py in this folder (one per issue). Each script reads its
 curated data from data/NN-papers.json and writes SVGs to assets/img/blog/paper-digest/NN-*.svg.
-Needs numpy and matplotlib only; the whole run takes a few seconds.
+Needs numpy and matplotlib only; the whole run takes about half a minute (most of it is the contact-gradient
+toy of issue 02).
 """
 import os
 import pathlib
