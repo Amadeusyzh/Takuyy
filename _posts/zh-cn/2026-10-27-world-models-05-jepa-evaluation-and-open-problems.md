@@ -14,7 +14,7 @@ related_posts: false
 
 ## 为什么重要
 
-[第 3 篇]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})和[第 4 篇]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})讨论的是*生成*式世界模型：生成像素、token 或显式的 3D 场景。作为本系列的最后一篇，本文考察最有力的反方立场：智能体的世界模型应当**在抽象表示空间中进行预测**，而永远不必重建每一个像素。这正是 Yann LeCun 提出的联合嵌入预测架构（joint-embedding predictive architecture, JEPA）背后的思想。接着我们会追问这个领域的每位研究者都必须回答的问题：**我们如何知道一个世界模型是好的？** 最后，我们讨论开放问题，并为下一个系列——具身智能（embodied AI）——搭好桥梁。
+[第 3 篇]({{ '/blog/2026/world-models-03-video-world-simulators/' | relative_url }})和[第 4 篇]({{ '/blog/2026/world-models-04-3d-and-4d-world-generation/' | relative_url }})讨论的是*生成*式世界模型：生成像素、token 或显式的 3D 场景。作为本系列教程部分的最后一篇，本文考察最有力的反方立场：智能体的世界模型应当**在抽象表示空间中进行预测**，而永远不必重建每一个像素。这正是 Yann LeCun 提出的联合嵌入预测架构（joint-embedding predictive architecture, JEPA）背后的思想。接着我们会追问这个领域的每位研究者都必须回答的问题：**我们如何知道一个世界模型是好的？** 最后，我们讨论开放问题，并为下一个系列——具身智能（embodied AI）——搭好桥梁。
 
 ## 前置知识
 
@@ -304,7 +304,7 @@ print("delta PSNR (model that ignores actions):",
 
 ## 2025–2026 年进展（截至 2026 年 11 月）
 
-本节补充 2025 年年中至 2026 年 11 月初的 JEPA 与评测工作，并附上一份标注清楚的公开主张清单。所有工作都已在 2026 年 11 月对照其 arXiv 页面或官方文章核实。“预印本”指尚未在会议或期刊发表。时间线小部件（筛选“JEPA”和“评测”）列出了所有条目。
+本节补充 2025 年年中至 2026 年 11 月初的 JEPA 与评测工作，并附上一份标注清楚的公开主张清单。所有工作都已在 2026 年 11 月对照其 arXiv 页面或官方文章核实。“预印本”指尚未在会议或期刊发表。时间线小部件（筛选“JEPA”和“评测”）列出了所有条目。各条目的发表状态已于 2026 年 12 月 3 日重新核对。
 
 {% include widget.liquid name="world-models-timeline" height="560" caption="动手试试：用“JEPA”和“评测”按钮查看本篇的条目；点击圆点查看摘要、状态和链接。注意 2026 年评测论文的集中出现：基准大约比它们所衡量的系统晚一年到来。" %}
 
@@ -313,7 +313,7 @@ print("delta PSNR (model that ignores actions):",
 - **V-JEPA 2.1**（Mur-Labadia et al.，预印本，[arXiv:2603.14482](https://arxiv.org/abs/2603.14482)，2026 年 3 月）针对 V-JEPA 2 的一个已知弱点：它的特征擅长全局理解，但在*稠密*的逐位置任务上较弱。解决办法是加入稠密预测损失，并在图像和视频上联合训练。论文报告了更好的稠密特征，以及从 1B 到 2B 参数的扩展效果。与 3.2 节相关的是，它还报告真实机器人抓取成功率比 V-JEPA 2-AC 高出 20 个百分点。稠密特征对规划很重要，因为操作取决于物体*在哪里*，而不只是场景里有什么。
 - **LeJEPA**（Balestriero and LeCun，预印本，[arXiv:2511.08544](https://arxiv.org/abs/2511.08544)，2025 年 11 月）从理论上处理 4.1 节的坍缩问题。论文认为，使下游预测风险最小的嵌入分布是**各向同性高斯分布**（isotropic Gaussian），并用 **SIGReg**（Sketched Isotropic Gaussian Regularization）来强制这一分布：把一批嵌入投影到随机方向 $u$ 上，再用一个一维统计检验来惩罚每个一维投影 $u^\top z$ 偏离标准正态分布的程度。由于一个分布由它所有的一维投影唯一确定（Cramér-Wold 定理），匹配足够多的随机投影就会把整个分布推向目标。这样就去掉了坍缩玩具实验所需的那些启发式技巧：不需要 EMA 教师，不需要停止梯度，只有一个权衡超参数。可以把它与 4.1 节的 VICReg 对比：VICReg 只匹配前两阶矩（方差和协方差），而 SIGReg 在每个采样方向上匹配整个分布。
 - **LeWorldModel**（Maes et al.，预印本，[arXiv:2603.19312](https://arxiv.org/abs/2603.19312)，2026 年 3 月）把同样的思想用在*世界模型*上。它是一个从原始像素端到端训练的 JEPA，只有两个损失项，损失超参数从六个减少到一个。它约有 1500 万参数，在单块 GPU 上几小时即可训练完成；作者报告其规划速度比基于大型预训练编码器的世界模型快最多 48 倍。早期的隐空间规划器（DINO-WM，3.3 节）依赖冻结的基础编码器，因为端到端的 JEPA 训练不稳定；LeWorldModel 声称已经不再需要这根拐杖。
-- **VL-JEPA**（Chen et al.，预印本，[arXiv:2512.10942](https://arxiv.org/abs/2512.10942)，2025 年 12 月）把 JEPA 原则带到视觉语言领域。模型预测目标文本的连续*嵌入*，而不是生成 token，只在需要时才解码为文本。在受控比较中，它以少 50% 的可训练参数胜过一个 token 空间的基线。
+- **VL-JEPA**（Chen et al.，ICLR 2026，[arXiv:2512.10942](https://arxiv.org/abs/2512.10942)）把 JEPA 原则带到视觉语言领域。模型预测目标文本的连续*嵌入*，而不是生成 token，只在需要时才解码为文本。在受控比较中，它以少 50% 的可训练参数胜过一个 token 空间的基线。
 - **DINO-world**（Baldassarre et al.，预印本，[arXiv:2507.19468](https://arxiv.org/abs/2507.19468)，2025 年 7 月）位于第 4 节两大阵营之间。它是一个通用视频世界模型，在冻结的 DINOv2 编码器的特征空间中预测未来帧。这是一个“中间”目标，既不是像素，也不是从零学习的隐变量。
 
 #### 一个玩具实验：SIGReg 让坍缩的编码器重新展开
@@ -387,9 +387,9 @@ step 200  SIGReg 3.7e-05  covariance eigenvalues 1.03 1.02 1.01 1.00 0.98 0.98 0
 
 {% include blog_figure.liquid path="assets/img/blog/world-models/05-update-benchmarks.svg" width="85%" caption="根据各基准的摘要，它们明确评分的是第 5 节五个问题中的哪些（列 5.1 质量、5.2 物理、5.3 控制、5.4 记忆、5.5 有用性）。实心点是有名称的评测维度；空心点表示部分覆盖（WorldModelBench 中的文本指令遵循、WorldScore 中的“动态”）。虚线以上的基准来自 2024–2025 年，以下的来自 2026 年。物理（5.2 列）十分拥挤，记忆和有用性各只有两个基准。" %}
 
-**物理（5.2）。** *WorldModelBench*（Li et al.，预印本，[arXiv:2502.20694](https://arxiv.org/abs/2502.20694)）把视频生成器当作世界模型来评判，考察指令遵循和物理一致性，并使用一个微调过的视觉语言评判模型。*VideoPhy-2*（Bansal et al.，预印本，[arXiv:2503.06800](https://arxiv.org/abs/2503.06800)）聚焦以动作为中心的物理常识。*IntPhys 2*（Bordes et al.，预印本，[arXiv:2506.09849](https://arxiv.org/abs/2506.09849)）把违背预期测试（5.2 节）带到复杂的合成场景中，报告模型的表现接近随机水平。*World Models' Last Exam in Physics*（Gao et al.，预印本，[arXiv:2610.08791](https://arxiv.org/abs/2610.08791)，2026 年 10 月）使用 40 个基于测量的任务，涵盖力学、光学、流体、热学、电磁学和表面张力。每个任务把起始图像和提示与物理判据配对，因此不需要参考视频。在八个视频生成器、1,280 段视频上，最好的模型得分为 57.76（满分 100）。
+**物理（5.2）。** *WorldModelBench*（Li et al.，NeurIPS 2025 Datasets and Benchmarks Track，[NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4ec03ed08a3fcb59e1c815b5598beff1-Abstract-Datasets_and_Benchmarks_Track.html)，[arXiv:2502.20694](https://arxiv.org/abs/2502.20694)）把视频生成器当作世界模型来评判，考察指令遵循和物理一致性，并使用一个微调过的视觉语言评判模型。*VideoPhy-2*（Bansal et al.，ICLR 2026，[arXiv:2503.06800](https://arxiv.org/abs/2503.06800)）聚焦以动作为中心的物理常识。*IntPhys 2*（Bordes et al.，预印本，[arXiv:2506.09849](https://arxiv.org/abs/2506.09849)）把违背预期测试（5.2 节）带到复杂的合成场景中，报告模型的表现接近随机水平。*World Models' Last Exam in Physics*（Gao et al.，预印本，[arXiv:2610.08791](https://arxiv.org/abs/2610.08791)，2026 年 10 月）使用 40 个基于测量的任务，涵盖力学、光学、流体、热学、电磁学和表面张力。每个任务把起始图像和提示与物理判据配对，因此不需要参考视频。在八个视频生成器、1,280 段视频上，最好的模型得分为 57.76（满分 100）。
 
-**控制（5.3）。** *WorldScore*（Duan et al.，ICCV 2025，[arXiv:2504.00983](https://arxiv.org/abs/2504.00983)）把世界生成视为沿指定相机路径的一系列“下一场景生成”，并对可控性、质量和动态评分。*WorldMark*（Xu et al.，预印本，[arXiv:2604.21686](https://arxiv.org/abs/2604.21686)，2026 年 4 月）在评测层面解决了第 6 节提到的“没有共享动作接口”的问题：用逐模型的适配器，把同样的 WASD 式输入转换给十个交互模型，覆盖 500 个用例。它加入了控制系统式的指标（方向准确率、响应延迟、运动稳定性），并发现响应最快的模型往往最不稳定。
+**控制（5.3）。** *WorldScore*（Duan et al.，ICCV 2025，[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Duan_WorldScore_A_Unified_Evaluation_Benchmark_for_World_Generation_ICCV_2025_paper.html)，[arXiv:2504.00983](https://arxiv.org/abs/2504.00983)）把世界生成视为沿指定相机路径的一系列“下一场景生成”，并对可控性、质量和动态评分。*WorldMark*（Xu et al.，预印本，[arXiv:2604.21686](https://arxiv.org/abs/2604.21686)，2026 年 4 月）在评测层面解决了第 6 节提到的“没有共享动作接口”的问题：用逐模型的适配器，把同样的 WASD 式输入转换给十个交互模型，覆盖 500 个用例。它加入了控制系统式的指标（方向准确率、响应延迟、运动稳定性），并发现响应最快的模型往往最不稳定。
 
 **记忆与持久状态（5.4）。** *WBench*（Ying et al.，预印本，[arXiv:2605.25874](https://arxiv.org/abs/2605.25874)，2026 年 5 月）是多轮的：289 个用例、1,058 个交互轮次、22 个自动子指标，涵盖质量、设定与交互遵循、一致性和物理。在 20 个模型中，没有一个在所有维度上都领先。*WRBench*（"Current World Models Lack a Persistent State Core"，Lu et al.，预印本，[arXiv:2606.20545](https://arxiv.org/abs/2606.20545)，2026 年 6 月）利用相机运动把一个正在进行的事件*藏起来*，检查它在看不见时是否继续演化。在 23 个模型的 9,600 段视频上，模型通常会让事件从离开时的状态继续，而不是向前推进。这是 5.4 节重访测试的更尖锐版本：记住外观并不等于模拟状态。
 
@@ -433,15 +433,15 @@ step 200  SIGReg 3.7e-05  covariance eigenvalues 1.03 1.02 1.01 1.00 0.98 0.98 0
 | Physion: Evaluating Physical Prediction from Vision in Humans and Machines (Bear et al.) | NeurIPS Datasets and Benchmarks | 2021 | [arXiv:2106.08261](https://arxiv.org/abs/2106.08261) | 带有人类数据的物理预测基准 |
 | VBench: Comprehensive Benchmark Suite for Video Generative Models (Huang et al.) | CVPR | 2024 | [arXiv:2311.17982](https://arxiv.org/abs/2311.17982) | 多维度的视频质量评估 |
 | Do generative video models understand physical principles? (Physics-IQ, Motamed et al.) | WACV | 2026 | [arXiv:2501.09038](https://arxiv.org/abs/2501.09038) | 视觉真实感并不意味着物理理解 |
-| WorldModelBench: Judging Video Generation Models As World Models (Li et al.) | 预印本 | 2025 | [arXiv:2502.20694](https://arxiv.org/abs/2502.20694) | 指令遵循与物理一致性 |
-| VideoPhy-2: A Challenging Action-Centric Physical Commonsense Evaluation in Video Generation (Bansal et al.) | 预印本 | 2025 | [arXiv:2503.06800](https://arxiv.org/abs/2503.06800) | 以动作为中心的物理常识 |
-| WorldScore: A Unified Evaluation Benchmark for World Generation (Duan et al.) | ICCV | 2025 | [arXiv:2504.00983](https://arxiv.org/abs/2504.00983) | 指定相机的下一场景生成 |
+| WorldModelBench: Judging Video Generation Models As World Models (Li et al.) | NeurIPS Datasets and Benchmarks | 2025 | [arXiv:2502.20694](https://arxiv.org/abs/2502.20694)、[NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4ec03ed08a3fcb59e1c815b5598beff1-Abstract-Datasets_and_Benchmarks_Track.html) | 指令遵循与物理一致性 |
+| VideoPhy-2: A Challenging Action-Centric Physical Commonsense Evaluation in Video Generation (Bansal et al.) | ICLR | 2026 | [arXiv:2503.06800](https://arxiv.org/abs/2503.06800) | 以动作为中心的物理常识 |
+| WorldScore: A Unified Evaluation Benchmark for World Generation (Duan et al.) | ICCV | 2025 | [arXiv:2504.00983](https://arxiv.org/abs/2504.00983)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Duan_WorldScore_A_Unified_Evaluation_Benchmark_for_World_Generation_ICCV_2025_paper.html) | 指定相机的下一场景生成 |
 | IntPhys 2: Benchmarking Intuitive Physics Understanding In Complex Synthetic Environments (Bordes et al.) | 预印本 | 2025 | [arXiv:2506.09849](https://arxiv.org/abs/2506.09849) | 复杂场景中的违背预期测试 |
 | Back to the Features: DINO as a Foundation for Video World Models (Baldassarre et al.) | 预印本 | 2025 | [arXiv:2507.19468](https://arxiv.org/abs/2507.19468) | 在冻结的 DINOv2 特征空间中预测 |
 | Video models are zero-shot learners and reasoners (Wiedemer et al.) | 预印本 | 2025 | [arXiv:2509.20328](https://arxiv.org/abs/2509.20328) | 在未训练过的视觉任务上探测 Veo 3 |
 | World-in-World: World Models in a Closed-Loop World (Zhang et al.) | ICLR（口头报告） | 2026 | [arXiv:2510.18135](https://arxiv.org/abs/2510.18135) | 闭环、以任务成功率评测 |
 | LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun) | 预印本 | 2025 | [arXiv:2511.08544](https://arxiv.org/abs/2511.08544) | 用 SIGReg 取代 EMA 和停止梯度 |
-| VL-JEPA: Joint Embedding Predictive Architecture for Vision-language (Chen et al.) | 预印本 | 2025 | [arXiv:2512.10942](https://arxiv.org/abs/2512.10942) | 预测文本嵌入而非 token |
+| VL-JEPA: Joint Embedding Predictive Architecture for Vision-language (Chen et al.) | ICLR | 2026 | [arXiv:2512.10942](https://arxiv.org/abs/2512.10942) | 预测文本嵌入而非 token |
 | LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels (Maes et al.) | 预印本 | 2026 | [arXiv:2603.19312](https://arxiv.org/abs/2603.19312) | 端到端 JEPA 世界模型，两个损失项 |
 | V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning (Mur-Labadia et al.) | 预印本 | 2026 | [arXiv:2603.14482](https://arxiv.org/abs/2603.14482) | 稠密特征；机器人抓取更好 |
 | WorldMark: A Unified Benchmark Suite for Interactive Video World Models (Xu et al.) | 预印本 | 2026 | [arXiv:2604.21686](https://arxiv.org/abs/2604.21686) | 用适配器统一控制；控制指标 |
@@ -472,4 +472,4 @@ step 200  SIGReg 3.7e-05  covariance eigenvalues 1.03 1.02 1.01 1.00 0.98 0.98 0
 
 </details>
 
-**下一篇：** 这是世界模型系列的最后一篇。请继续阅读[具身智能]({{ '/blog/category/embodied-ai/' | relative_url }})系列，或回到[第 1 篇]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})复习基础。
+**下一篇：** [第 6 篇]({{ '/blog/2026/world-models-06-2026-year-in-review-and-ten-ideas/' | relative_url }})回顾 2026 年一年的世界模型顶会研究，并提出十个值得推进的想法。之后请继续阅读[具身智能]({{ '/blog/category/embodied-ai/' | relative_url }})系列，或回到[第 1 篇]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})复习基础。

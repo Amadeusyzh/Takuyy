@@ -291,7 +291,7 @@ Marble が参照点として有用なのは、明示的なルートをエンド�
 
 ## 2025〜2026 年の進展（2026 年 11 月時点）
 
-この節では、2025 年から 2026 年 11 月初めまでの 3D・4D 世界生成を扱います。最大のポイントは、第 7 節の予測が予想より早く現実になったことです。2 つの路線は合流しました。動画モデルが幾何を出力するようになり、明示的な生成器は動画モデルをエンジンとして使うようになりました。もう一つの変化は、**フィードフォワード再構成**（feed-forward reconstruction）が両者の橋渡しを担えるほど良くなったことです。ステータスの表記は第 3 回の更新と同じ規則に従います。「プレプリント」はまだ学会や論文誌で発表されていないもの、企業の記事は発表です。インタラクティブなタイムライン（「3D/4D 生成」で絞り込み）に以下のすべての研究が載っています。
+この節では、2025 年から 2026 年 11 月初めまでの 3D・4D 世界生成を扱います。最大のポイントは、第 7 節の予測が予想より早く現実になったことです。2 つの路線は合流しました。動画モデルが幾何を出力するようになり、明示的な生成器は動画モデルをエンジンとして使うようになりました。もう一つの変化は、**フィードフォワード再構成**（feed-forward reconstruction）が両者の橋渡しを担えるほど良くなったことです。ステータスの表記は第 3 回の更新と同じ規則に従います。「プレプリント」はまだ学会や論文誌で発表されていないもの、企業の記事は発表です。インタラクティブなタイムライン（「3D/4D 生成」で絞り込み）に以下のすべての研究が載っています。各項目の発表状況は 2026 年 12 月 3 日に再確認しました。
 
 {% include widget.liquid name="world-models-timeline" height="560" caption="試してみましょう：「3D/4D 生成」ボタンをタップしてこの記事の項目だけを表示し、点をタップすると要約、ステータス、リンクが表示されます。塗りつぶしの点は論文、白抜きの点は企業の発表や製品です。「対話型動画」の行と日付を比べると、明示的な記憶を持つ動画モデルが、高速なフィードフォワード 3D 生成器のすぐ後に現れていることが分かります。" %}
 
@@ -299,26 +299,26 @@ Marble が参照点として有用なのは、明示的なルートをエンド�
 
 第 3 節は DUSt3R で終わりました。カメラが未知のまま画像ペアから点マップを予測する手法です。2025 年、この考え方は汎用の**フィードフォワード幾何モデル**へと拡大しました。その出力は、シーン生成器が生成したピクセルを永続的な 3D 状態に変えるために必要なものそのものです。
 
-- **VGGT**（Wang et al.、CVPR 2025、[arXiv:2503.11651](https://arxiv.org/abs/2503.11651)）は、1 枚から数百枚の視点を受け取り、カメラ、深度マップ、点マップ、点の軌跡を 1 回の順伝播で予測する 1 つの大きな Transformer です。テスト時の最適化は不要です。
+- **VGGT**（Wang et al.、CVPR 2025、[CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html)、[arXiv:2503.11651](https://arxiv.org/abs/2503.11651)）は、1 枚から数百枚の視点を受け取り、カメラ、深度マップ、点マップ、点の軌跡を 1 回の順伝播で予測する 1 つの大きな Transformer です。テスト時の最適化は不要です。
 - **π³**（Wang et al.、ICLR 2026、[arXiv:2507.13347](https://arxiv.org/abs/2507.13347)）はネットワークを置換同変（permutation-equivariant）にし、どの入力視点も基準フレームとして特別扱いしません。**MapAnything**（Keetha et al.、3DV 2026、[arXiv:2509.13414](https://arxiv.org/abs/2509.13414)）は*メトリック*な幾何を予測し、内部パラメータ、姿勢、深度といった追加入力を任意で使えます。**Depth Anything 3**（Lin et al.、ICLR 2026、[arXiv:2511.10647](https://arxiv.org/abs/2511.10647)）は、任意枚数の視点から深度マップとレイマップを予測する素朴な Transformer で一貫した幾何が得られることを示しました。
 
-これが世界生成にとって重要なのは、4.2 節の深度の位置合わせ（単眼深度を既存のシーンに合わせる処理）を、生成したすべての視点について一貫したカメラと幾何を一度に返す 1 回のネットワーク呼び出しで置き換えられるからです。**Gen3R**（Huang et al.、プレプリント、[arXiv:2601.04090](https://arxiv.org/abs/2601.04090)、2026 年 1 月）はさらに一歩進みます。VGGT を改変して、事前学習済み動画拡散モデルの外観の潜在表現と整合した*幾何の潜在表現*を出力させます。こうして生成器は RGB 動画と同時に、カメラ、深度、点群を出力します。生成と再構成が 1 つのモデルになったのです。
+これが世界生成にとって重要なのは、4.2 節の深度の位置合わせ（単眼深度を既存のシーンに合わせる処理）を、生成したすべての視点について一貫したカメラと幾何を一度に返す 1 回のネットワーク呼び出しで置き換えられるからです。**Gen3R**（Huang et al.、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Gen3R_3D_Scene_Generation_Meets_Feed-Forward_Reconstruction_CVPR_2026_paper.html)、[arXiv:2601.04090](https://arxiv.org/abs/2601.04090)）はさらに一歩進みます。VGGT を改変して、事前学習済み動画拡散モデルの外観の潜在表現と整合した*幾何の潜在表現*を出力させます。こうして生成器は RGB 動画と同時に、カメラ、深度、点群を出力します。生成と再構成が 1 つのモデルになったのです。
 
 ### 動画の事前知識から数秒で 3D ガウシアンへ
 
 第 3 節の「2D で生成し、3D で再構成する」という教訓は、高速な 1 パスのパイプラインになりました。
 
-- **Stable Virtual Camera**（Zhou et al.、プレプリント、[arXiv:2503.14489](https://arxiv.org/abs/2503.14489)）は汎用の新規視点拡散モデルです。任意枚数の入力視点と目標カメラを受け取り、長いカメラ経路に沿って一貫した視点を生成します。CAT3D の考え方をオープンなモデルにしたものといえます。
-- **GEN3C**（Ren et al.、CVPR 2025、[arXiv:2503.03751](https://arxiv.org/abs/2503.03751)）は **3D キャッシュ**、つまり予測した深度から逆投影した点群を保持します。指定されたカメラ経路に沿ってキャッシュをレンダリングし、その結果を動画生成の条件にします。これにより正確なカメラ制御と一貫性が得られます。第 4 節のループを動画モデルの中に入れたものです。
-- **Bolt3D**（Szymanowicz et al.、ICCV 2025、[arXiv:2503.14445](https://arxiv.org/abs/2503.14445)）は、シーンのガウシアン「splatter image」を数秒で直接生成する潜在拡散モデルで、シーンごとの最適化は不要です。
-- **Lyra**（Bahmani et al.、プレプリント、[arXiv:2509.19296](https://arxiv.org/abs/2509.19296)）は、カメラ制御可能な動画拡散モデルを、動画の潜在表現から 3D ガウシアンを出力するデコーダへ自己蒸留します。そのため多視点の学習データが要らず、同じ手法は動的（4D）シーンにも拡張できます。**FlashWorld**（Li et al.、プレプリント、[arXiv:2510.13678](https://arxiv.org/abs/2510.13678)）は、多視点指向の生成の品質を 3D 指向の生成器に蒸留し、3D ガウシアンのシーンを数秒で直接生成します。
+- **Stable Virtual Camera**（Zhou et al.、ICCV 2025、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_Stable_Virtual_Camera_Generative_View_Synthesis_with_Diffusion_Models_ICCV_2025_paper.html)、[arXiv:2503.14489](https://arxiv.org/abs/2503.14489)）は汎用の新規視点拡散モデルです。任意枚数の入力視点と目標カメラを受け取り、長いカメラ経路に沿って一貫した視点を生成します。CAT3D の考え方をオープンなモデルにしたものといえます。
+- **GEN3C**（Ren et al.、CVPR 2025、[CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Ren_GEN3C_3D-Informed_World-Consistent_Video_Generation_with_Precise_Camera_Control_CVPR_2025_paper.html)、[arXiv:2503.03751](https://arxiv.org/abs/2503.03751)）は **3D キャッシュ**、つまり予測した深度から逆投影した点群を保持します。指定されたカメラ経路に沿ってキャッシュをレンダリングし、その結果を動画生成の条件にします。これにより正確なカメラ制御と一貫性が得られます。第 4 節のループを動画モデルの中に入れたものです。
+- **Bolt3D**（Szymanowicz et al.、ICCV 2025、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Szymanowicz_Bolt3D_Generating_3D_Scenes_in_Seconds_ICCV_2025_paper.html)、[arXiv:2503.14445](https://arxiv.org/abs/2503.14445)）は、シーンのガウシアン「splatter image」を数秒で直接生成する潜在拡散モデルで、シーンごとの最適化は不要です。
+- **Lyra**（Bahmani et al.、ICLR 2026、[arXiv:2509.19296](https://arxiv.org/abs/2509.19296)）は、カメラ制御可能な動画拡散モデルを、動画の潜在表現から 3D ガウシアンを出力するデコーダへ自己蒸留します。そのため多視点の学習データが要らず、同じ手法は動的（4D）シーンにも拡張できます。**FlashWorld**（Li et al.、ICLR 2026、[arXiv:2510.13678](https://arxiv.org/abs/2510.13678)）は、多視点指向の生成の品質を 3D 指向の生成器に蒸留し、3D ガウシアンのシーンを数秒で直接生成します。
 - **FLAT**（Kupyn et al.、プレプリント、[arXiv:2606.24876](https://arxiv.org/abs/2606.24876)、2026 年 6 月）は、ガウシアンではなく**三角形スプラット**（triangle splats）を動画拡散の潜在表現から 1 パスで直接デコードします。より高い幾何精度が報告されており、短い後処理でゲームエンジンが使える不透明な表現が得られます。半透明のガウシアンと違い、不透明な三角形は通常のラスタライザ（[グラフィックス第 2 回]({{ '/blog/2026/graphics-02-rasterization/' | relative_url }})）や物理エンジンにそのまま組み込めるので、これは重要です。
 
 ### パノラマ先行の世界生成器
 
 2025 年のもう一つのレシピは、まず **360° パノラマ**を生成し（パノラマなら周囲全体が一度に決まるため）、それを 3D に持ち上げるものです。
 
-- **HunyuanWorld 1.0**（HunyuanWorld Team、プレプリント、[arXiv:2507.21809](https://arxiv.org/abs/2507.21809)、2025 年 7 月）は、テキストや画像からパノラマの代理表現を生成し、それを意味的なレイヤー（空、背景、物体）に分解します。各レイヤーを 3D に持ち上げてメッシュとして書き出すので、世界を標準的なツールで探索・編集できます。**HunyuanWorld-Voyager**（Huang et al.、プレプリント、[arXiv:2506.04225](https://arxiv.org/abs/2506.04225)）は、ユーザーのカメラ経路に沿って RGB *と深度*の動画を同時に生成し、ワールドキャッシュを保持します。これにより、直接的な 3D 再構成を使って場面を広範囲に拡張できます。
+- **HunyuanWorld 1.0**（HunyuanWorld Team、プレプリント、[arXiv:2507.21809](https://arxiv.org/abs/2507.21809)、2025 年 7 月）は、テキストや画像からパノラマの代理表現を生成し、それを意味的なレイヤー（空、背景、物体）に分解します。各レイヤーを 3D に持ち上げてメッシュとして書き出すので、世界を標準的なツールで探索・編集できます。**HunyuanWorld-Voyager**（Huang et al.、ACM TOG 2025、[DOI](https://doi.org/10.1145/3763330)、[arXiv:2506.04225](https://arxiv.org/abs/2506.04225)）は、ユーザーのカメラ経路に沿って RGB *と深度*の動画を同時に生成し、ワールドキャッシュを保持します。これにより、直接的な 3D 再構成を使って場面を広範囲に拡張できます。
 - **Matrix-3D**（Yang et al.、技術レポート、[arXiv:2508.08086](https://arxiv.org/abs/2508.08086)）は、軌跡に沿ってパノラマ動画を生成し、高速なフィードフォワードモデルか最適化で 3D を再構成します。
 - **HY-World 2.0**（Team HY-World、プレプリント、[arXiv:2604.14268](https://arxiv.org/abs/2604.14268)、2026 年 4 月）は、再構成・生成・シミュレーションを統合しています。4 段階のパイプラインでテキストや 1 枚の画像からナビゲーション可能な 3DGS の世界を生成し、多視点入力にはフィードフォワード再構成モデル WorldMirror 2.0 を使います。著者はこれを*オフライン*の世界モデルと位置づけ、Marble に匹敵する結果を報告していますが、この比較は著者自身によるものです。
 
@@ -334,8 +334,8 @@ Marble が参照点として有用なのは、明示的なルートをエンド�
 ### 4D と物体
 
 - **4DNeX**（Chen et al.、プレプリント、[arXiv:2508.13154](https://arxiv.org/abs/2508.13154)）は、フィードフォワードの画像から 4D へのモデルです。動画拡散モデルを微調整して、各フレームで RGB と XYZ 点マップを出力させます。これは動的な点群やガウシアンに直接変換できる「6D 動画」です。第 5 節のシーンごとの SDS 最適化と比べてみてください。
-- **Aether**（Aether Team、プレプリント、[arXiv:2503.18945](https://arxiv.org/abs/2503.18945)）は、合成データで 1 つの幾何を意識したモデルを学習し、4D 再構成、行動条件付きの動画予測、ゴール条件付きの視覚的計画という 3 つの仕事をこなします。4D 生成器が[第 1 回]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})の意味での世界モデルを兼ねられることを示しています。
-- **SAM 3D**（SAM 3D Team、プレプリント、[arXiv:2511.16624](https://arxiv.org/abs/2511.16624)）は、1 枚の自然画像から物体（形状、テクスチャ、配置）を再構成します。物体単位の 3D が「ただで」手に入れば、シーン生成器は 1 枚の融合した表面ではなく、分離・編集できる物体で世界を満たせます。
+- **Aether**（Aether Team、ICCV 2025、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Zhu_Aether_Geometric-Aware_Unified_World_Modeling_ICCV_2025_paper.html)、[arXiv:2503.18945](https://arxiv.org/abs/2503.18945)）は、合成データで 1 つの幾何を意識したモデルを学習し、4D 再構成、行動条件付きの動画予測、ゴール条件付きの視覚的計画という 3 つの仕事をこなします。4D 生成器が[第 1 回]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})の意味での世界モデルを兼ねられることを示しています。
+- **SAM 3D**（SAM 3D Team、CVPR 2026、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_SAM_3D_3Dfy_Anything_in_Images_CVPR_2026_paper.html)、[arXiv:2511.16624](https://arxiv.org/abs/2511.16624)）は、1 枚の自然画像から物体（形状、テクスチャ、配置）を再構成します。物体単位の 3D が「ただで」手に入れば、シーン生成器は 1 枚の融合した表面ではなく、分離・編集できる物体で世界を満たせます。
 
 ### 対話的生成の記憶としての明示的 3D
 
@@ -377,23 +377,23 @@ Marble が参照点として有用なのは、明示的なルートをエンド�
 | PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics (Xie et al.) | CVPR | 2024 | [arXiv:2311.12198](https://arxiv.org/abs/2311.12198) | 同じガウシアンをシミュレーションしてレンダリング |
 | CAT3D: Create Anything in 3D with Multi-View Diffusion Models (Gao et al.) | NeurIPS | 2024 | [arXiv:2405.10314](https://arxiv.org/abs/2405.10314) | シーンのためのマルチビュー拡散 + 再構成 |
 | WonderWorld: Interactive 3D Scene Generation from a Single Image (Yu et al.) | CVPR | 2025 | [arXiv:2406.09394](https://arxiv.org/abs/2406.09394) | インタラクティブで 10 秒未満のシーン生成 |
-| VGGT: Visual Geometry Grounded Transformer (Wang et al.) | CVPR | 2025 | [arXiv:2503.11651](https://arxiv.org/abs/2503.11651) | 多視点からカメラ・深度・点をフィードフォワードで予測 |
-| GEN3C: 3D-Informed World-Consistent Video Generation with Precise Camera Control (Ren et al.) | CVPR | 2025 | [arXiv:2503.03751](https://arxiv.org/abs/2503.03751) | 3D キャッシュで動画モデルを条件付け |
-| Bolt3D: Generating 3D Scenes in Seconds (Szymanowicz et al.) | ICCV | 2025 | [arXiv:2503.14445](https://arxiv.org/abs/2503.14445) | ガウシアンシーンの直接的な潜在拡散 |
-| Stable Virtual Camera: Generative View Synthesis with Diffusion Models (Zhou et al.) | プレプリント | 2025 | [arXiv:2503.14489](https://arxiv.org/abs/2503.14489) | オープンな汎用新規視点拡散 |
-| Aether: Geometric-Aware Unified World Modeling (Aether Team) | プレプリント | 2025 | [arXiv:2503.18945](https://arxiv.org/abs/2503.18945) | 4D 再構成・予測・計画を 1 つのモデルで |
-| Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation (Huang et al.) | プレプリント | 2025 | [arXiv:2506.04225](https://arxiv.org/abs/2506.04225) | ワールドキャッシュ付きの RGB-D 動画 |
+| VGGT: Visual Geometry Grounded Transformer (Wang et al.) | CVPR | 2025 | [arXiv:2503.11651](https://arxiv.org/abs/2503.11651)、[CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html) | 多視点からカメラ・深度・点をフィードフォワードで予測 |
+| GEN3C: 3D-Informed World-Consistent Video Generation with Precise Camera Control (Ren et al.) | CVPR | 2025 | [arXiv:2503.03751](https://arxiv.org/abs/2503.03751)、[CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Ren_GEN3C_3D-Informed_World-Consistent_Video_Generation_with_Precise_Camera_Control_CVPR_2025_paper.html) | 3D キャッシュで動画モデルを条件付け |
+| Bolt3D: Generating 3D Scenes in Seconds (Szymanowicz et al.) | ICCV | 2025 | [arXiv:2503.14445](https://arxiv.org/abs/2503.14445)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Szymanowicz_Bolt3D_Generating_3D_Scenes_in_Seconds_ICCV_2025_paper.html) | ガウシアンシーンの直接的な潜在拡散 |
+| Stable Virtual Camera: Generative View Synthesis with Diffusion Models (Zhou et al.) | ICCV | 2025 | [arXiv:2503.14489](https://arxiv.org/abs/2503.14489)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_Stable_Virtual_Camera_Generative_View_Synthesis_with_Diffusion_Models_ICCV_2025_paper.html) | オープンな汎用新規視点拡散 |
+| Aether: Geometric-Aware Unified World Modeling (Aether Team) | ICCV | 2025 | [arXiv:2503.18945](https://arxiv.org/abs/2503.18945)、[CVF](https://openaccess.thecvf.com/content/ICCV2025/html/Zhu_Aether_Geometric-Aware_Unified_World_Modeling_ICCV_2025_paper.html) | 4D 再構成・予測・計画を 1 つのモデルで |
+| Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation (Huang et al.) | ACM TOG | 2025 | [arXiv:2506.04225](https://arxiv.org/abs/2506.04225)、[DOI](https://doi.org/10.1145/3763330) | ワールドキャッシュ付きの RGB-D 動画 |
 | π³: Permutation-Equivariant Visual Geometry Learning (Wang et al.) | ICLR | 2026 | [arXiv:2507.13347](https://arxiv.org/abs/2507.13347) | 基準視点のいらないフィードフォワード幾何 |
 | HunyuanWorld 1.0 (HunyuanWorld Team) | プレプリント | 2025 | [arXiv:2507.21809](https://arxiv.org/abs/2507.21809) | パノラマ先行・レイヤー化・メッシュ出力可能な世界 |
 | Matrix-3D: Omnidirectional Explorable 3D World Generation (Yang et al.) | 技術レポート | 2025 | [arXiv:2508.08086](https://arxiv.org/abs/2508.08086) | パノラマ動画から 3D 再構成へ |
 | 4DNeX: Feed-Forward 4D Generative Modeling Made Easy (Chen et al.) | プレプリント | 2025 | [arXiv:2508.13154](https://arxiv.org/abs/2508.13154) | 画像から RGB + XYZ 動画（4D）へ |
 | MapAnything: Universal Feed-Forward Metric 3D Reconstruction (Keetha et al.) | 3DV | 2026 | [arXiv:2509.13414](https://arxiv.org/abs/2509.13414) | 任意の追加入力を使えるメトリック幾何 |
-| Lyra: Generative 3D Scene Reconstruction via Video Diffusion Model Self-Distillation (Bahmani et al.) | プレプリント | 2025 | [arXiv:2509.19296](https://arxiv.org/abs/2509.19296) | 動画モデルを 3DGS デコーダへ蒸留 |
-| FlashWorld: High-quality 3D Scene Generation within Seconds (Li et al.) | プレプリント | 2025 | [arXiv:2510.13678](https://arxiv.org/abs/2510.13678) | 3D 指向の直接的なガウシアン生成 |
+| Lyra: Generative 3D Scene Reconstruction via Video Diffusion Model Self-Distillation (Bahmani et al.) | ICLR | 2026 | [arXiv:2509.19296](https://arxiv.org/abs/2509.19296) | 動画モデルを 3DGS デコーダへ蒸留 |
+| FlashWorld: High-quality 3D Scene Generation within Seconds (Li et al.) | ICLR | 2026 | [arXiv:2510.13678](https://arxiv.org/abs/2510.13678) | 3D 指向の直接的なガウシアン生成 |
 | Marble: A Multimodal World Model (World Labs) | blog | 2025 | [worldlabs.ai](https://worldlabs.ai/blog/marble-world-model) | 製品化された明示的世界生成器 |
 | Depth Anything 3: Recovering the Visual Space from Any Views (Lin et al.) | ICLR | 2026 | [arXiv:2511.10647](https://arxiv.org/abs/2511.10647) | 素朴な Transformer、深度 + レイ、任意の視点 |
-| SAM 3D: 3Dfy Anything in Images (SAM 3D Team) | プレプリント | 2025 | [arXiv:2511.16624](https://arxiv.org/abs/2511.16624) | 1 枚画像からの物体再構成 |
-| Gen3R: 3D Scene Generation Meets Feed-Forward Reconstruction (Huang et al.) | プレプリント | 2026 | [arXiv:2601.04090](https://arxiv.org/abs/2601.04090) | 動画の潜在表現と整合した幾何の潜在表現 |
+| SAM 3D: 3Dfy Anything in Images (SAM 3D Team) | CVPR | 2026 | [arXiv:2511.16624](https://arxiv.org/abs/2511.16624)、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_SAM_3D_3Dfy_Anything_in_Images_CVPR_2026_paper.html) | 1 枚画像からの物体再構成 |
+| Gen3R: 3D Scene Generation Meets Feed-Forward Reconstruction (Huang et al.) | CVPR | 2026 | [arXiv:2601.04090](https://arxiv.org/abs/2601.04090)、[CVF](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Gen3R_3D_Scene_Generation_Meets_Feed-Forward_Reconstruction_CVPR_2026_paper.html) | 動画の潜在表現と整合した幾何の潜在表現 |
 | HY-World 2.0 (Team HY-World) | プレプリント | 2026 | [arXiv:2604.14268](https://arxiv.org/abs/2604.14268) | 3DGS 世界の再構成・生成・シミュレーション |
 | FLAT: Feedforward Latent Triangle Splatting (Kupyn et al.) | プレプリント | 2026 | [arXiv:2606.24876](https://arxiv.org/abs/2606.24876) | 動画の潜在表現からエンジン対応の三角形スプラット |
 | Atlas: A World Model for Spatial Intelligence (World Labs) | blog | 2026 | [worldlabs.ai](https://worldlabs.ai/blog/atlas) | 姿勢付き画像コンテキストと明示的 3D 出力 |
