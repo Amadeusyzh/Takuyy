@@ -261,6 +261,17 @@ ninja.data = [{
             window.location.href = "/Takuyy/zh-cn/blog/2026/world-models-01-what-is-a-world-model/";
           
         },
+      },{id: "post-xr-渲染-立体视图-镜头畸变-重投影与注视点渲染",
+        
+          title: "XR 渲染：立体视图、镜头畸变、重投影与注视点渲染",
+        
+        description: "截至 2026 年 12 月，引擎如何为头显渲染：OpenXR 与 WebXR 的帧循环、由四个视场角得到的离轴立体投影、透镜预畸变与色彩校正、时间扭曲、位置重投影与空间扭曲、注视点渲染，以及移动端分块 GPU 的帧预算。",
+        section: "文章",
+        handler: () => {
+          
+            window.location.href = "/Takuyy/zh-cn/blog/2026/graphics-engine-07-rendering-for-xr/";
+          
+        },
       },{id: "post-ai-遇见图形引擎-神经渲染-生成式内容与神经游戏引擎",
         
           title: "AI 遇见图形引擎：神经渲染、生成式内容与神经游戏引擎",

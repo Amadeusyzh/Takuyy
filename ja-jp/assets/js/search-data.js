@@ -261,6 +261,17 @@ ninja.data = [{
             window.location.href = "/Takuyy/ja-jp/blog/2026/world-models-01-what-is-a-world-model/";
           
         },
+      },{id: "post-xr-のレンダリング-ステレオビュー-レンズ歪み-リプロジェクション-中心窩レンダリング",
+        
+          title: "XR のレンダリング：ステレオビュー、レンズ歪み、リプロジェクション、中心窩レンダリング",
+        
+        description: "2026 年 12 月時点で、エンジンがヘッドセット向けにどう描画するかを扱います。OpenXR と WebXR のフレームループ、4 つの視野角から作るオフアクシス（軸外し）ステレオ投影、レンズの事前歪み補正と色収差補正、タイムワープ、ポジショナルリプロジェクション、スペースワープ、中心窩レンダリング、そしてモバイルのタイルベース GPU のフレーム予算です。",
+        section: "記事",
+        handler: () => {
+          
+            window.location.href = "/Takuyy/ja-jp/blog/2026/graphics-engine-07-rendering-for-xr/";
+          
+        },
       },{id: "post-ai-とグラフィックスエンジン-ニューラルレンダリング-生成コンテンツ-ニューラルゲームエンジン",
         
           title: "AI とグラフィックスエンジン：ニューラルレンダリング、生成コンテンツ、ニューラルゲームエンジン",

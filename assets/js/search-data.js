@@ -261,6 +261,17 @@ ninja.data = [{
             window.location.href = "/Takuyy/blog/2026/world-models-01-what-is-a-world-model/";
           
         },
+      },{id: "post-rendering-for-xr-stereo-views-lens-distortion-reprojection-and-foveated-rendering",
+        
+          title: "Rendering for XR: stereo views, lens distortion, reprojection and foveated rendering",
+        
+        description: "How an engine renders for a headset, as of December 2026: the OpenXR and WebXR frame loop, off-axis stereo projection from four field-of-view angles, lens pre-warp and colour correction, timewarp, positional reprojection and spacewarp, foveated rendering, and the frame budget of a mobile tiled GPU.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/Takuyy/blog/2026/graphics-engine-07-rendering-for-xr/";
+          
+        },
       },{id: "post-ai-meets-graphics-engines-neural-rendering-generative-content-and-neural-game-engines",
         
           title: "AI meets graphics engines: neural rendering, generative content and neural game engines",
