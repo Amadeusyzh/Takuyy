@@ -536,4 +536,4 @@ Isaac Sim ではこれが **Replicator** です。ランダマイザを USD の 
 
 </details>
 
-[次の記事]({{ '/blog/2026/graphics-engine-06-ai-meets-graphics-engines/' | relative_url }})でシリーズを締めくくります。エンジンの中のニューラルネットワーク、生成コンテンツ、エディタの中の LLM エージェント、そして本記事のパイプライン全体を学習した世界モデルで置き換えるニューラル「ゲームエンジン」です。
+[次の記事]({{ '/blog/2026/graphics-engine-06-ai-meets-graphics-engines/' | relative_url }})では、AI とエンジンの関係を取り上げます。エンジンの中のニューラルネットワーク、生成コンテンツ、エディタの中の LLM エージェント、そして本記事のパイプライン全体を学習した世界モデルで置き換えるニューラル「ゲームエンジン」です。

@@ -19,7 +19,7 @@ mermaid:
 
 Over five posts we built an engine from the frame loop up: [architecture]({{ '/blog/2026/graphics-engine-01-anatomy-of-an-engine/' | relative_url }}), [GPU APIs and render graphs]({{ '/blog/2026/graphics-engine-02-gpu-apis-and-render-graphs/' | relative_url }}), [a mini engine]({{ '/blog/2026/graphics-engine-03-build-a-mini-engine/' | relative_url }}), [production engines]({{ '/blog/2026/graphics-engine-04-inside-production-engines/' | relative_url }}) and [physics and simulation]({{ '/blog/2026/graphics-engine-05-physics-and-simulation-engines/' | relative_url }}). Every box in those diagrams was hand-written code. In 2026, neural networks sit inside many of those boxes. Some of them are in shipping games, such as upscaling and frame generation; others are maturing in SDKs, such as neural materials and texture compression. A new class of models, interactive **world models**, generates the whole frame from the player's input with no engine underneath.
 
-This final post maps that landscape: what is replaced, what is assisted, what actually ships and what is still research. It ends by handing you over to the [world-models]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }}) and [embodied-ai]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }}) series. Everything product-related is dated **as of November 2026** and cites official sources. This area changes monthly.
+This post maps that landscape: what is replaced, what is assisted, what actually ships and what is still research. It ends by handing you over to the [world-models]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }}) and [embodied-ai]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }}) series. Everything product-related is dated **as of November 2026** and cites official sources. This area changes monthly.
 
 ## Prerequisites
 
@@ -265,7 +265,7 @@ Open problems, as of late 2026:
 5. **Evaluation**: how to measure a world model's physical correctness and consistency, not just its visual quality ([world-models 05]({{ '/blog/2026/world-models-05-jepa-evaluation-and-open-problems/' | relative_url }})).
 6. **Sim-to-real**: when are generative "transfer" models better than a better renderer, and how do we make sure that they do not hallucinate physics?
 
-A learning path through this blog, from where this series ends:
+A learning path through this blog, starting from here:
 
 ```mermaid
 flowchart LR
@@ -334,4 +334,4 @@ flowchart LR
 
 </details>
 
-This post ends the graphics-engine series. From here, follow the [world-models series]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }}) for the generative side, or the [embodied-ai series]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }}) for robots that learn in the engines of the previous post.
+The [next post]({{ '/blog/2026/graphics-engine-07-rendering-for-xr/' | relative_url }}) puts the engine on a headset: rendering for XR, where every frame has a deadline and two eyes. You can also go on from here with the [world-models series]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }}) for the generative side, or the [embodied-ai series]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }}) for robots that learn in the engines of the previous post.

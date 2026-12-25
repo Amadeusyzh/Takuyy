@@ -536,4 +536,4 @@ In Isaac Sim this is **Replicator**: randomizers attached to USD prims (material
 
 </details>
 
-The [next post]({{ '/blog/2026/graphics-engine-06-ai-meets-graphics-engines/' | relative_url }}) closes the series: neural networks inside engines, generative content, LLM agents in editors, and neural "game engines" that replace the whole pipeline of this post with a learned world model.
+The [next post]({{ '/blog/2026/graphics-engine-06-ai-meets-graphics-engines/' | relative_url }}) brings AI into the picture: neural networks inside engines, generative content, LLM agents in editors, and neural "game engines" that replace the whole pipeline of this post with a learned world model.
