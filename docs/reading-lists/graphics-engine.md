@@ -195,3 +195,75 @@
 | Agarwal et al., Cosmos World Foundation Model Platform for Physical AI | arXiv | 2025 | https://arxiv.org/abs/2501.03575 | 物理 AI 世界基础模型 |
 | Cosmos-Predict2.5 / Transfer2.5 | arXiv | 2025 | https://arxiv.org/abs/2511.00062 | sim2real 外观迁移 |
 | Kim et al., Cosmos Policy | arXiv | 2026 | https://arxiv.org/abs/2601.16163 | 视频世界模型微调为机器人策略 |
+
+## 07 XR 渲染：立体视图、透镜畸变、重投影与注视点渲染
+
+对应文章：`graphics-engine-07-rendering-for-xr`（XR 渲染）。规范、产品与论文状态均为截至 2026 年 12 月的情况；预印本注明月份。
+
+### 阶段 1：帧循环、立体投影与透镜预畸变（第 07 篇）
+
+| 论文 / 资料 | 发表 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| OpenXR 1.1 Specification（核心 + KHR 扩展） | Khronos | 2024 起 | https://registry.khronos.org/OpenXR/specs/1.1-khr/html/xrspec.html | `xrWaitFrame` / `xrBeginFrame` / `xrEndFrame`、`predictedDisplayTime`（显示区间的中点）、合成层与参考空间 |
+| OpenXR SDK（hello_xr 示例与 `xr_linear.h`） | Khronos（GitHub） | 2026 | https://github.com/KhronosGroup/OpenXR-SDK-Source | 帧循环的参考实现；`XrMatrix4x4f_CreateProjectionFov` 由四个视场角构造离轴投影矩阵 |
+| WebXR Device API | W3C（候选推荐草案） | 2026 | https://www.w3.org/TR/webxr/ | 浏览器中的同一套帧循环；`projectionMatrix` 应原样使用，动态分辨率见 `requestViewportScale` |
+| Toth, Nilsson & Akenine-Möller, Comparison of Projection Methods for Rendering Virtual Reality | HPG | 2016 | https://doi.org/10.2312/hpg.20161202 | 大视场下单个平面投影在边缘过采样；多个优化的子投影可把渲染像素降到 36%（作者报告） |
+| Pohl, Johnson & Bolkart, Improved Pre-Warping for Wide Angle, Head Mounted Displays | VRST | 2013 | https://doi.org/10.1145/2503713.2503752 | 预畸变中用双三次代替双线性查找，以很小代价提升画质 |
+| Guan et al., Perceptual Requirements for Eye-Tracked Distortion Correction in VR | SIGGRAPH Conference Papers | 2022 | https://doi.org/10.1145/3528233.3530699 | 瞳孔移动时畸变随之变化（pupil swim），以及眼动追踪畸变校正的感知要求 |
+| Tovar et al., Identifying Behavioral Correlates to Visual Discomfort | ACM TOG | 2024 | https://doi.org/10.1145/3687929 | 多次会话的被试内实验：眼动追踪动态畸变校正改善视觉舒适度 |
+| Google Cardboard SDK | Google（GitHub） | — | https://github.com/googlevr/cardboard | 小而完整的畸变网格实现：tan 角单位、径向多项式、割线法求逆 |
+
+### 阶段 2：时间扭曲、位置重投影与帧外推（第 07 篇）
+
+| 论文 / 资料 | 发表 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| Regan & Pose, Priority Rendering with a Virtual Reality Address Recalculation Pipeline | SIGGRAPH | 1994 | （无可靠链接） | 渲染之后再按最新头部朝向重新寻址的早期显示控制器 |
+| Mark, McMillan & Bishop, Post-Rendering 3D Warping | I3D | 1997 | https://doi.org/10.1145/253284.253292 ; https://cs.unc.edu/~ibr/projects/prw/prw.html | 利用深度把已渲染帧变换到新视点，位置重投影的基础 |
+| van Waveren, The Asynchronous Time Warp for Virtual Reality on Consumer Hardware | VRST | 2016 | https://doi.org/10.1145/2993369.2993375 | 与应用帧率解耦的异步时间扭曲 |
+| Guo et al., ExtraNet: Real-Time Extrapolated Rendering for Low-Latency Temporal Supersampling | ACM TOG（SIGGRAPH Asia） | 2021 | https://doi.org/10.1145/3478513.3480531 | 不等待下一帧的神经帧外推，并为去遮挡区域补上着色 |
+| Wu et al., GFFE: G-buffer Free Frame Extrapolation for Low-latency Real-time Rendering | ACM TOG（SIGGRAPH Asia） | 2024 | https://arxiv.org/abs/2406.18551 | 不依赖 G-buffer 的帧外推 |
+| Künzel et al., Amulet: Frame Extrapolation Through Sparse Layered Scene Representation and Adaptive Shading | arXiv（8 月） | 2026 | https://arxiv.org/abs/2608.10423 | 基于稀疏分层场景表示的帧外推 |
+| Meta：Asynchronous Spacewarp 与 Application SpaceWarp 博客、App SpaceWarp 开发文档 | Meta | 2016-2026 | https://developers.meta.com/vr/blog/asynchronous-spacewarp/ ; https://developers.meta.com/vr/blog/introducing-application-spacewarp/ ; https://developers.meta.com/vr/documentation/native/android/os-app-spacewarp/ | 半帧率渲染 + 运动矢量与深度的帧外推 |
+| Meta：The compositor、Compositor layers、FrameSync | Meta 开发者文档 | 2026 | https://developers.meta.com/vr/essentials/the-compositor/ ; https://developers.meta.com/vr/essentials/compositor-layers/ ; https://developers.meta.com/vr/essentials/framesync/ | 合成器的工作（时间扭曲、透镜校正、层合成）与帧时序调度 |
+
+### 阶段 3：注视点渲染与移动 GPU 预算（第 07 篇）
+
+| 论文 / 资料 | 发表 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| Guenter et al., Foveated 3D Graphics | ACM TOG（SIGGRAPH Asia） | 2012 | https://doi.org/10.1145/2366145.2366183 | 线性视敏度模型与分层注视点渲染；在 1920×1080 桌面显示器上约 5-6 倍加速（作者报告） |
+| Patney et al., Towards Foveated Rendering for Gaze-Tracked Virtual Reality | ACM TOG（SIGGRAPH Asia） | 2016 | https://doi.org/10.1145/2980179.2980246 | 保持对比度、时间稳定的周边滤波；着色次数最多减少 70%（作者报告） |
+| Albert et al., Latency Requirements for Foveated Rendering in Virtual Reality | ACM TAP | 2017 | https://doi.org/10.1145/3127589 | 眼动追踪延迟的容忍度：系统总延迟 50-70 ms 或可接受 |
+| Meng et al., Kernel Foveated Rendering | PACMCGIT（I3D） | 2018 | https://doi.org/10.1145/3203199 | 对数极坐标映射；3840×2160 下纹理网格提速 2.8 倍、光线投射提速 3.2 倍（作者报告） |
+| Friston, Ritschel & Steed, Perceptual Rasterization for Head-Mounted Display Image Synthesis | ACM TOG（SIGGRAPH） | 2019 | https://doi.org/10.1145/3306346.3323033 | 一次光栅化直接得到带透镜畸变的注视点图像，每个像素各有显示时刻 |
+| Tursun et al., Luminance-Contrast-Aware Foveated Rendering | ACM TOG（SIGGRAPH） | 2019 | https://doi.org/10.1145/3306346.3322985 | 按局部亮度对比度调整分辨率 |
+| Kaplanyan et al., DeepFovea: Neural Reconstruction for Foveated Rendering and Video Compression Using Learned Statistics of Natural Videos | ACM TOG（SIGGRAPH Asia） | 2019 | https://doi.org/10.1145/3355089.3356557 | 用网络重建稀疏采样的周边 |
+| Mantiuk et al., FovVideoVDP: A Visible Difference Predictor for Wide Field-of-View Video | ACM TOG（SIGGRAPH） | 2021 | https://doi.org/10.1145/3450626.3459831 | 考虑离心率的视频质量度量 |
+| Krajancich, Kellnhofer & Wetzstein, Towards Attention-Aware Foveated Rendering | ACM TOG（SIGGRAPH） | 2023 | https://doi.org/10.1145/3592406 | 注意力负荷会改变对注视点渲染的容忍度 |
+| Zhang, Gai & Li, Visual Acuity Consistent Foveated Rendering towards Retinal Resolution | IEEE TVCG | 2025 | https://arxiv.org/abs/2503.23410 | 由视敏度模型推出的对数极坐标映射，着色量不随显示分辨率增长 |
+| Jabbireddy et al., Foveated Rendering: Motivation, Taxonomy, and Research Directions | arXiv（5 月） | 2022 | https://arxiv.org/abs/2205.04529 | 综述：视觉依据、分类与研究方向 |
+| Wang, Shi & Liu, Foveated Rendering: A State-of-the-Art Survey | Computational Visual Media | 2023 | https://doi.org/10.1007/s41095-022-0306-4 | 综述：1990-2021 年的工作 |
+| Meta：Foveated rendering 文档与眼动追踪注视点渲染博客 | Meta | 2023-2026 | https://developers.meta.com/vr/essentials/fixed-foveated-rendering/ ; https://developers.meta.com/vr/blog/save-gpu-with-eye-tracked-foveated-rendering/ | 固定注视点渲染的等级与限制；眼动追踪注视点渲染端到端延迟 46-57 ms |
+| Meta：移动分块 GPU 指南 | Meta 开发者文档 | 2026 | https://developers.meta.com/vr/documentation/native/android/gpu-tiled/ ; https://developers.meta.com/vr/documentation/native/android/gpu-impaired-algorithms/ ; https://developers.meta.com/vr/documentation/native/android/gpu-improved-algorithms/ | 分块 GPU 的片上内存与带宽约束，以及应避免和应采用的做法 |
+
+### 阶段 4：延伸阅读：头显上的高斯泼溅与立体加速（正文未展开）
+
+| 论文 / 资料 | 发表 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| Wißmann et al., Accelerated Stereo Rendering with Hybrid Reprojection-Based Rasterization and Adaptive Ray-Tracing | IEEE VR | 2020 | https://cg.web.th-koeln.de/accelerated-stereo-rendering-with-hybrid-reprojection-based-rasterization-and-adaptive-ray-tracing/ | 左眼图像重投影到右眼，误差处用自适应光线追踪修复 |
+| Tu et al., VRSplat: Fast and Robust Gaussian Splatting for Virtual Reality | PACMCGIT（I3D） | 2025 | https://arxiv.org/abs/2505.10144 | 面向 VR 帧率的立体、注视点泼溅光栅化 |
+| Franke, Fink & Stamminger, VR-Splatting: Foveated Radiance Field Rendering via 3D Gaussian Splatting and Neural Points | PACMCGIT | 2025 | https://doi.org/10.1145/3728302 | 中央凹用神经点，周边用 3DGS |
+| Xin, Wang & Zhang, A3FR: Agile 3D Gaussian Splatting with Incremental Gaze Tracked Foveated Rendering in Virtual Reality | ICS | 2025 | https://arxiv.org/abs/2507.04147 | 眼动估计与泼溅渲染并行，先粗后细地更新高分辨率区域 |
+| Kleinbeck et al., Hybrid Foveated Path Tracing with Peripheral Gaussians for Immersive Anatomy | IEEE VR | 2026 | https://arxiv.org/abs/2601.22026 | 中央凹路径追踪 + 周边高斯泼溅 |
+| Zhu et al., Nebula: Enable City-Scale 3D Gaussian Splatting in Virtual Reality via Collaborative Rendering and Accelerated Stereo Rasterization | arXiv（12 月） | 2025 | https://arxiv.org/abs/2512.20495 | 城市规模 3DGS 的协同渲染与立体光栅化加速 |
+| Zhu et al., Atlas: Algorithm-Hardware Co-Design for On-Device City-Scale 3D Gaussian Splatting in VR | arXiv（9 月） | 2026 | https://arxiv.org/abs/2609.02352 | 设备端城市规模 3DGS 的算法-硬件协同设计 |
+| Zhu & Zhou, From Mono to Stereo: Accelerating Binocular Gaussian Splatting via Reprojection and Selective Patching | arXiv（9 月） | 2026 | https://arxiv.org/abs/2609.30741 | 渲染一眼、重投影到另一眼并有选择地修补 |
+
+### 课程、书籍与代码（第 07 篇）
+
+| 资料 | 作者 / 出处 | 链接 | 一句话说明 |
+| --- | --- | --- | --- |
+| *Virtual Reality* 第 7 章 “Visual Rendering” | S. M. LaValle，Cambridge University Press，2023 | https://lavalle.pl/vr/ | VR 渲染的系统讲解；作者网站提供免费版本 |
+| EE267 Virtual Reality | Stanford | https://web.stanford.edu/class/ee267/ | 头显光学、立体渲染与预畸变；学生自己搭一个简易头显 |
+| OpenXR Tutorial | Khronos | https://openxr-tutorial.com/ | 分章节从零写一个 OpenXR 应用 |
+| WebXR Samples | Immersive Web 工作组 | https://immersive-web.github.io/webxr-samples/ | 可直接在头显浏览器中运行的 WebXR 示例 |
+| Monado | freedesktop.org | https://monado.freedesktop.org/ | 开源 OpenXR 运行时，自带合成器 |
