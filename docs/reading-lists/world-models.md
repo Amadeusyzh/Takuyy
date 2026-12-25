@@ -330,3 +330,46 @@
 3. 机器人：Cosmos Policy → Fast-WAM → AIM（测试时想象是否必要，可控性从哪里来）。
 4. 评测：World-in-World → PolaRiS → AnyRank → CaliBench（评估器能否信任，分布是否校准）。
 5. 理论：From Kepler to Newton → Verification of the Implicit World Model（预测准确与世界模型之间的距离）。
+
+## 动手实现一个小世界模型（世界模型系列第 7 篇，截至 2026 年 12 月）
+
+第 7 篇用约 300 行 NumPy 代码走完一个完整的循环：收集数据 → 学习动力学 → 在模型里推演 → 规划 → 执行并再次收集数据。代码在 `bin/figures/world-models/tinywm.py`，多个随机种子的统计结果由同目录的 `world_models_07.py` 计算。PETS、PlaNet、MBPO、TD-MPC2、DreamerV3 见阶段 1，Chang 等人关于搜索的论文见 2026 年回顾，这里不再重复。
+
+### 概率网络、集成与不确定性（第 3、4 节，练习 4）
+
+| 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| ★ Estimating the mean and variance of the target probability distribution (Nix, Weigend) | IEEE ICNN | 1994 | [doi:10.1109/ICNN.1994.374138](https://doi.org/10.1109/ICNN.1994.374138) | 用高斯似然训练网络，同时输出均值和方差 |
+| Neural Network Ensembles, Cross Validation, and Active Learning (Krogh, Vedelsby) | NIPS | 1994 | [论文集](https://proceedings.neurips.cc/paper/1994/hash/b8c37e33defde51cf91e1e03e51657da-Abstract.html) | 把集成的误差分解为成员误差与成员分歧；文中 4.2 节的恒等式 |
+| ★ Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles | NIPS | 2017 | [arXiv:1612.01474](https://arxiv.org/abs/1612.01474) | 多个独立训练的概率网络，简单而可靠的不确定性基线 |
+| Planning to Explore via Self-Supervised World Models (Plan2Explore) | ICML | 2020 | [arXiv:2005.05960](https://arxiv.org/abs/2005.05960) | 把成员分歧当作奖励，主动去模型不懂的地方 |
+| MOPO: Model-based Offline Policy Optimization | NeurIPS | 2020 | [arXiv:2005.13239](https://arxiv.org/abs/2005.13239) | 离线学习时反过来，按模型的不确定性扣分 |
+| MOReL: Model-Based Offline Reinforcement Learning | NeurIPS | 2020 | [arXiv:2005.05951](https://arxiv.org/abs/2005.05951) | 离线学习的另一种做法：把模型不熟悉的状态当作终止状态 |
+
+### 误差累积、规划与闭环（第 4-7 节）
+
+| 论文 / 报告 | 状态 | 年份 | 链接 | 一句话说明 |
+| --- | --- | --- | --- | --- |
+| ★ A Tutorial on the Cross-Entropy Method (de Boer et al.) | Annals of Operations Research | 2005 | [doi:10.1007/s10479-005-5724-z](https://doi.org/10.1007/s10479-005-5724-z) | 从稀有事件模拟讲到优化的 CEM 教程 |
+| ★ Agnostic System Identification for Model-Based Reinforcement Learning (Ross, Bagnell) | ICML | 2012 | [arXiv:1203.1007](https://arxiv.org/abs/1203.1007) | 用当前控制器收集的数据反复重新拟合模型，并给出理论保证；文中第 6 节的循环 |
+| Improving Multi-Step Prediction of Learned Time Series Models (Venkatraman et al.) | AAAI | 2015 | [doi:10.1609/aaai.v29i1.9590](https://doi.org/10.1609/aaai.v29i1.9590) | 用模型自己的推演结果作训练输入，减轻误差累积 |
+| Gaussian Processes for Data-Efficient Learning in Robotics and Control (PILCO) | IEEE TPAMI | 2015 | [arXiv:1502.02860](https://arxiv.org/abs/1502.02860) | 用高斯过程建模，把模型的不确定性带进长期预测 |
+| Embed to Control: A Locally Linear Latent Dynamics Model for Control from Raw Images | NIPS | 2015 | [arXiv:1506.07365](https://arxiv.org/abs/1506.07365) | 从原始图像学习局部线性的潜在动力学，并在潜空间里做控制 |
+| ★ Neural Network Dynamics for Model-Based Deep Reinforcement Learning with Model-Free Fine-Tuning | ICRA | 2018 | [arXiv:1708.02596](https://arxiv.org/abs/1708.02596) | 网络预测状态变化量，配合模型预测控制 |
+| Objective Mismatch in Model-based Reinforcement Learning | L4DC | 2020 | [arXiv:2002.04523](https://arxiv.org/abs/2002.04523) | 单步似然更高的模型，控制效果不一定更好 |
+| Sample-efficient Cross-Entropy Method for Real-time Planning (iCEM) | CoRL | 2020 | [arXiv:2008.06389](https://arxiv.org/abs/2008.06389) | 时间上相关的动作采样加上记忆，大幅减少 CEM 的样本数（练习 3） |
+
+### 代码与课程（第 7 篇）
+
+- Gymnasium 的 Pendulum-v1 源代码：[pendulum.py](https://github.com/Farama-Foundation/Gymnasium/blob/main/gymnasium/envs/classic_control/pendulum.py)
+- R. Tedrake, *Underactuated Robotics*，第 2 章 The Simple Pendulum：[underactuated.mit.edu](https://underactuated.mit.edu/pend.html)
+- UC Berkeley CS 285（2020 年秋）作业 4，用 PyTorch 实现同样的步骤：[homework_fall2020/hw4](https://github.com/berkeleydeeprlcourse/homework_fall2020/tree/master/hw4)
+- MBRL-Lib（PyTorch 工具库）：[代码](https://github.com/facebookresearch/mbrl-lib)、[论文 arXiv:2104.10159](https://arxiv.org/abs/2104.10159)；PETS 官方代码：[handful-of-trials](https://github.com/kchua/handful-of-trials)
+- 综述：Model-based Reinforcement Learning: A Survey (Moerland et al.)，Foundations and Trends in Machine Learning，2023，[arXiv:2006.16712](https://arxiv.org/abs/2006.16712)
+
+### 第 7 篇建议阅读顺序
+
+1. 先运行 `tinywm.py`，再读 Nagabandi et al. 和 PETS：同样的方法，用在更大的模拟机器人上。
+2. 不确定性：Nix & Weigend → Deep Ensembles → Plan2Explore 与 MOPO（分歧何时该奖励，何时该惩罚）。
+3. 误差累积与闭环：Venkatraman et al. → Ross & Bagnell → MBPO → Objective Mismatch。
+4. 从图像出发：Embed to Control → PlaNet → DreamerV3；最后用 TD-MPC2 和 Chang et al. 思考什么时候还需要搜索。
