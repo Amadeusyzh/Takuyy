@@ -19,7 +19,7 @@ mermaid:
 
 これまでの 5 回で、フレームループからエンジンを組み立ててきました。[アーキテクチャ]({{ '/blog/2026/graphics-engine-01-anatomy-of-an-engine/' | relative_url }})、[GPU API とレンダーグラフ]({{ '/blog/2026/graphics-engine-02-gpu-apis-and-render-graphs/' | relative_url }})、[ミニエンジン]({{ '/blog/2026/graphics-engine-03-build-a-mini-engine/' | relative_url }})、[商用エンジン]({{ '/blog/2026/graphics-engine-04-inside-production-engines/' | relative_url }})、[物理とシミュレーション]({{ '/blog/2026/graphics-engine-05-physics-and-simulation-engines/' | relative_url }})です。それらの図の箱はどれも手書きのコードでした。2026 年には、その多くの箱の中にニューラルネットワークが入っています。アップスケーリングやフレーム生成のように発売済みのゲームに入っているものもあれば、ニューラルマテリアルやテクスチャ圧縮のように SDK の中で成熟しつつあるものもあります。さらに新しい種類のモデルである対話型の**世界モデル**（world models）は、プレイヤーの入力からフレーム全体を生成し、その下にエンジンはまったくありません。
 
-この最終回では、その全体像を描きます。何が置き換えられ、何が補助され、何が実際に出荷され、何がまだ研究段階なのか。最後に[世界モデル]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})と[身体性 AI]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }})のシリーズへ橋渡しします。製品に関する記述はすべて **2026 年 11 月時点**のもので、公式の情報源を引用しています。この分野は毎月変わるからです。
+本記事では、その全体像を描きます。何が置き換えられ、何が補助され、何が実際に出荷され、何がまだ研究段階なのか。最後に[世界モデル]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})と[身体性 AI]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }})のシリーズへ橋渡しします。製品に関する記述はすべて **2026 年 11 月時点**のもので、公式の情報源を引用しています。この分野は毎月変わるからです。
 
 ## 前提知識
 
@@ -265,7 +265,7 @@ $$
 5. **評価**：見た目の品質だけでなく、世界モデルの物理的な正しさと一貫性をどう測るか（[世界モデル第 05 回]({{ '/blog/2026/world-models-05-jepa-evaluation-and-open-problems/' | relative_url }})）。
 6. **Sim-to-real**：生成的な「変換」モデルがより良いレンダラに勝るのはどんなときか。物理をでっち上げないことをどう保証するか。
 
-このシリーズの終点から、このブログを通る学習の道筋です。
+ここから始まる、このブログを通る学習の道筋です。
 
 ```mermaid
 flowchart LR
@@ -334,4 +334,4 @@ flowchart LR
 
 </details>
 
-これでグラフィックスエンジンのシリーズは終わりです。ここからは、生成の側面を学ぶなら[世界モデルシリーズ]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})へ、前回の記事で扱ったエンジンの中で学習するロボットについて学ぶなら[身体性 AI シリーズ]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }})へ進んでください。
+[次の記事]({{ '/blog/2026/graphics-engine-07-rendering-for-xr/' | relative_url }})では、エンジンをヘッドセットに載せます。すべてのフレームに締め切りがあり、両目の分を描く、XR のためのレンダリングです。ここから別のシリーズへ進むこともできます。生成の側面を学ぶなら[世界モデルシリーズ]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})へ、前回の記事で扱ったエンジンの中で学習するロボットについて学ぶなら[身体性 AI シリーズ]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }})へ進んでください。

@@ -19,7 +19,7 @@ mermaid:
 
 前五篇从帧循环开始一步步搭建了引擎：[架构]({{ '/blog/2026/graphics-engine-01-anatomy-of-an-engine/' | relative_url }})、[GPU API 与渲染图]({{ '/blog/2026/graphics-engine-02-gpu-apis-and-render-graphs/' | relative_url }})、[迷你引擎]({{ '/blog/2026/graphics-engine-03-build-a-mini-engine/' | relative_url }})、[生产级引擎]({{ '/blog/2026/graphics-engine-04-inside-production-engines/' | relative_url }})以及[物理与仿真]({{ '/blog/2026/graphics-engine-05-physics-and-simulation-engines/' | relative_url }})。那些图中的每个方框都是手写的代码。到了 2026 年，神经网络已经进入其中许多方框。有的已经出现在发售的游戏中，例如超分辨率和帧生成；有的正在 SDK 中逐渐成熟，例如神经材质和纹理压缩。还有一类新模型，即交互式**世界模型**（world models），它根据玩家输入生成整帧画面，底下根本没有引擎。
 
-这最后一篇描绘这幅版图：哪些被取代了，哪些得到了辅助，哪些真正发布了，哪些仍是研究。文末把你交给[世界模型]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})与[具身智能]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }})系列。所有与产品有关的内容都标注为**截至 2026 年 11 月**，并引用官方来源，因为这个领域每个月都在变化。
+本文描绘这幅版图：哪些被取代了，哪些得到了辅助，哪些真正发布了，哪些仍是研究。文末把你交给[世界模型]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})与[具身智能]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }})系列。所有与产品有关的内容都标注为**截至 2026 年 11 月**，并引用官方来源，因为这个领域每个月都在变化。
 
 ## 前置知识
 
@@ -265,7 +265,7 @@ $$
 5. **评估**：如何衡量世界模型的物理正确性和一致性，而不只是视觉质量（[世界模型第 05 篇]({{ '/blog/2026/world-models-05-jepa-evaluation-and-open-problems/' | relative_url }})）。
 6. **Sim-to-real**：生成式"迁移"模型何时优于更好的渲染器？如何确保它们不会臆造物理？
 
-从本系列的终点出发，穿过本博客的学习路径：
+从这里出发，穿过本博客的学习路径：
 
 ```mermaid
 flowchart LR
@@ -334,4 +334,4 @@ flowchart LR
 
 </details>
 
-本系列到此结束。接下来，可以沿着[世界模型系列]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})了解生成的一面，或者沿着[具身智能系列]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }})了解在上一篇的引擎中学习的机器人。
+[下一篇]({{ '/blog/2026/graphics-engine-07-rendering-for-xr/' | relative_url }})把引擎搬到头显上，讲面向 XR 的渲染：每一帧都有截止时间，而且要画两只眼睛。你也可以从这里出发，沿着[世界模型系列]({{ '/blog/2026/world-models-01-what-is-a-world-model/' | relative_url }})了解生成的一面，或者沿着[具身智能系列]({{ '/blog/2026/embodied-ai-01-robotics-foundations/' | relative_url }})了解在上一篇的引擎中学习的机器人。

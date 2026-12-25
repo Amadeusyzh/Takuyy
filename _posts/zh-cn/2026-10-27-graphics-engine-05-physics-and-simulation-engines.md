@@ -536,4 +536,4 @@ for i in range(3):
 
 </details>
 
-[下一篇]({{ '/blog/2026/graphics-engine-06-ai-meets-graphics-engines/' | relative_url }})为本系列收尾：引擎中的神经网络、生成式内容、编辑器中的 LLM 智能体，以及用学习得到的世界模型取代本文整条流水线的神经"游戏引擎"。
+[下一篇]({{ '/blog/2026/graphics-engine-06-ai-meets-graphics-engines/' | relative_url }})讨论 AI 与引擎的关系：引擎中的神经网络、生成式内容、编辑器中的 LLM 智能体，以及用学习得到的世界模型取代本文整条流水线的神经"游戏引擎"。
